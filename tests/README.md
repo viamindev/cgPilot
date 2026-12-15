@@ -9,7 +9,7 @@ python3 -m pip install PyYAML
 python3 -B -m unittest discover -s tests -v
 ```
 
-For a Claude Code installation, run `claude plugin validate . --strict` at the repository root. Start a clean session and check the skill and Scout names using the [installation instructions](../README.md#install). A directory listing check does not exercise a live model.
+Follow the [installation instructions](../README.md#install) with one fresh checkout linked to both clients. Start new sessions outside the checkout. Verify that Codex lists `$cgpilot` and `cgpilot_scout`, and Claude Code lists `/cgpilot` and `cgpilot-scout` exactly once each. Test the one-session Claude plugin separately without personal links. Codex CLI 0.177.4 skips linked skills when the checkout contains `.claude-plugin/plugin.json`. Claude Code can load this directory directly. These checks cover discovery only.
 
 The tests use temporary files, synthetic frames and simulated network responses. Project tests cover initialization, expanding a project without overwriting files, moving the root, using scene-relative links and keeping one shared review version. Native extensions in these tests are fixtures. They do not prove that the corresponding application is installed. They exercise metadata, local links, glTF dependencies, interrupted downloads, file integrity, versioned reviews and video encoding. Journal tests use an in-memory GitHub substitute and two temporary device folders to check opt-in, private destinations, concurrent edits and exclusions. They need no GitHub credentials. Live Blender saves, real asset availability and artistic quality need separate checks.
 

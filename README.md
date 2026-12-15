@@ -77,7 +77,7 @@ git clone https://github.com/viamindev/cgPilot.git "$HOME/developer/cgPilot"
 )
 ```
 
-For a one-session [Claude plugin](https://code.claude.com/docs/en/plugins/manifest-reference) trial without those personal links, use `claude --plugin-dir "$HOME/developer/cgPilot"`. The command is then `/cgpilot:cgpilot` and Scout is `cgpilot:cgpilot-scout`.
+To try cgPilot for one Claude Code session without personal links, use `claude --plugin-dir "$HOME/developer/cgPilot"`. The [plugin name](https://code.claude.com/docs/en/plugins/manifest-reference) comes from the folder. With this checkout, use `/cgPilot:cgpilot` and `cgPilot:cgpilot-scout`.
 
 Start a fresh session. Both linked installations read from the same checkout. Review incoming changes and update with `git pull --ff-only`. To pin a reviewed revision in a clean checkout, use `git switch --detach <commit-sha>`. Switch back with `git switch main`.
 

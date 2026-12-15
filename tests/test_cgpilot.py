@@ -24,6 +24,11 @@ from project import Project
 
 
 class Distribution(unittest.TestCase):
+    def test_shared_checkout_supports_linked_codex_skills(self):
+        # Codex CLI 0.177.4 skips user skills linked from a Claude plugin root.
+        # Claude Code can discover the same checkout without a manifest.
+        self.assertFalse((ROOT / ".claude-plugin/plugin.json").exists())
+
     def test_codex_metadata(self):
         front, header, body = (SKILL / "SKILL.md").read_text().split("---", 2)
         self.assertEqual(front, "")
