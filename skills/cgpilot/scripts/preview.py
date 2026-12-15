@@ -1,4 +1,4 @@
-"""Pipe ordered RGBA8 frames from Solid to ffmpeg. Never invoke Blender or a render engine."""
+"""Encode captured RGBA8 frames with ffmpeg without launching a scene application."""
 from contextlib import contextmanager
 from fractions import Fraction
 from pathlib import Path
@@ -23,7 +23,7 @@ def preview(path, width, height, fps, count, *, bottom_up=True):
            "-framerate",str(rate),"-i","pipe:0","-vf",filters,"-an","-c:v","libx264",
            "-threads","1","-preset","veryfast","-crf","15","-g",str(max(1,round(rate))),
            "-colorspace","bt709","-color_primaries","bt709","-color_trc","bt709",
-           "-color_range","tv","-movflags","+faststart+write_colr","-metadata","comment=Blender Solid viewport"]
+           "-color_range","tv","-movflags","+faststart+write_colr","-metadata","comment=cgPilot viewport review"]
     index = 0
     with tempfile.TemporaryDirectory(dir=target.parent,prefix=".viewport-") as tmp:
         movie = Path(tmp)/"clip.mp4"

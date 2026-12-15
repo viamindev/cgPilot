@@ -22,6 +22,6 @@ Assume the viewer is with the cyclist. The person upstairs should remain unseen.
 - **Light** — Cool sky fill. Keep the bakery closed and dim. A warm patch behind a curtain suggests someone moved upstairs. Leave the figure unseen.
 - **Materials and models** — Look for physically scaled pavement maps and a bicycle with separate wheels, cranks and pedals. Check the rider's hands and feet at the closest view. Scope substitutions before downloading.
 - **First check after approval** — Compare frames 83 and 85 from the same camera. Can you spot the light without losing the rider? If a shop reflection competes with the window, dim the reflection first.
-- **Memory** — Use linked building elements and 1K maps for the first pass. Check timing in a short Solid clip. A shaded crop can test the window contrast if authorized.
+- **Memory** — Use linked building elements and 1K maps for the first pass. Check timing in a short viewport clip. A shaded crop can test the window contrast if authorized.
 
 Stop here until the artist requests production.

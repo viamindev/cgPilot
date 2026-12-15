@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Find cached assets or Poly Haven entries, fetch one checked bundle, inspect glTF without Blender."""
+"""Find cached assets or Poly Haven entries, fetch one checked bundle, inspect glTF offline."""
 import argparse
 import hashlib
 import json
@@ -15,11 +15,15 @@ from urllib.parse import urlsplit, unquote
 MIB = 1024**2
 API = "https://api.polyhaven.com/"
 ALLOWED = {"api.polyhaven.com", "dl.polyhaven.org", "dl.polyhaven.com"}
-CACHE = Path(os.environ.get("BLENDER_ASSET_CACHE", "~/Documents/Codex/cgPilot/Cache")).expanduser()
-POOL = Path(os.environ.get("BLENDER_ASSET_POOL", "~/Documents/Codex/Blender Assets")).expanduser()
+DATA = Path.home() / "Documents/Codex/cgPilot"
+LEGACY_POOL = DATA.parent / "Blender Assets"
+CACHE = Path(os.getenv("CGPILOT_ASSET_CACHE") or os.getenv("BLENDER_ASSET_CACHE") or DATA / "Cache").expanduser()
+POOL = Path(os.getenv("CGPILOT_ASSET_POOL") or os.getenv("BLENDER_ASSET_POOL")
+            or (LEGACY_POOL if LEGACY_POOL.is_dir() else DATA / "Library")).expanduser()
 KINDS = {"model": ("models", "models.json"), "texture": ("textures", "ph_textures_index.json"),
          "hdri": ("hdris", "hdris.json")}
-EXT = {".glb", ".gltf", ".fbx", ".blend", ".usdz", ".obj", ".abc", ".usd", ".usdc"}
+EXT = {".glb", ".gltf", ".fbx", ".blend", ".usdz", ".obj", ".abc", ".usd", ".usdc", ".usda",
+       ".ma", ".mb", ".c4d", ".hip", ".hiplc", ".hipnc", ".max", ".3dm", ".stl", ".ply"}
 ID = re.compile(r"[a-zA-Z0-9][a-zA-Z0-9_-]{0,112}")
 
 def require(test, message):

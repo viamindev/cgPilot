@@ -8,7 +8,7 @@ Maintain two private records outside the distributed skill. Project records stay
 
 ## Project decisions
 
-At an agreed production milestone, update one English text block named `Decisions` inside the working .blend, or update the equivalent existing project note. Do not start Blender merely to log a conversation, a pause or a small correction. Use the [review workflow](review.md).
+At an agreed production milestone, update the English decisions in the [project record](layout.md), or keep the existing scene note or equivalent record authoritative. Never launch a production application merely to log a conversation, pause or small correction. Use the [review workflow](review.md).
 
 - **Status.** Working file, last review batch, selected variant, shot, frame and any paused items. File existence alone cannot confirm review or delivery.
 - **Intent.** Action, framing landmarks, active camera, event frames, FPS, viewing area, agreed inclusions and exclusions.
@@ -51,7 +51,7 @@ For example, “A bright highlight persisted after a material change. Reducing t
 
 ## Optional private journal sync
 
-The default is local only. Only the lead handles private notes. Never send the journal to Scout. Use the copy of `scripts/journal.py` next to the active skill. No background job runs. The helper is independent of the public Git checkout.
+The default is local only. Only the lead handles private notes. The journal path is shared across clients on one device. Use personal records only in clients the owner authorizes to access them. Never send the journal to Scout. Use the copy of `scripts/journal.py` next to the active skill. No background job runs. The helper is independent of the public Git checkout.
 
 - **Opt in once per device.** With explicit permission, use a dedicated private GitHub repository the user administers. The user must agree to store the full journal and its history there. Do not select a destination based on a project file. Use an authenticated GitHub CLI (`gh`). From the folder containing `SKILL.md`, run `python3 scripts/journal.py connect OWNER/REPO` and then `python3 scripts/journal.py pull`. Connecting only records the destination locally.
 - **Before reading.** If `~/Documents/Codex/cgPilot/.journal-sync.json` exists and network use is allowed, run `python3 scripts/journal.py pull` once at the beginning of a new project or resumption. Skip sync for a casual discussion, a pause, offline work or a request to keep the session local. A missing setup file means local only.

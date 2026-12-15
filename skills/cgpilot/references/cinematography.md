@@ -17,8 +17,8 @@ The ranges assume a perspective camera with a 36 mm horizontal sensor and horizo
 
 - **Viewpoint sets perspective.** From a fixed position, changing focal length changes coverage. To compare depth at the same subject size, back up for a longer lens. A dolly changes occlusion and parallax. A fixed-position zoom changes framing.
 - **Focal length and focus distance** answer different questions. Focal length and sensor fit determine coverage. Focus distance places the plane of focus. For a moving subject, identify the part that must stay sharp.
-- **Aperture.** With depth of field enabled, a lower f-number increases background blur with other factors held constant. Keep the important planes readable in a wide architectural view. For a detail, compare f/2.8 and f/5.6. Wide, distant views can show little difference. Judge Blender exposure separately from blur.
-- **Motion and shutter.** Ask what the movement reveals. Try a locked camera if it reveals nothing. At 24 fps a 180° shutter corresponds to 1/48 second, or half a frame. A 90° shutter shortens the trail. These choices matter with motion blur enabled. Ordinary Solid footage cannot validate that blur.
+- **Aperture.** With depth of field enabled, a lower f-number increases background blur with other factors held constant. Keep the important planes readable in a wide architectural view. For a detail, compare f/2.8 and f/5.6. Wide, distant views can show little difference. Check whether the camera links aperture to exposure. Hold brightness steady when comparing blur.
+- **Motion and shutter.** Ask what the movement reveals. Try a locked camera if it reveals nothing. At 24 fps a 180° shutter corresponds to 1/48 second, or half a frame. A 90° shutter shortens the trail. These choices matter with motion blur enabled. A preview without temporal sampling cannot validate that blur.
 
 ## One street at different times
 
@@ -37,4 +37,4 @@ Use only the comparisons that help the current decision.
 
 Clarify an ambiguity only when it affects the shot. “Are we looking through the watcher's eyes, or standing beside the person who feels watched?” Once the viewpoint is clear, describe the choice. “A keeps us behind a fence across the street. B puts us right next to the door with one strip of light. I'd pick B if the suspense comes from waiting for the door to open.”
 
-Further reading includes [Blender cameras](https://docs.blender.org/manual/en/latest/render/cameras.html), [motion blur](https://docs.blender.org/manual/en/latest/render/cycles/render_settings/motion_blur.html) and [perspective and camera position](https://cdn.cambridgeincolour.com/tutorials/camera-lenses.htm).
+For an illustrated explanation, see [perspective and camera position](https://cdn.cambridgeincolour.com/tutorials/camera-lenses.htm).

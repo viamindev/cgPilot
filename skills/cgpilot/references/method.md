@@ -7,13 +7,13 @@
 | One reference and a moving camera | Match perspective and scale with volumes. Inspect the side and rear early. | If the frame breaks apart off axis, fix depth before materials. Lock approved landmarks once they match. |
 | A complex object or distinctive surface | Search for geometry and PBR independently. Check supplied files, local assets, exact matches, equivalents and donor parts. | Accept an accurate silhouette with repairable shading. Replace poor curves before rigging. Custom work is a fallback when allowed. |
 | A promising listing | Verify access, license, map coverage, a readable package and movable parts. Test one candidate in a temporary collection. | Avoid downloading an entire category. On failure, retain verified parts, change source or use a fallback. |
-| A flat night shot | Check scale, highlights, edges and glazing in neutral light first. Then test one relevant area with the intended light if permitted. | Do not hide weak surfaces with fog or judge final PBR by Solid colors. |
+| A flat night shot | Check scale, highlights, edges and glazing in neutral light first. Then test one relevant area with the intended light if permitted. | Do not hide weak surfaces with fog or judge final PBR by flat preview colors. |
 | Detail without realism | Prioritize the main contact surface. On wet pavement, consider water edges, relief, broken reflections and tire support. | If the effect appears only in a diagnostic view, revisit placement, scale or light before adding another effect. |
 | Animation changes | Establish the path, support and stop, then rotation, load transfer and secondary response. Check contact numerically and visually. | Road changes require new contact keys. A light color adjustment does not require rebuilding the rig. |
 | Dense vegetation or repeated props | Share geometry, vary detail by distance and protect nearby silhouettes. Anchor roots and stagger wind response. | Address noticeable repeats with grouping, silhouette and timing before adding subdivisions. |
 | Revisions | Batch changes by cause and inspect the same frames. Capture a short window for local events. | Recapture the whole shot when a global camera, lighting or timing change invalidates earlier frames, or for delivery. |
 | Multiple looks | Keep one verified master. Vary lighting, weather or visibility and compare the same pose and keys. | Keep variants in the same scene unless independent project files are requested. |
-| Time pressure | One lead edits Blender while a second artist researches or reviews an independent question. | Skip parallel work when it would duplicate effort. Stop when the result meets the brief. |
+| Time pressure | One lead edits the scene while a second artist researches or reviews an independent question. | Skip parallel work when it would duplicate effort. Stop when the result meets the brief. |
 
 ## Lessons from a rainy exterior
 

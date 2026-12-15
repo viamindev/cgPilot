@@ -1,8 +1,46 @@
-"""One working Blender file, one Blender undo copy, numbered media batches."""
+"""Prepare a portable CG project and publish numbered media reviews."""
 from contextlib import contextmanager
 from pathlib import Path
+import os
 import re
 import tempfile
+
+
+BASE = ("Scenes", "Assets", "Previews")
+OPTIONAL = ("References", "Assets/Models", "Assets/Textures", "Assets/Materials",
+            "Assets/HDRIs", "Assets/Rigs", "Assets/Audio", "Assets/Plates",
+            "Cache", "Renders", "Comp", "Exports", "Delivery", "Scripts")
+TEMPLATE = Path(__file__).resolve().parents[1] / "assets/PROJECT.md"
+
+
+def _managed(root):
+    note = root / "PROJECT.md"
+    if note.is_symlink() or not note.is_file():
+        return False
+    with note.open("rb") as file:
+        return b"<!-- cgPilot project layout v1 -->" in file.read(1024)
+
+
+def prepare(root, include=()):
+    """Initialize a new project or extend a layout created by this helper."""
+    root = Path(root).expanduser().absolute()
+    note = root / "PROJECT.md"
+    template = TEMPLATE.read_text(encoding="utf-8")
+    if root.is_symlink() or note.is_symlink() or not set(include) <= set(OPTIONAL):
+        raise ValueError("Use a local project root and supported sections.")
+    if root.exists() and not _managed(root) and any(p.name != ".DS_Store" for p in root.iterdir()):
+        raise ValueError("Existing project. Inspect its layout and keep its current paths.")
+    for name in (*BASE, *include):
+        path = root / name
+        if path.is_symlink() or (path.exists() and not path.is_dir()):
+            raise ValueError(f"Unexpected directory target: {path}")
+    root.mkdir(exist_ok=True, parents=True)
+    if not note.exists():
+        with note.open("x", encoding="utf-8") as out:
+            out.write(template)
+    for name in (*BASE, *include):
+        (root / name).mkdir(parents=True, exist_ok=True)
+    return root
 
 
 def _stamp(path):
@@ -18,19 +56,32 @@ def _stamp(path):
 
 class Project:
     """Create at the start of editing, after choosing the working file."""
-    def __init__(self, path):
+    def __init__(self, path, *, root=None):
         p = Path(path).expanduser().absolute()
-        if p.suffix.lower() != ".blend":
-            raise ValueError("Select the working .blend")
+        if not p.suffix:
+            raise ValueError("Select a native working file with an extension.")
         self.master = p.parent.resolve(strict=True) / p.name
+        parent = self.master.parent
+        if root is None:
+            root = parent.parent if parent.name == "Scenes" and _managed(parent.parent) else parent
+        self.root = Path(root).expanduser().resolve(strict=True)
+        self.master.relative_to(self.root)
         self._initial = _stamp(self.master)
+
+    def relative(self, target):
+        """Return a portable, scene-relative path to an existing project dependency."""
+        path = (self.root / target).resolve(strict=True)
+        path.relative_to(self.root)
+        return Path(os.path.relpath(path, self.master.parent)).as_posix()
 
     def _unchanged(self):
         if _stamp(self.master) != self._initial:
-            raise RuntimeError("The working .blend changed on disk. Reconcile edits first.")
+            raise RuntimeError("The working file changed on disk. Reconcile edits first.")
 
     def save(self):
         """In Blender only. Save the active master or create a new file from an untitled session."""
+        if self.master.suffix.lower() != ".blend":
+            raise ValueError("Save this file in its native application.")
         import bpy
         self._unchanged()
         opened = Path(bpy.data.filepath).resolve() if bpy.data.filepath else None
@@ -65,7 +116,7 @@ class Project:
         self._unchanged()
         if self._initial is None:
             raise RuntimeError("Save the working scene first")
-        root = self.master.parent / "Previews"
+        root = self.root / "Previews"
         if root.is_symlink():
             raise ValueError("Previews must be local to the project")
         root.mkdir(exist_ok=True)
@@ -121,3 +172,17 @@ class _Batch:
         if actual != self._files or any(_stamp(self._stage/r) is None for r in actual):
             raise ValueError("Incomplete review or unexpected file")
         self._stage.rename(self.folder)
+
+
+if __name__ == "__main__":
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    commands = parser.add_subparsers(dest="command", required=True)
+    init = commands.add_parser("init", help="Prepare one CG project root")
+    init.add_argument("root", type=Path)
+    init.add_argument("--include", nargs="+", choices=OPTIONAL, default=())
+    args = parser.parse_args()
+    try:
+        print(prepare(args.root, args.include))
+    except (OSError, ValueError) as exc:
+        parser.error(str(exc))

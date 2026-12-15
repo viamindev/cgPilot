@@ -11,7 +11,7 @@ Good moments include fixing a hero silhouette, taking on expensive surface work 
 - Distinguish “show me before animation” from “wait for my approval before animation”. Show the requested milestone in either case. For an explicit approval point, wait for the user before dependent work.
 - For a close reference match, offer choices only where the reference leaves room. Keep A as the baseline when useful. Change one variable in B. Add C only for a distinct direction. For materials, hold lighting fixed. For timing, hold the path fixed. For camera comparisons, preserve the subject pose.
 - Continue independent work within the assignment while awaiting an answer. Silence is never approval. For nonblocking choices, an explicitly stated reversible assumption can keep work moving. Accept delegated decisions and explain them briefly.
-- Record approved choices and the remaining check in English in the project's `Decisions` text block or an existing equivalent. During planning, keep this in the conversation. Revisit an approved choice only when asked or when evidence reveals a problem.
+- Record approved choices and the remaining check in English in the [project record](layout.md) or an existing equivalent. During planning, keep this in the conversation. Revisit an approved choice only when asked or when evidence reveals a problem.
 
 **Example question**
 
@@ -31,16 +31,14 @@ The batch and frame identify the requested change. For a mixed choice, list the 
 
 ## One working file
 
-Keep a stable working .blend in its own project folder. Save related, verified changes to the agreed path. Avoid suffix chains such as final, new and fixed. Create separate project copies only when requested. Preserve vendor originals, library assets and unrelated projects. When several working files are equally plausible, clarify the intended master. Leave older projects alone.
-
-Keep one rotating Blender .blend1 recovery copy of the preceding save unless the user specifies another policy. Before writing, verify the open path, source of changes and any external edits. Respect unsaved work in the live session. Use one writer and save through Blender.
+Use one stable native master under the [project layout](layout.md). Verify the open path and any external edits before saving. Keep one rotating recovery copy where supported. Preserve unsaved work and vendor originals. Use the native save operation and one writer. Separate project copies require a request. Clarify the target when several masters are plausible.
 
 ## One version per shared review
 
 ```text
 Workshop/
-  Workshop.blend
-  Workshop.blend1
+  Scenes/
+    Workshop.<native-extension>
   Previews/
     v003/
       Stills/
@@ -58,17 +56,15 @@ Workshop/
 
 ## Use scripts/project.py
 
-Import from the skill's scripts directory. Create `Project` in Blender immediately after opening the correct scene and before editing. For a new file, start from an untitled session and choose an unused path inside an existing directory. The save method checks the open path and disk stamp, temporarily sets one recovery version and restores the original preference. Reconcile conflicts before proceeding. Recreating the wrapper to bypass a warning risks losing work.
+Import `Project` from the active skill's `scripts/` directory. For reviews, use a saved native file. Create a fresh review handle after an intentional save through the host. Resolve unexpected external changes before continuing. For Blender saves, use the [Blender adapter](blender.md).
 
 ```python
 from project import Project
 
-project = Project(master_path)
-# Edit and verify the active scene here.
-project.save()
+project = Project(master_path, root=project_root)
 ```
 
-Use one review context per batch. It also works outside Blender on saved projects. Paths inside the context are temporary. In the example, still_a, still_b, clip_a and clip_b refer to verified files.
+Use one review context per batch. It works in any Python session with access to the saved master. Paths inside the context are temporary. In the example, still_a, still_b, clip_a and clip_b refer to verified files.
 
 ```python
 from shutil import copyfile

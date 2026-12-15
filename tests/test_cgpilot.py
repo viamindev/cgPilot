@@ -40,6 +40,16 @@ class Distribution(unittest.TestCase):
         self.assertEqual(scout["name"], agent.stem)
         self.assertTrue(scout["developer_instructions"] and scout["description"])
 
+    def test_claude_scout_can_review_without_scene_or_shell_tools(self):
+        agent = ROOT / "agents/cgpilot-scout.md"
+        header = agent.read_text().split("---", 2)[1]
+        meta = yaml.safe_load(header)
+        tools = {item.strip() for item in meta["tools"].split(",")}
+        self.assertEqual(meta["name"], agent.stem)
+        self.assertTrue(meta["description"])
+        self.assertIn("Read", tools)
+        self.assertLessEqual(tools, {"Read", "Glob", "Grep", "WebSearch", "WebFetch"})
+
     def test_links_survive_standalone_install(self):
         for doc in ROOT.rglob("*.md"):
             base = SKILL if doc.is_relative_to(SKILL) else ROOT
@@ -172,5 +182,8 @@ class Reviews(Scratch):
             put(0, frame)
             put(1, frame)
         self.assertGreater(target.stat().st_size, 0)
+        metadata = subprocess.check_output(["ffprobe", "-v", "error", "-show_entries",
+                                            "format_tags=comment", "-of", "json", str(target)])
+        self.assertNotIn(b"Blender", metadata)
         with self.assertRaises(FileExistsError), preview(target, 64, 32, 24, 2):
             pass

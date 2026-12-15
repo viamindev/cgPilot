@@ -1,0 +1,10 @@
+{
+  "name": "cgpilot",
+  "description": "Art direction, project organization and production reviews for CG scenes and animation.",
+  "license": "MIT",
+  "repository": "https://github.com/viamindev/cgPilot",
+  "version": "0.1.0",
+  "author": {
+    "name": "viamindev"
+  }
+}
