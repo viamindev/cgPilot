@@ -39,4 +39,6 @@ Before an expensive step, identify the visible benefit or technical need, the de
 
 ## Learn across projects
 
-Before a brief or resumption, read the current project's decisions and the user's private English journal at `~/Documents/Codex/cgPilot/Experience.md` when available. At project completion, follow the [handoff and retrospective](references/handoff.md). Keep tested techniques, one-off decisions and confirmed preferences distinct. Do not infer taste from silence, an unfinished project or your own suggestions. Keep personal notes outside the distributable skill.
+Before a new brief or resumption, follow the [journal and handoff rules](references/handoff.md). If private sync is configured, pull the journal once before reading it. Use the private English journal at `~/Documents/Codex/cgPilot/Experience.md` for confirmed preferences, tested techniques and open questions. Keep project history on the device. The current brief wins.
+
+At completion, record useful lessons in English. When private sync is enabled, push the reviewed journal after a change. Promote only repeatable, anonymized methods to the public skill through a separate reviewed change. Never copy a journal entry, project record or personal preference into the distribution.

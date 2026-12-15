@@ -70,9 +70,31 @@ options and recommend one. Stay in planning mode.
 
 This repository supplies instructions and Python helpers. Set up Blender access separately. The [video helper](skills/cgpilot/scripts/preview.py) accepts captured frames. A Solid preview can establish timing and contact. Check final reflections under shaded lighting.
 
-## What stays local
+## Memory and privacy
 
-- Personal lessons live in `~/Documents/Codex/cgPilot/Experience.md`. A fresh machine can start empty. [Project notes](skills/cgpilot/references/handoff.md), scene files, previews and assets stay outside the Git checkout. Git syncs the skill and Scout only.
+The public skill collects [reusable production methods](skills/cgpilot/references/method.md) through reviewed changes. Personal experience stays separate.
+
+| Record | Where it lives | What moves between devices |
+| --- | --- | --- |
+| General techniques | This repository | Skill updates through Git |
+| Preferences, personal lessons and open questions | `~/Documents/Codex/cgPilot/Experience.md` | Only this journal, if you opt in |
+| Shot history and decisions | Local project notes or the working scene | Nothing through journal sync |
+
+### Optional journal sync
+
+Local by default. To share the journal across your own devices, create a dedicated **private** GitHub repository and sign in to [GitHub CLI](https://cli.github.com/) on each machine. Anyone with access to that repository can read the journal and its history. Keep project details and credentials out of it.
+
+From the installed folder containing `SKILL.md`, replace `OWNER/REPO` with that private repository.
+
+```sh
+python3 scripts/journal.py connect OWNER/REPO
+python3 scripts/journal.py pull
+```
+
+On the first device with an existing journal, review it and run `python3 scripts/journal.py push` to seed the repository. On other devices the pull retrieves the journal. Once enabled, cgPilot checks before starting or resuming a project and uploads reviewed changes at handoff. There is no background process. Conflicting edits stop sync and preserve both versions. See [conflict recovery and disconnection](skills/cgpilot/references/handoff.md#optional-private-journal-sync).
+
+### Assets
+
 - Asset search starts locally. The [asset helper](skills/cgpilot/scripts/assets.py) contacts [Poly Haven](https://polyhaven.com/our-api) only with `--online`. Downloads default to 1K and a 64 MiB limit per bundle. Use `BLENDER_ASSET_POOL` to choose a shared local library.
 - The [MIT license](LICENSE) covers cgPilot. External assets retain their own terms. Check each source and preserve required credits. No model or texture packs are bundled.
 

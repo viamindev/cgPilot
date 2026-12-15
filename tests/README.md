@@ -9,7 +9,7 @@ python3 -m pip install PyYAML
 python3 -B -m unittest discover -s tests -v
 ```
 
-The tests use temporary files, synthetic frames and simulated network responses. They exercise metadata, local links, glTF dependencies, interrupted downloads, file integrity, versioned reviews and video encoding. Live Blender saves, real asset availability and artistic quality need separate checks.
+The tests use temporary files, synthetic frames and simulated network responses. They exercise metadata, local links, glTF dependencies, interrupted downloads, file integrity, versioned reviews and video encoding. Journal tests use an in-memory GitHub substitute and two temporary device folders to check opt-in, private destinations, concurrent edits and exclusions. They need no GitHub credentials. Live Blender saves, real asset availability and artistic quality need separate checks.
 
 ## Behavior checks
 
