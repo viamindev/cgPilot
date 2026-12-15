@@ -1,0 +1,30 @@
+# Private production records and working files
+Experience.md
+Projects/
+Decisions.md
+Cache/
+Blender Assets/
+Previews/
+*.blend*
+*.glb
+*.gltf
+*.fbx
+*.hdr
+*.exr
+*.mp4
+*.mov
+*.zip
+.partial-*/
+.asset-*/
+.review-*/
+.viewport-*/
+
+# Local configuration and caches
+.env
+.env.*
+.codex/
+.scratch/
+.DS_Store
+__pycache__/
+*.py[cod]
+.venv/

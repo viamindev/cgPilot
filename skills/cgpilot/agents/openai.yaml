@@ -1,0 +1,4 @@
+interface:
+  display_name: "cgPilot"
+  short_description: "Art direction and efficient Blender scene production"
+  default_prompt: "Use $cgpilot to turn my idea into a shot brief. Start with the mood and story, then suggest camera and lighting options and recommend one. Wait for my go-ahead before production."
