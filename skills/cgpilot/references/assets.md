@@ -6,9 +6,17 @@ Source only what the assignment needs. During a workflow discussion or creative 
 
 1. **Describe the surface and geometry separately.** For worn oak, identify board width, joints, grain, polish and grazing response. For a chair, identify arm profile, seat depth, seams, the back, the underside and upholstery curves. Start both searches before detailing.
 2. **Set the substitution boundary.** Preserve an approved product or recognizable identity when required. For substitutes, preserve class, era, proportions, the visible side and action. Check permitted user assets and local public caches first. Search original sources by exact designation, then category and defining features. Check thumbnails and specifications before downloading.
-3. **Verify the specific source.** Consider [Poly Haven](https://polyhaven.com/) for models, PBR and HDR environments, [ambientCG](https://ambientcg.com/) for scanned surfaces and [Blend Swap](https://www.blendswap.com/) or [Sketchfab](https://sketchfab.com/) for specific shapes. Use alternatives when better suited. Check the original listing, creator, license, permitted use, download and file format. An attractive preview is insufficient evidence of an available model. Respect access controls, costs and private assets.
+3. **Search Fab first for new models.** Use the [source order](#source-order) below. Verify the listing, creator, current price, license, download availability and compatible files. Respect the artist's source restrictions, access controls and budget.
 4. **Compare viable options.** Prioritize silhouette and scale, required maps and visible details, separable moving parts, adaptation time and memory. Highlight continuity matters more than a raw polygon count on a polished close-up. Return one winner and one fallback if useful. Stop when the candidate meets the shot requirements.
 5. **Adapt before rebuilding.** Try a similar model, material replacement or donor parts. Model the missing geometry only if a suitable base is unavailable and the user allows it. State the reason. If manual replacement is forbidden, preserve the original or label a temporary proxy and explain what remains unresolved.
+
+## Source order
+
+- **Existing work.** Reuse a suitable approved asset before searching online. Preserve any explicit source or licensing requirement.
+- **Fab first.** Start an external model search with [Fab, Price set to Free](https://www.fab.com/search?is_free=1). Select 3D and compatible formats. For scanned objects, vegetation and surfaces, start with [free Quixel Megascans](https://www.fab.com/sellers/Quixel%20Megascans?is_free=1). For manufactured or rigged assets search across Fab publishers. Check [the actual product page](https://dev.epicgames.com/documentation/fab/purchasing-and-downloading-assets-in-fab) for price at the applicable tier and [source files versus reference-only access](https://www.fab.com/eula). A free badge alone does not establish suitability for a particular application or redistribution.
+- **Other sources.** When a free Fab listing falls short or access is unavailable, try [Poly Haven](https://polyhaven.com/) for models, PBR and HDR environments, [ambientCG](https://ambientcg.com/) for scanned surfaces, [Blend Swap](https://www.blendswap.com/) or [Sketchfab](https://sketchfab.com/) for specific shapes. Prefer a suitable free equivalent over imposing a new cost. If the budget allows a paid suggestion, explain what it improves and quote the current price. Never purchase without authorization.
+
+Use Fab's public catalog for discovery. The local helper below searches local files and Poly Haven. A helper result cannot establish availability on Fab.
 
 ## Local commands
 

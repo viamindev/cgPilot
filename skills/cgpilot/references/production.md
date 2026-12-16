@@ -1,5 +1,7 @@
 # Motion and efficient previews
 
+Use the [project render target](rendering.md) for every host and engine. Plan [source passes and compositing outputs](layout.md#render-and-compositing-handoff) before any production run. Keep an authorized viewport review independent of the final render profile.
+
 ## Cost of a change
 
 Identify dependencies first. A road edit can affect four tire contact patches, suspension, roll, wheel visibility and puddles. A wall fixture can affect visible filaments, spill, halo and nearby reflections. Run the cheapest relevant checks first. Avoid regenerating the library, forest, rig or full video for a local detail.

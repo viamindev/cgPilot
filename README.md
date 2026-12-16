@@ -12,22 +12,22 @@ Work in the application your project uses. Blender is the first choice for a new
 
 ## Install
 
-| Client | Invoke | Suggested lead | Optional Scout |
-| --- | --- | --- | --- |
-| Codex | `$cgpilot` | GPT-6.3 Astra, high or above | `cgpilot_scout` |
-| Claude Code | `/cgpilot` | Opus 5.5, medium or high | `cgpilot-scout` with Sonnet, medium |
+| Client | Invoke | Suggested lead | Model reviewer | Asset search |
+| --- | --- | --- | --- | --- |
+| Codex | `$cgpilot` | GPT-6.3 Astra, high or above | `cgpilot_reviewer` · Astra, medium | `cgpilot_scout` |
+| Claude Code | `/cgpilot` | Opus, medium or high | `cgpilot-reviewer` · Opus, low | `cgpilot-scout` · Sonnet, medium |
 
 Choose one install method per client. See the [model guide](skills/cgpilot/references/models.md) for session commands, task-specific settings and provider differences. No global model settings are changed.
 
 ### Quick start in Codex
 
-Paste this into Codex with the [skill installer](https://learn.chatgpt.com/docs/build-skills) available. This installs the core skill for solo use.
+Paste this into Codex with the [skill installer](https://learn.chatgpt.com/docs/build-skills) available. This installs the core skill. Independent review can use a permitted helper with the supplied [brief](skills/cgpilot/references/team.md#independent-review). The checkout below adds dedicated roles.
 
 ```text
 $skill-installer install https://github.com/viamindev/cgPilot/tree/main/skills/cgpilot
 ```
 
-### From a checkout with Scout
+### From a checkout with Reviewer and Scout
 
 Clone once on macOS or Linux. Review the files, then use the sections for your clients. These commands assume fresh installs and default home paths. If a target already exists, preserve local edits and reconcile the existing installation first.
 
@@ -35,7 +35,7 @@ Clone once on macOS or Linux. Review the files, then use the sections for your c
 git clone https://github.com/viamindev/cgPilot.git "$HOME/developer/cgPilot"
 ```
 
-**Codex** uses a [skill](https://learn.chatgpt.com/docs/build-skills) and a [custom agent](https://learn.chatgpt.com/docs/agent-configuration/subagents).
+**Codex** uses a [skill](https://learn.chatgpt.com/docs/build-skills) and two [custom agents](https://learn.chatgpt.com/docs/agent-configuration/subagents).
 
 ```sh
 (
@@ -43,7 +43,8 @@ git clone https://github.com/viamindev/cgPilot.git "$HOME/developer/cgPilot"
   cd "$HOME/developer/cgPilot"
   skill="$HOME/.agents/skills/cgpilot"
   scout="$HOME/.codex/agents/cgpilot/cgpilot_scout.toml"
-  for path in "$skill" "$HOME/.codex/skills/cgpilot" "$scout" "$HOME/.codex/agents/cgpilot_scout.toml"
+  reviewer="$HOME/.codex/agents/cgpilot/cgpilot_reviewer.toml"
+  for path in "$skill" "$HOME/.codex/skills/cgpilot" "$scout" "$reviewer" "$HOME/.codex/agents/cgpilot_scout.toml" "$HOME/.codex/agents/cgpilot_reviewer.toml"
   do
     if [ -e "$path" ] || [ -L "$path" ]; then
       echo "Already installed at $path. Review your existing installation first."
@@ -53,10 +54,11 @@ git clone https://github.com/viamindev/cgPilot.git "$HOME/developer/cgPilot"
   mkdir -p "$HOME/.agents/skills" "$HOME/.codex/agents/cgpilot"
   ln -s "$PWD/skills/cgpilot" "$skill"
   ln -s "$PWD/agents/cgpilot_scout.toml" "$scout"
+  ln -s "$PWD/agents/cgpilot_reviewer.toml" "$reviewer"
 )
 ```
 
-**Claude Code** reads the same [skill](https://code.claude.com/docs/en/skills) with a Markdown [subagent](https://code.claude.com/docs/en/sub-agents).
+**Claude Code** reads the same [skill](https://code.claude.com/docs/en/skills) with Markdown [subagents](https://code.claude.com/docs/en/sub-agents).
 
 ```sh
 (
@@ -64,7 +66,8 @@ git clone https://github.com/viamindev/cgPilot.git "$HOME/developer/cgPilot"
   cd "$HOME/developer/cgPilot"
   skill="$HOME/.claude/skills/cgpilot"
   scout="$HOME/.claude/agents/cgpilot-scout.md"
-  for path in "$skill" "$scout"
+  reviewer="$HOME/.claude/agents/cgpilot-reviewer.md"
+  for path in "$skill" "$scout" "$reviewer"
   do
     if [ -e "$path" ] || [ -L "$path" ]; then
       echo "Already installed at $path. Review your existing installation first."
@@ -74,10 +77,13 @@ git clone https://github.com/viamindev/cgPilot.git "$HOME/developer/cgPilot"
   mkdir -p "$HOME/.claude/skills" "$HOME/.claude/agents"
   ln -s "$PWD/skills/cgpilot" "$skill"
   ln -s "$PWD/agents/cgpilot-scout.md" "$scout"
+  ln -s "$PWD/agents/cgpilot-reviewer.md" "$reviewer"
 )
 ```
 
-To try cgPilot for one Claude Code session without personal links, use `claude --plugin-dir "$HOME/developer/cgPilot"`. The [plugin name](https://code.claude.com/docs/en/plugins/manifest-reference) comes from the folder. With this checkout, use `/cgPilot:cgpilot` and `cgPilot:cgpilot-scout`.
+If Scout is already installed from this checkout, add only the missing reviewer link for your client. Where the host requires regular files, copy the corresponding profile and refresh the copy after updates.
+
+To try cgPilot for one Claude Code session without personal links, use `claude --plugin-dir "$HOME/developer/cgPilot"`. The [plugin name](https://code.claude.com/docs/en/plugins/manifest-reference) comes from the folder. With this checkout, use `/cgPilot:cgpilot`, `cgPilot:cgpilot-reviewer` and `cgPilot:cgpilot-scout`.
 
 Start a fresh session. Both linked installations read from the same checkout. Review incoming changes and update with `git pull --ff-only`. To pin a reviewed revision in a clean checkout, use `git switch --detach <commit-sha>`. Switch back with `git switch main`.
 
@@ -96,8 +102,11 @@ and recommend one. Stay in planning mode.
 
 - **Plan and direct.** Start with a [short interview](skills/cgpilot/references/interview.md). Compare [camera and light](skills/cgpilot/references/cinematography.md) at the choices that affect the shot.
 - **Plan the edit.** Ask “How many shots do we need, and what connects them?” Compare two or three rhythms at the same running time. The [sequence plan](skills/cgpilot/references/sequence.md) maps the chosen cut from one shot to the next and identifies which joins to revisit after a change. [See the six-second example](docs/street-at-dusk.md#choosing-an-edit).
-- **Source before modeling.** Check [PBR sets and existing models](skills/cgpilot/references/assets.md) independently. Verify licenses, scale, silhouette and moving parts. [Scout](skills/cgpilot/references/team.md) can research in parallel. One lead edits the scene.
-- **Produce and review.** [Batch changes](skills/cgpilot/references/production.md), check the right frames and keep approvals together. The [Blender guide](skills/cgpilot/references/blender.md) covers native saves and Solid capture. Use the host's own tools elsewhere. The optional encoder accepts RGBA8 frames and requires FFmpeg with libx264 and ffprobe.
+- **Source before modeling.** Reuse approved assets. Search [free models on Fab](https://www.fab.com/search?is_free=1) first for new geometry, starting with [Quixel Megascans](https://www.fab.com/sellers/Quixel%20Megascans?is_free=1) for scans. Check [PBR maps and geometry](skills/cgpilot/references/assets.md) independently. Verify price, license, source formats, scale, silhouette and moving parts. [Scout](skills/cgpilot/references/team.md) can research in parallel. One lead edits the scene.
+- **Review important models.** Every model that shapes the composition gets an [independent decision](skills/cgpilot/references/review.md#independent-model-review). Reviewer scores visible quality, identifies the evidence and rechecks corrections before dependent work proceeds. Related models can share a review. Artist approvals remain separate.
+- **Inspect surfaces.** Use a [final-quality render](skills/cgpilot/references/review.md#standalone-asset-stills) for individual assets. Check scale, texture direction, relief and reflections. A lightweight movie can still cover timing and staging. Respect render restrictions and label unverified materials.
+- **Match render quality across shots.** Set one [quality target](skills/cgpilot/references/rendering.md) per project. Choose native sampling, scheduling and reconstruction controls for each application and renderer. Check the effective settings before queueing each shot. A read-only helper compares native values. The [Cycles adapter](skills/cgpilot/references/blender.md#cycles-quality-profile) can also apply a balanced starting profile in memory.
+- **Produce and deliver.** [Batch changes](skills/cgpilot/references/production.md) and keep approvals together. The [Blender guide](skills/cgpilot/references/blender.md) covers native saves, asset renders and Solid capture. Use the host's own tools elsewhere. The optional encoder accepts RGBA8 frames and requires FFmpeg with libx264 and ffprobe.
 
 ## New projects
 
@@ -115,7 +124,23 @@ BlueHour/
   Previews/
 ```
 
-[PROJECT.md](skills/cgpilot/assets/PROJECT.md) holds working paths, decisions and handoff notes. The [layout guide](skills/cgpilot/references/layout.md) covers relative links, optional folders and existing projects. Keep one native master and one version per review, with matching A/B alternatives under `Previews/v003/Stills/` and `Previews/v003/Shots/`. Initialization never opens the scene application.
+[PROJECT.md](skills/cgpilot/assets/PROJECT.md) holds working paths, decisions and handoff notes. The [layout guide](skills/cgpilot/references/layout.md) covers relative links, optional folders and existing projects. Keep one native master per editable scene. Publish one number per review, including A/B variants. Initialization never opens the scene application.
+
+For [independent shots](skills/cgpilot/references/layout.md#multiple-shots), organize by section, then shot ID. The first command below prepares two shots for rendering and [compositing](skills/cgpilot/references/layout.md#render-and-compositing-handoff). The second adds a cache and scripts for one shot. Assets, review numbering and the project record stay shared.
+
+```sh
+python3 skills/cgpilot/scripts/project.py shot "$HOME/Projects/BlueHour" SH010 SH020 --include Renders Comp
+python3 skills/cgpilot/scripts/project.py shot "$HOME/Projects/BlueHour" SH020 --include Cache Scripts
+```
+
+| Project section | Example after production starts |
+| --- | --- |
+| Native work | `Scenes/SH010/Workshop.<native-extension>` |
+| One review across shots | `Previews/SH010/v003/Stills/`, `Previews/SH020/v003/Shots/` |
+| Render sources | `Renders/SH010/Beauty/v002/`, `Renders/SH010/Passes/v002/` |
+| Compositing | `Comp/SH010/` with `Projects/`, `Media/`, `Precomps/` and `Output/` |
+
+The commands preserve existing files and create no empty versions, media or native projects. A project with a single shared master can continue to use `Previews/v###/`.
 
 ## Memory and privacy
 
@@ -142,7 +167,7 @@ On the first device with an existing journal, review it and run `python3 scripts
 
 ### Assets
 
-- Asset search starts locally. The [asset helper](skills/cgpilot/scripts/assets.py) contacts [Poly Haven](https://polyhaven.com/our-api) only with `--online`. Downloads default to 1K and a 64 MiB limit per bundle. Use `CGPILOT_ASSET_POOL` to choose a shared local library.
+- The agent checks Fab through its public catalog. The [asset helper](skills/cgpilot/scripts/assets.py) searches local files and contacts [Poly Haven](https://polyhaven.com/our-api) only with `--online`. Its downloads default to 1K and a 64 MiB limit per bundle. Use `CGPILOT_ASSET_POOL` to choose a shared local library.
 - The [MIT license](LICENSE) covers cgPilot. External assets retain their own terms. Check each source and preserve required credits. No model or texture packs are bundled.
 
 ## Contribute

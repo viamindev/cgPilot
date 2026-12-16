@@ -11,6 +11,11 @@ OPTIONAL = ("References", "Assets/Models", "Assets/Textures", "Assets/Materials"
             "Assets/HDRIs", "Assets/Rigs", "Assets/Audio", "Assets/Plates",
             "Cache", "Renders", "Comp", "Exports", "Delivery", "Scripts")
 TEMPLATE = Path(__file__).resolve().parents[1] / "assets/PROJECT.md"
+SHOT_SECTIONS = ("References", "Cache", "Renders", "Comp", "Exports", "Scripts")
+SHOT_PARTS = {
+    "Renders": ("Beauty", "Passes"),
+    "Comp": ("Projects", "Media", "Precomps", "Output"),
+}
 
 
 def _managed(root):
@@ -21,7 +26,7 @@ def _managed(root):
         return b"<!-- cgPilot project layout v1 -->" in file.read(1024)
 
 
-def prepare(root, include=()):
+def prepare(root, include=(), *, shots=()):
     """Initialize a new project or extend a layout created by this helper."""
     root = Path(root).expanduser().absolute()
     note = root / "PROJECT.md"
@@ -30,7 +35,19 @@ def prepare(root, include=()):
         raise ValueError("Use a local project root and supported sections.")
     if root.exists() and not _managed(root) and any(p.name != ".DS_Store" for p in root.iterdir()):
         raise ValueError("Existing project. Inspect its layout and keep its current paths.")
-    for name in (*BASE, *include):
+    directories = [*BASE, *include]
+    if shots:
+        if not set(include) <= set(SHOT_SECTIONS):
+            raise ValueError("Select shot-specific sections only.")
+        for shot in shots:
+            if (not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]*", shot)
+                    or re.fullmatch(r"CON|PRN|AUX|NUL|COM[1-9]|LPT[1-9]|v[0-9]+|Edit", shot, re.I)):
+                raise ValueError(f"Expected a portable shot ID: {shot}")
+            for section in ("Scenes", "Previews", *include):
+                folder = Path(section) / shot
+                directories.append(folder)
+                directories.extend(folder / part for part in SHOT_PARTS.get(section, ()))
+    for name in directories:
         path = root / name
         if path.is_symlink() or (path.exists() and not path.is_dir()):
             raise ValueError(f"Unexpected directory target: {path}")
@@ -38,7 +55,7 @@ def prepare(root, include=()):
     if not note.exists():
         with note.open("x", encoding="utf-8") as out:
             out.write(template)
-    for name in (*BASE, *include):
+    for name in directories:
         (root / name).mkdir(parents=True, exist_ok=True)
     return root
 
@@ -63,7 +80,8 @@ class Project:
         self.master = p.parent.resolve(strict=True) / p.name
         parent = self.master.parent
         if root is None:
-            root = parent.parent if parent.name == "Scenes" and _managed(parent.parent) else parent
+            scenes = parent if parent.name == "Scenes" else parent.parent
+            root = scenes.parent if scenes.name == "Scenes" and _managed(scenes.parent) else parent
         self.root = Path(root).expanduser().resolve(strict=True)
         self.master.relative_to(self.root)
         self._initial = _stamp(self.master)
@@ -120,20 +138,34 @@ class Project:
         if root.is_symlink():
             raise ValueError("Previews must be local to the project")
         root.mkdir(exist_ok=True)
-        last = max((int(p.name[1:]) for p in root.iterdir()
-                    if re.fullmatch(r"v[0-9]+", p.name, re.I)), default=0)
-        final = root / f"v{last + 1:03d}"
+        # Explicit shot folders identify this layout. A single master and legacy
+        # productions can continue to use Previews/v###.
+        parent = self.master.parent
+        owner = parent.name if parent.parent == self.root / "Scenes" else None
+        scopes = {}
+        for folder in root.iterdir():
+            scene_dir = self.root / "Scenes" / folder.name
+            if not scene_dir.is_dir():
+                continue
+            if folder.is_symlink() or scene_dir.is_symlink() or not folder.is_dir():
+                raise ValueError(f"Unexpected shot folder: {folder}")
+            scopes[folder.name] = folder
+        versions = (int(p.name[1:]) for folder in (root, *scopes.values())
+                    for p in folder.iterdir() if re.fullmatch(r"v[0-9]+", p.name, re.I))
+        version = f"v{max(versions, default=0) + 1:03d}"
         with tempfile.TemporaryDirectory(prefix=".review-", dir=root) as tmp:
-            batch = _Batch(Path(tmp) / "media", final)
+            batch = _Batch(Path(tmp), root, version, owner, scopes)
             yield batch
             self._unchanged()
             batch.publish()
 
 
 class _Batch:
-    def __init__(self, stage, final):
-        self._stage, self.folder = stage, final
-        self._files = set()
+    def __init__(self, stage, root, version, owner, scopes):
+        self._stage, self._root, self._files = stage, root, set()
+        self._version_roots = (root, *scopes.values())
+        self._scopes = scopes if owner in scopes else {}
+        self.folder = self._scopes.get(owner, root) / version
 
     def path(self, shot, variant="", *, frame=None, ext=None):
         """Return a temporary output name. After publication use batch.files."""
@@ -149,7 +181,11 @@ class _Batch:
         allowed = {"png","jpg","jpeg","exr","webp","tif","tiff"} if frame is not None else {"mp4","mov","webm"}
         if ext not in allowed:
             raise ValueError(f"Unsupported {kind} format")
-        rel = Path(kind) / f"{shot}_{self.folder.name}{suffix}.{ext}"
+        if (self._scopes and shot not in self._scopes
+                and re.fullmatch(r"(?:SQ[0-9]+_)?SH[0-9]+", shot, re.I)):
+            raise ValueError(f"Prepare the shot folder before review: {shot}")
+        owner = self._scopes.get(shot, self.folder.parent)
+        rel = owner.relative_to(self._root) / self.folder.name / kind / f"{shot}_{self.folder.name}{suffix}.{ext}"
         if rel in self._files:
             raise FileExistsError(rel)
         p = self._stage / rel
@@ -159,19 +195,44 @@ class _Batch:
 
     @property
     def files(self):
-        return [self.folder / rel for rel in sorted(self._files)]
+        return [self._root / rel for rel in sorted(self._files)]
 
     def publish(self):
         if not self._files:
             raise ValueError("Empty review")
-        if self.folder.exists() or self.folder.is_symlink():
-            raise FileExistsError(self.folder)
         if self._stage.is_symlink() or any(p.is_symlink() for p in self._stage.rglob("*")):
             raise ValueError("Unexpected linked path in review")
         actual = {p.relative_to(self._stage) for p in self._stage.rglob("*") if p.is_file()}
         if actual != self._files or any(_stamp(self._stage/r) is None for r in actual):
             raise ValueError("Incomplete review or unexpected file")
-        self._stage.rename(self.folder)
+        if self._root.is_symlink():
+            raise ValueError("Previews must be local to the project")
+        # A separate shot may have completed a different review while we staged.
+        # Hold the version only during publication, never during a render.
+        claim = self._root / (".publishing-" + self.folder.name)
+        claim.touch(exist_ok=False)
+        try:
+            self._publish_folders()
+        finally:
+            claim.unlink()
+
+    def _publish_folders(self):
+        for parent in self._version_roots:
+            if parent.is_symlink():
+                raise ValueError(f"Unexpected linked preview folder: {parent}")
+            version = parent / self.folder.name
+            if version.exists() or version.is_symlink():
+                raise FileExistsError(version)
+        folders = sorted({p.parent.parent for p in self._files})
+        moved = []
+        try:
+            for rel in folders:
+                (self._stage / rel).rename(self._root / rel)
+                moved.append(rel)
+        except OSError:
+            for rel in reversed(moved):
+                (self._root / rel).rename(self._stage / rel)
+            raise
 
 
 if __name__ == "__main__":
@@ -181,8 +242,12 @@ if __name__ == "__main__":
     init = commands.add_parser("init", help="Prepare one CG project root")
     init.add_argument("root", type=Path)
     init.add_argument("--include", nargs="+", choices=OPTIONAL, default=())
+    shot = commands.add_parser("shot", help="Prepare shot folders under one project root")
+    shot.add_argument("root", type=Path)
+    shot.add_argument("shots", nargs="+", metavar="ID")
+    shot.add_argument("--include", nargs="+", choices=SHOT_SECTIONS, default=())
     args = parser.parse_args()
     try:
-        print(prepare(args.root, args.include))
+        print(prepare(args.root, args.include, shots=getattr(args, "shots", ())))
     except (OSError, ValueError) as exc:
         parser.error(str(exc))

@@ -1,6 +1,6 @@
-# Lead artist and scout
+# Lead artist, Scout and Reviewer
 
-Delegate one independent task when permission, tools and useful parallel work are available. For a small correction, work alone. During a workflow discussion, do not send a scout to collect models. If a helper is unavailable, perform the necessary research sequentially. Report delegation only once it has actually started.
+Keep one writer. Use Scout for independent sourcing when permitted and useful. Assign Reviewer to each [important model](review.md#independent-model-review) before advancing dependent work. During discussion alone, do not launch production, collect assets or assign speculative reviews. Report delegation only once it has actually started.
 
 **Lead artist.** Own the brief, user conversation, working master, downloads, verification, adaptation and final review. While a scout researches, work on the agreed camera, scale, support points, timing or existing scene. Divide categories if both are sourcing. Use a single production session on constrained hardware.
 
@@ -10,14 +10,18 @@ Delegate one independent task when permission, tools and useful parallel work ar
 
 Adapt this brief to the actual need.
 
-> Find realistic PBR sets for the specified surface, wear and scale, and ready-made models for the required period, silhouette, visible sides and rig. Respect the approved elements, allowable alternatives, source access, license needs and budget. Work read-only. Do not launch a scene application, download packages, change files or start helpers. Send the most useful result first. For each priority, provide one choice and a backup only if useful. Include a direct source or local path, credit, terms, available channels or geometry, estimated memory cost if known, visible differences and unknowns. Distinguish a listing from a confirmed download and a verified local file.
+> Find realistic PBR sets and existing models for the required scale, appearance, visible sides and rig. Follow the [source order](assets.md#source-order). After approved local files, search free Fab listings first for new models. Prioritize Quixel Megascans for scans. Respect the approved elements, alternatives, access, licensing and budget. Work read-only. Do not launch a scene application, download packages, change files or start helpers. Send one choice per need and a backup only if useful. Include a direct link or local path, creator, price, terms, compatible formats, channels or geometry, memory cost if known, visible differences and unknowns. Distinguish a listing from a confirmed download and a verified local file.
 
 Keep private files in the authorized context. Never send an image to a third party for reverse search without permission. The lead verifies the chosen asset. Stop searching for an exact match when the approved substitute meets all relevant criteria.
 
 ## Independent review
 
-Reuse the same scout for a second pass where beneficial. Supply the reference, existing previews, camera, frame, viewing mode and constraints. Ask what to preserve and for up to three discrepancies in order of importance. Each finding should locate the problem, explain its effect and suggest the least expensive test. Reserve judgments about optical reflections and PBR response for suitable shaded evidence.
+**Reviewer.** Use `cgpilot_reviewer` in Codex or `cgpilot-reviewer` in Claude Code. Check the [reviewer settings](models.md#reviewer-settings). Use the host's advertised name for a plugin. A skill-only install can assign the same brief to an available independent helper. Keep Reviewer independent of the person or agent that built the model. Reuse that reviewer to verify corrections.
 
-The lead decides which findings warrant changes. For a real artistic fork, present two or three options and recommend one. The lead alone asks the user and publishes media. Do not start a second build based on a subjective comment.
+> Review only the supplied reference, intended use, approved frames and measurements. Work read-only. Do not edit, launch a production application, render, upload, download, read personal records or start helpers. Report in English. For every named model or distinct variant return its shot and view, a score out of ten for visible realism and quality, KEEP / FIX / NEEDS EVIDENCE, and one concrete observation. Inspect proportions, physical connections, contact, silhouette and contribution to the composition. Assess shaders, texture scale, mapping, relief and wear from the production still. Separate what the evidence establishes from open questions. Rank up to three corrections by impact. On recheck name what changed and what remains.
+
+**If tools or permissions are limited.** Use another authorized, image-capable reviewer when available and disclose the substitution. Otherwise make a lead check, label it as such and leave independent review pending. Continue unrelated work. If the missing review prevents progress, offer the artist a direct review or an explicit waiver for this scope. Never invent a second opinion, score or approval.
+
+The lead verifies findings against the reference and the artist's intent. Resolve discrepancies before treating a model as ready. For a real artistic fork, present two or three options and recommend one. The lead alone asks the artist, edits files and publishes media. A reviewer decision cannot replace the artist's approval.
 
 When paused, stop further assignments and interrupt pending work where possible. Before resuming, check what completed to avoid repeating work.

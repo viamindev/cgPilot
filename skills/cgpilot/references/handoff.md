@@ -16,6 +16,7 @@ At an agreed production milestone, update the English decisions in the [project 
 - **Approved choices.** What must stay, which alternatives and simplifications were accepted, and which placeholders still need replacement.
 - **Assets.** Scene object, source path or ID, original page, author, license and link, changes, maps, resolution and physical scale. Track private models and access restrictions locally. Keep required credits with deliveries even after packing.
 - **Controls.** Locations of the rig, lights, wind and detail controls. Identify keys affected by geometry or timing and how to recompute them. Document intentional differences between variants.
+- **Render and comp.** Record the [quality target](rendering.md), renderer-specific settings, deviations, measured cost and [source-to-output versions](layout.md#render-and-compositing-handoff). Flag unresolved paths, missing frames, untested channels or overwrite risks.
 - **Evidence.** Views actually inspected, viewing mode, observed defects, verified fixes, machine limits, work to avoid repeating and the next useful check.
 
 For an existing project, also consult a matching private project note in `~/Documents/Codex/cgPilot/Projects/` when available. Open only the relevant note. Do not create a second record if the existing project note already covers the work.

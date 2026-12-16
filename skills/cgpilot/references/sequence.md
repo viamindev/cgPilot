@@ -26,7 +26,9 @@ Make each link specific. Name the outgoing cue, transition and first readable st
 
 Use seconds until FPS is known. Then state the edit rate and frame convention. With inclusive ranges, length is last minus first plus one. Count overlapping frames once and exclude extra render handles. Check for gaps, unplanned overlaps and a mismatch with delivery length.
 
-When shots share action, map each shot to its source camera or composition and source time. Mark which animation, assets and simulations continue across cuts and which settings belong to one view. For the door above, both cameras need the same opening motion. A close-up material override can stay local.
+When shots share action, map each shot to its source camera or composition and source time. Mark which animation, assets and simulations continue across cuts and which settings belong to one view. For the door above, both cameras need the same opening motion. A close-up material override can stay local. For independent masters, follow the [multi-shot layout](layout.md#multiple-shots).
+
+Link each shot to its [production quality target](rendering.md), source render version and comp output. Check both sides of a cut for inconsistent noise, denoising, detail and viewing transforms, especially when renderers differ.
 
 ## Revise and verify
 

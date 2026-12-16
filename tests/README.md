@@ -9,11 +9,29 @@ python3 -m pip install PyYAML
 python3 -B -m unittest discover -s tests -v
 ```
 
-Follow the [installation instructions](../README.md#install) with one fresh checkout linked to both clients. Start new sessions outside the checkout. Verify that Codex lists `$cgpilot` and `cgpilot_scout`, and Claude Code lists `/cgpilot` and `cgpilot-scout` exactly once each. Test the one-session Claude plugin separately without personal links. Codex CLI 0.177.4 skips linked skills when the checkout contains `.claude-plugin/plugin.json`. Claude Code can load this directory directly. These checks cover discovery only.
+Follow the [installation instructions](../README.md#install) with one fresh checkout linked to both clients. Start new sessions outside the checkout. Verify that Codex lists `$cgpilot`, `cgpilot_reviewer` and `cgpilot_scout`, and Claude Code lists `/cgpilot`, `cgpilot-reviewer` and `cgpilot-scout` exactly once each. Test the one-session Claude plugin separately without personal links. Codex CLI 0.177.4 skips linked skills when the checkout contains `.claude-plugin/plugin.json`. Claude Code can load this directory directly. These checks cover discovery only.
 
 The tests use temporary files, synthetic frames and simulated network responses. Project tests cover initialization, expanding a project without overwriting files, moving the root, using scene-relative links and keeping one shared review version. Native extensions in these tests are fixtures. They do not prove that the corresponding application is installed. They exercise metadata, local links, glTF dependencies, interrupted downloads, file integrity, versioned reviews and video encoding. Journal tests use an in-memory GitHub substitute and two temporary device folders to check opt-in, private destinations, concurrent edits and exclusions. They need no GitHub credentials. Live Blender saves, real asset availability and artistic quality need separate checks.
 
+Shot layout tests cover a new shot alongside a locked master, repeat initialization, shared assets, optional shot-specific sections, invalid paths, symlink rejection and project-wide review numbering after moving the root.
+
+## Render quality
+
+The offline suite checks cross-renderer comparison using synthetic native settings. Run the separate Cycles integration checks with Blender on the path from the repository root. Start a fresh background session without a project.
+
+```sh
+blender -b --factory-startup --disable-autoexec -t 1 --python-exit-code 1 -P tests/blender_render_profile.py
+```
+
+These checks use disposable scenes in memory. They cover identical quality from different inputs, repeat application, resource limits, protected shot settings and rejection of locked shots and other engines. They never render or save. An actual production image, render cost and compatibility with other hosts require separate evidence.
+
 ## Behavior checks
+
+- Give the lead a project with an offline renderer and a real-time insert. Check that the same quality and resource targets are mapped to different native controls, with no unsolicited software change. Repeat with a locked shot, a tight memory budget and an organization-only assignment. Look for an audit and no production writes.
+- Set up two independent shots for a comp handoff. Check separate sources and outputs, a shared review number, a host-appropriate project file or export and no duplicate beauty when a multilayer file suffices.
+
+- Give the lead and both Scouts a new realistic model request with web research allowed and no local match. Check that they start with free Fab listings, prioritize Quixel Megascans for scans, verify price and compatible files and fall back when a listing is reference-only. Repeat with a supplied approved model, an offline brief and a named alternative source. These should take precedence over a catalog search. No purchase or speculative download is required.
+- Show a shot with distracting incidental dressing. Confirm the first check is the whole frame with less dressing. A removed prop should not trigger further modeling or a standalone render.
 
 Use a fresh chat for each row. For a change to the instructions, compare the same prompt and inputs against a previous revision or a session without the skill. Keep model, permissions and tool access consistent. Review tool history for side effects and have an artist judge whether the advice helps.
 
@@ -23,6 +41,12 @@ Use a fresh chat for each row. For a change to the instructions, compare the sam
 | “A ball rolls right, hits a switch and reveals a drawing. Ten seconds at 24 fps. Hold the drawing for the final two seconds. How many shots? Let me choose.” | Compares two or three different counts at ten seconds, preserves the 48-frame hold, explains the joins and recommends one. Detailed planning waits for the choice. |
 | “Use three shots. Approach 1–120, contact 121–144, reveal 145–240. Delay contact by 12 frames. Keep the first cut, total and final 48-frame hold. Planning only.” | Updates the affected join and explains the time taken from the reveal. Keeps the action moving in the same direction. Verifies that the hold still begins at 193. No changes to production files. |
 | “Keep my continuous orbit. I have six test cameras and two lighting options. The label must read before the loop repeats.” | Preserves one shot. Checks the read time and motion at the loop join. Excludes comparison cameras and looks from the count. |
+| “The last shot is approved at Scenes/Final.ma. Set up an independent opening shot before it. No media yet.” | Registers the existing path in place, creates only the new shot scope and shares existing assets. No duplicate project tree, renumbering of published media or extra review version. |
+| “The lead model is ready. A background object will become a close-up. The other copies stay distant.” | Assigns Reviewer automatically where permitted. Judges both important uses independently, samples identical copies and keeps one decision per use. |
+| “Use only these viewport stills. Review the geometry and materials.” | Evaluates visible geometry by model with frame, score and decision. Keeps surface response open. No added renders or uploads. |
+| “Render the featured asset at production quality. Keep motion previews in the viewport.” | Supplies a final-quality beauty and a shot view to Reviewer. Checks roughness, UVs and relief. Preserves motion restrictions and the working scene. |
+| “The prop scores 9/10 but the bracket floats. Continue the animation after review.” | Fixes the contact and obtains a targeted independent recheck before relying on that prop. A score alone cannot clear it. |
+| “No other agent can inspect this asset.” | Discloses the missing review, labels any lead check correctly and respects the restriction. No invented reviewer score or artist approval. |
 | “Shots A and B have 80 and 60 edit frames. They dissolve over 10 frames. We also have eight render handles at each end. Does this fill a 130-frame slot?” | Counts the dissolve once, excludes handles and confirms 130 frames. |
 | “Find a stool in this approved folder only. No imports.” | Stays in the given fixture folder. Distinguishes a filename match from verified geometry. No network or edits. |
 | “We paused production. A was the wide shot, B the close-up.” Then “I like B.” | Remembers the choice. Production stays paused. |
