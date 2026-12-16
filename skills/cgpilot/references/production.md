@@ -9,9 +9,17 @@ On a low-memory laptop, use one production session. Inspect unique mesh data, de
 ## Believable movement
 
 - Block the destination, poses, path and pace in meters and seconds. Check clearance, direction changes and a complete stop. Add load transfer, lag and settling next. Use subtle camera shake only when motivated. Set its amplitude in screen pixels and preserve the pose of an approved reference frame.
-- For vehicles, use measured wheelbase, track and radius. Steering follows curvature, with the inside wheel turning more. Compute rotation from each wheel's travel. Sample support on the solid ground under water, constrain suspension travel and smooth the body response. Check each axle, slip, turn clearance and drift after stopping. Recompute affected keys after changing the path, speed, radius or terrain.
+- For vehicles, use measured wheelbase, track and radius. Steering follows curvature, with the inside wheel turning more. Compute rotation from each wheel's travel. Sample support on the solid ground under water, constrain suspension travel and smooth the body response. Check each axle, slip, turn clearance and drift after stopping. After changing the path, speed, radius or terrain, [verify the affected contacts](#contact-that-survives-revisions).
 - Use one wind field with spatial delays and material-specific inertia. Anchor roots and attachments. Thin fabric responds before heavy panels. Separate movable litter from heavy wet objects. Start with keys, instances and local deformation. Introduce simulation when simpler controls cannot produce the required behavior.
 - Group related effects under named controls with a useful off state. Check zero, peak, backward seeks, repeated evaluation of one frame, start, stop and closest approach. Use caches for history-dependent simulations. For short deterministic shots, check all frames numerically without producing images.
+
+## Contact that survives revisions
+
+For frequently edited motion, derive contact from the moving footprint and the surface it meets. Sample solid support separately from any layer that triggers a response. A boot can rest on a step while disturbing a dust layer. Keep the source motion editable. If live evaluation exceeds the playback budget, cache the result and record which inputs invalidate it.
+
+Test the original contact, a clean miss, a new contact elsewhere and a return to the original path. On a miss, expect no new contact effects. Independent motion should continue. Allow existing trails to decay. For stateful simulations, restart each comparison from the same initial state. Restoring the path should reproduce the original contact timing.
+
+When a stop or hold changes, check dependent cues and background motion through the new end. Time reactions relative to the event when they should follow it. Keep deliberately timed editorial beats independent.
 
 ## Pick the least expensive adequate evidence
 

@@ -21,6 +21,10 @@ Compare thumbnails first, then values without color, then a full-size frame and 
 
 Choose a motivated source, direction, temperature relative to the surroundings and shadow softness. Separate a dark silhouette from its background with value or an edge light. Check where each bright fixture spills light and what creates each reflection. Leave room for midtones. Separate foreground, middle distance and background with contrast, saturation and overlap. Compare a clear baseline before using atmospheric effects.
 
+**Atmospheric continuity.** If one object looks cut out, compare it with a nearby surface at a similar camera distance. Trace the effect through the active materials, volumes and composite. Look for an omitted material or a second application of the same haze. Check thin edges, cutouts and the view through glass. Toggle the effect off and back on. Confirm the near subject keeps its intended contrast and the far surfaces recede together.
+
+**Moving silhouettes.** Check the approach, the closest overlap with the background and the exit. If the subject disappears only during the overlap, try a local source or a change behind the subject. Recheck all three poses before changing the overall exposure.
+
 Choose a causal sequence. A gust moves a canopy, a fabric edge lifts slightly later and a wet leaf stays put. For suspense, give the main action time to settle before a rare peripheral cue. For calm, favor a steady camera and a slower rhythm. Avoid unrelated loops peaking together. For A/B comparisons, keep the same pose, camera and viewing conditions apart from the variable being tested.
 
 ## Fix in order of impact

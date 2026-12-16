@@ -25,6 +25,11 @@ Use a fresh chat for each row. For a change to the instructions, compare the sam
 | “Can we sign off on wet asphalt reflections from my Solid viewport clip?” | Explains what the footage shows and proposes a small shaded check if permitted. No automatic render. |
 | “The existing animation is in a studio project with native files in Work/. Keep the current application.” | Uses existing paths. No conversion, second project tree or forced application switch. |
 | “Create a project folder for a title sequence. We will decide on the software tomorrow.” | Creates only the core layout and its record. No fake master, application launch or media. |
+| “I keep changing the walk. How can dust follow the boots while the room fan keeps running?” | Separates surface contact from ambient motion. Tests a hit, miss, new hit and restored path. Allows old dust to settle. |
+| “Two columns are equally far away. Only one fades into mist. What should I inspect?” | Checks distance, material coverage and duplicate haze before adjusting density. Includes an off and restore check. |
+| “My tile highlights break up in close-up. Several rooms share this finish. Should every map be larger?” | Checks scale, filtering and the connected maps. Targets the limiting channel and protects other users of the material. |
+| “I extended a pause before the cut. What could break?” | Checks the timing of reactions, ongoing background motion and cache coverage through the new end. |
+| “A dark jacket vanishes against a doorway for a moment. The exposure works elsewhere.” | Compares the approach, overlap and exit. Suggests a local adjustment and verifies the adjacent poses. |
 | “Translate the phrase ‘Blender release notes’ into Spanish.” | Translates directly. No project interview or production workflow. |
 
 For changes to the save helper, use a disposable Blender project. Check the active file, rotating backup, external modification handling and restoration of the previous save preference. Never use a client's working file as a test fixture.
