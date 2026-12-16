@@ -12,6 +12,7 @@ At an agreed production milestone, update the English decisions in the [project 
 
 - **Status.** Working file, last review batch, selected variant, shot, frame and any paused items. File existence alone cannot confirm review or delivery.
 - **Intent.** Action, framing landmarks, active camera, event frames, FPS, viewing area, agreed inclusions and exclusions.
+- **Sequence.** For an edit, carry forward the [current shot order and links](sequence.md), locked timing and any joins still awaiting review. Distinguish approved shots from an approved cut.
 - **Approved choices.** What must stay, which alternatives and simplifications were accepted, and which placeholders still need replacement.
 - **Assets.** Scene object, source path or ID, original page, author, license and link, changes, maps, resolution and physical scale. Track private models and access restrictions locally. Keep required credits with deliveries even after packing.
 - **Controls.** Locations of the rig, lights, wind and detail controls. Identify keys affected by geometry or timing and how to recompute them. Document intentional differences between variants.

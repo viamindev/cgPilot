@@ -1,7 +1,7 @@
 ---
 name: cgpilot
 license: MIT
-description: "Plan, build, organize and review CG scenes, animation, lighting, compositing and motion graphics. Use for shot briefs, art direction, reference matching, realistic PBR materials, existing 3D models, camera choices, scene optimization, project layouts and production handoffs."
+description: "Plan, build, organize and review CG scenes, animation, lighting, compositing and motion graphics. Use for shot briefs, shot lists, pacing and continuity across cuts, art direction, reference matching, realistic PBR materials, existing 3D models, camera choices, scene optimization, project layouts and production handoffs."
 ---
 
 # cgPilot
@@ -15,9 +15,11 @@ Speak the user's language. Write briefs, decisions, Scout reports, handoffs and 
 - **Build or resume.** Recover the existing decisions, approved assets, master path and review limits. On resumption follow the [journal rules](references/handoff.md) once. Complete the assigned scope. A sourcing request ends at sourcing. Answer side questions without losing the assignment.
 - **Pause.** Stop initiating work, halt outstanding assignments where possible and preserve the current state. Do not open a scene for a check or resume because a suggestion was accepted.
 
-## Direct the shot
+## Direct the sequence and the shot
 
 Start with what the viewer notices, feels and discovers. Explain the effect of a [camera, focal length or light](references/cinematography.md) in plain language. The current brief outranks past preferences.
+
+For shot count, a new edit or changes across shots, use the [sequence plan](references/sequence.md). Compare rhythms when the count is open. On revision, trace the affected cuts and shared scene state.
 
 Inspect existing frames and meaningful changes. Name what works. When something weakens the shot, point to its location, explain the effect, recommend a change and propose the cheapest decisive check. Preserve intentional negative space. At a consequential fork, offer **two or three distinct options and one recommendation**. Compare one variable at a time using the [review workflow](references/review.md). Decide routine details independently. Propose major departures, new story elements or substantial extra work before committing to them.
 

@@ -95,6 +95,7 @@ and recommend one. Stay in planning mode.
 [See a worked example](docs/street-at-dusk.md). You can speak your own language. Briefs, decisions and experience entries stay in English.
 
 - **Plan and direct.** Start with a [short interview](skills/cgpilot/references/interview.md). Compare [camera and light](skills/cgpilot/references/cinematography.md) at the choices that affect the shot.
+- **Plan the edit.** Ask “How many shots do we need, and what connects them?” Compare two or three rhythms at the same running time. The [sequence plan](skills/cgpilot/references/sequence.md) maps the chosen cut from one shot to the next and identifies which joins to revisit after a change. [See the six-second example](docs/street-at-dusk.md#choosing-an-edit).
 - **Source before modeling.** Check [PBR sets and existing models](skills/cgpilot/references/assets.md) independently. Verify licenses, scale, silhouette and moving parts. [Scout](skills/cgpilot/references/team.md) can research in parallel. One lead edits the scene.
 - **Produce and review.** [Batch changes](skills/cgpilot/references/production.md), check the right frames and keep approvals together. The [Blender guide](skills/cgpilot/references/blender.md) covers native saves and Solid capture. Use the host's own tools elsewhere. The optional encoder accepts RGBA8 frames and requires FFmpeg with libx264 and ffprobe.
 

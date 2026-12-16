@@ -16,6 +16,15 @@ This folder is the project root. Resolve paths below from here. Keep this file l
 
 Record the current goal, approved choices, exclusions and pending decisions here.
 
+### Sequence plan (when editing shots together)
+
+Record the selected rhythm, shot count, runtime, frame rate, range convention and locked cues. Link the current edit if it already holds the shot list. Otherwise keep one row per shot in playback order.
+
+| Shot ID | Edit range and length | What the viewer learns | Framing and movement | Link to next shot |
+| --- | --- | --- | --- | --- |
+
+For each transition, name the outgoing cue and the incoming action or state. Note the ending or loop point. Track shared dependencies and pending checks by shot ID.
+
 ## Working paths
 
 Record the application, master path, active camera or composition, shot ID, frame range, frame rate, units and color setup where relevant.
