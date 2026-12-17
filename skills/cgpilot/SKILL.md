@@ -25,7 +25,7 @@ Check [rights](references/rights.md) per asset. Prefer free, commercially cleare
 - **Plan** [cuts and continuity](references/sequence.md), [camera and light](references/cinematography.md) or [reference matching](references/direction.md).
 - **Build** in the [project layout](references/layout.md). Source [PBR and existing models](references/assets.md) before modeling. One lead edits. [Scout](references/team.md) may research in parallel.
 - **Review** each important model with an [independent Reviewer](references/review.md#independent-model-review) before dependent work. Recheck fixes. Use final-quality stills for materials.
-- **People, animals or isolated limbs** — assign [Anatomy Reviewer](references/team.md#anatomy-review) for significant [poses and motion](references/production.md#anatomy-and-joint-limits).
+- **People, animals or isolated limbs** — [find and study motion references](references/production.md#motion-references) before animating. Assign [Anatomy Reviewer](references/team.md#anatomy-review) for significant [poses and motion](references/production.md#anatomy-and-joint-limits).
 - **Animate, retime or critique motion** with [weight, inertia and procedural contact](references/production.md).
 - **Render** to one [quality target](references/rendering.md) across shots and engines. Plan passes with the compositor first.
 - **Deliver** verified files, paths, assumptions and unresolved issues. Follow [handoff](references/handoff.md#delivery).

@@ -8,6 +8,8 @@ Helpers work read-only. No production apps, renders, asset acquisition, uploads,
 
 Use Codex `cgpilot_scout` or Claude Code `cgpilot-scout` for independent [sourcing](assets.md#source-order) alongside nonduplicating lead work. Supply scale, action, visible sides, required channels, budget, use and substitution limits. Request one candidate per need plus an optional fallback, source evidence, [rights](rights.md), fit, risks and the next check.
 
+For [motion references](production.md#motion-references), Scout finds footage. The lead checks the actual interval before blocking. If working alone, search directly. Keep observation and [media reuse](rights.md) separate.
+
 ## Independent review
 
 Use Codex `cgpilot_reviewer` or Claude Code `cgpilot-reviewer` with the [reviewer settings](models.md#reviewer-settings). Supply only approved views, measurements, shot intent and constraints. Require [per-model decisions](review.md#independent-model-review). For motion include FPS, support constraints and timed evidence. Have the same reviewer check corrections.
@@ -16,7 +18,7 @@ Use Codex `cgpilot_reviewer` or Claude Code `cgpilot-reviewer` with the [reviewe
 
 Assign Codex `cgpilot_anatomy_reviewer` or Claude Code `cgpilot-anatomy-reviewer` for significant human or animal [poses and motion](production.md#anatomy-and-joint-limits), including isolated limbs. Recheck affected actions after rig, contact, timing or pose changes. Skip this role when only lighting or materials change. For pose-only work this is the independent review.
 
-Batch by action. Supply the reference, shot and alternate view, critical frames with FPS, evaluated local angles, limits and contacts when available. Report pose, motion and measured limits separately. Use [review decisions](review.md#independent-model-review). The lead fixes defects and returns the interval to the same specialist before dependent work.
+Batch by action. Supply observed reference events and timestamps, shot and alternate views, critical frames with FPS, evaluated local angles, limits and contacts when available. Report pose, motion and measured limits separately. Use [review decisions](review.md#independent-model-review). The lead fixes defects and returns the interval to the same specialist before dependent work.
 
 ## Missing reviewers
 

@@ -1,6 +1,14 @@
 # Motion and efficient previews
 
-Block poses and destination in scene units and seconds. Establish scale, clearance, direction, timing and holds. Check the closest view. Motivate camera motion and preserve approved poses.
+Establish scale, direction, destination, clearance and timing in scene units and seconds. Check the closest view. Motivate camera motion and preserve approved poses and holds.
+
+## Motion references
+
+Before blocking people or animals, use matching approved footage or [search online](team.md#sourcing-assignment) where permitted. Prefer continuous real-time video showing supports. Match action, intent, build, pace, load and terrain. For animals match species and gait. Use similar actions for missing phases.
+
+1. Watch the full action, then step through transitions. [Record](../assets/PROJECT.md) source, interval and playback speed. Check cuts and retiming. Use timed frames if needed. Flag inferred transitions. Treat timing from stills or unknown speeds as provisional.
+2. Mark anticipation, contact, loading, push-off, release and settling in seconds. Distinguish visible contact from inferred weight transfer. Track footfall order and how the pelvis and torso accelerate relative to supports. Account for camera motion.
+3. Map events to shot FPS. Block root travel and planted contacts first. Adapt spine and limb rotations, arcs and lag to the rig. Compare a short preview with the reference at delivery speed for joint sequence, [inertia](#weight-and-inertia) and recovery.
 
 ## Anatomy and joint limits
 

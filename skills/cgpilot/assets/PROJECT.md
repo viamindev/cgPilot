@@ -15,7 +15,7 @@ Record FPS, units, color, frame convention, total duration, locks and the final 
 | Shot | Edit and source ranges | Master in Scenes/, camera or comp | Purpose, action and next cue | Status and review |
 | --- | --- | --- | --- | --- |
 
-Note rig controls, load, contacts, free motion, cache invalidation and evidence.
+For movement, note reference source, time range, playback speed, key events and timing assumptions. Track rig controls, load, contacts, free motion and cache invalidation.
 
 ## Model reviews
 

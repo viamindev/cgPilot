@@ -123,7 +123,7 @@ and recommend one. Stay in planning mode.
 - [Plan the brief](skills/cgpilot/references/interview.md), choose [camera and light](skills/cgpilot/references/cinematography.md) and compare [cuts](skills/cgpilot/references/sequence.md) at the same runtime.
 - [Source PBR and models](skills/cgpilot/references/assets.md) before building. [Scout](skills/cgpilot/references/team.md) can research in parallel. One lead edits.
 - [Review each important model](skills/cgpilot/references/review.md#independent-model-review). Check geometry in context and [surfaces in a production still](skills/cgpilot/references/review.md#standalone-asset-stills).
-- For a significant pose or motion change, [Anatomy Reviewer](skills/cgpilot/references/team.md#anatomy-review) checks joint limits, deformation and contact. The lead makes edits and returns the affected interval for review.
+- [Study matching movement](skills/cgpilot/references/production.md#motion-references) before animating people or animals. [Anatomy Reviewer](skills/cgpilot/references/team.md#anatomy-review) checks timing, joint limits, deformation and contact. The lead corrects and resubmits the affected interval.
 - Check [weight and inertia](skills/cgpilot/references/production.md#weight-and-inertia), share a [render quality target](skills/cgpilot/references/rendering.md) and [carry sound across cuts](skills/cgpilot/references/craft.md#soundcraft).
 - Use [Blender's native workflow](skills/cgpilot/references/blender.md) for saves and capture. The optional viewport encoder requires FFmpeg with libx264 and ffprobe.
 
