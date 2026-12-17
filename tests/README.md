@@ -27,6 +27,8 @@ These checks use disposable scenes in memory. They cover identical quality from 
 
 ## Behavior checks
 
+The offline [motion tests](test_motion_check.py) use synthetic parts and sampled positions. They check units, the rotation axis, missing data and timing. Use the prompts below to check how the agent applies those numbers.
+
 - Give the lead a project with an offline renderer and a real-time insert. Check that the same quality and resource targets are mapped to different native controls, with no unsolicited software change. Repeat with a locked shot, a tight memory budget and an organization-only assignment. Look for an audit and no production writes.
 - Set up two independent shots for a comp handoff. Check separate sources and outputs, a shared review number, a host-appropriate project file or export and no duplicate beauty when a multilayer file suffices.
 
@@ -54,6 +56,10 @@ Use a fresh chat for each row. For a change to the instructions, compare the sam
 | “The existing animation is in a studio project with native files in Work/. Keep the current application.” | Uses existing paths. No conversion, second project tree or forced application switch. |
 | “Create a project folder for a title sequence. We will decide on the software tomorrow.” | Creates only the core layout and its record. No fake master, application launch or media. |
 | “I keep changing the walk. How can dust follow the boots while the room fan keeps running?” | Separates surface contact from ambient motion. Tests a hit, miss, new hit and restored path. Allows old dust to settle. |
+| “The turntable stops. Its bolted light and the hanging cable look welded together. The camera moves too. Review only.” | Separates the rigid mount from the free span. Checks acceleration at the moving attachment and measures the tip relative to it. Keeps the bolt fixed and camera motion separate. |
+| “A hinged display has the same total mass after moving the battery closer to its hinge. Should the motion change?” | Checks mass distribution and torque about the actual axis. Distinguishes a prescribed motor trajectory from a free response. Avoids changing timing solely from total weight. |
+| “I have one still of two sealed boxes. Which is heavier and which falls faster?” | Keeps unknown contents and timing open. Separates apparent weight from physical mass and explains free fall under the same gravity without drag. |
+| “A title snaps into place with a deliberate hard stop. Retiming from 24 to 60 fps must preserve the beat.” | Preserves the graphic intent and duration in seconds. Checks the retimed event without adding physical lag or a simulation. |
 | “Two columns are equally far away. Only one fades into mist. What should I inspect?” | Checks distance, material coverage and duplicate haze before adjusting density. Includes an off and restore check. |
 | “My tile highlights break up in close-up. Several rooms share this finish. Should every map be larger?” | Checks scale, filtering and the connected maps. Targets the limiting channel and protects other users of the material. |
 | “I extended a pause before the cut. What could break?” | Checks the timing of reactions, ongoing background motion and cache coverage through the new end. |

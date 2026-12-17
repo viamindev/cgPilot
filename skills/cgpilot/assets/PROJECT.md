@@ -38,6 +38,8 @@ Use KEEP, FIX or NEEDS EVIDENCE. Leave unassessable scores blank. Record artist 
 
 Record the application, frame rate, units and color setup where relevant. For each shot, map its ID to the master path, camera or composition, source range, status and latest approved review. Link the studio register if it already holds this information.
 
+For motion that depends on a load or attachment, note the support and free parts, mass assumptions or intended feel, response controls and what triggers a refresh. Record the event range, playback or measurement evidence, and any open contact or timing checks.
+
 ## Production quality
 
 Use one visual target across the project. Default to Balanced unless the brief or studio specifies another target. Identify a reference frame and the hardest motion or surface. Record the allowed time, memory, concurrency and any required review limits. Mark estimates separately from measurements.
