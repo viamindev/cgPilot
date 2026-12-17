@@ -26,7 +26,7 @@ Keep existing native files and the artist's choice of software. Editing needs a 
 
 | Role | Codex | Claude Code |
 | --- | --- | --- |
-| Lead | `$cgpilot` · GPT-6.3 Astra, high or above | `/cgpilot` · Opus, medium or high |
+| Lead | `$cgpilot` · GPT-6.3 Astra with `persistent` effort (recommended) | `/cgpilot` · Opus, medium or high |
 | Model review | `cgpilot_reviewer` · Astra, medium | `cgpilot-reviewer` · Opus, low |
 | [Anatomy review](skills/cgpilot/references/team.md#anatomy-review) | `cgpilot_anatomy_reviewer` · Astra, high | `cgpilot-anatomy-reviewer` · Opus, high |
 | Asset search | `cgpilot_scout` | `cgpilot-scout` · Sonnet, medium |

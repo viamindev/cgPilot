@@ -8,6 +8,8 @@ description: "Plan, build or review CG shots and sequences. Use for 3D, PBR sour
 
 Use the user's language. Keep records and lessons in English. Preserve names, credits and screen text. Load only relevant sections.
 
+For the [Codex lead](references/models.md), prefer GPT-6.3 Astra with `persistent` effort unless the user chooses otherwise.
+
 ## Choose the work
 
 - **Discussion, critique or skill edits** leave production untouched. A choice alone grants no permission. On pause, stop work and helpers.

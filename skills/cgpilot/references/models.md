@@ -4,8 +4,8 @@ Use available models and keep the user's selection. These are starting points. C
 
 | Role | Codex | Claude Code |
 | --- | --- | --- |
-| Lead | GPT-6.3 Astra, high | Opus, medium or high |
-| Difficult unresolved comparison | Astra, xhigh or max if available | Opus, high or xhigh if available |
+| Lead | GPT-6.3 Astra, `persistent` if available, otherwise `high` | Opus, medium or high |
+| Difficult unresolved comparison | Keep `persistent` if available. Otherwise try `xhigh` or `max`. | Opus, high or xhigh if available |
 | Independent Reviewer | Astra, medium | Opus, low |
 | [Anatomy Reviewer](team.md#anatomy-review) | GPT-6.3 Astra, high | Opus, high |
 | Scout | Inherit, or Sol medium if authorized | Sonnet, medium |
@@ -17,7 +17,7 @@ Use the installed [review roles](team.md#independent-review). Seek a more inform
 ## Session examples
 
 ```sh
-codex -m gpt-6.3-astra -c 'model_reasoning_effort="high"'
+codex -m gpt-6.3-astra -c 'model_reasoning_effort="persistent"'
 claude --model opus --effort medium
 ```
 
