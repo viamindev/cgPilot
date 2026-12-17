@@ -16,7 +16,10 @@ Check at blocking, after changes and before approval, including stills. [Review]
 
 1. Trace the spine and relevant joint chains through each contact. Check side, proportions, axes and bend direction. Verify palm, thumb and knuckles. Separate forearm twist from wrist flexion and lateral deviation. For animals match joint order, gait and weight-bearing surfaces.
 2. On editable rigs verify or set reversible limits per local axis from neutral. Source anatomical ranges, label estimates and separate action-specific limits. Test both sides through combined rotations, overreach and return. Move the body or target when reach runs out.
-3. Inspect the deformed mesh from the shot and a second angle. In motion, measure critical joints against limits across frames, including in-betweens, after IK, retargeting and secondary motion. Check for flips, unintended stretch, collapse, penetration and sliding. Report the worst frame and deviation. Fix and recheck before proceeding.
+3. Inspect the deformed mesh from the shot and a second angle. After IK, retargeting and secondary motion, check critical joints against limits, including between keys. Look for flips, unintended stretch and collapse.
+4. Track contact patches relative to their supports through loading and release. Distinguish intended roll, slide or compression from gaps, drift and penetration. Check the entire limb and carried objects against nearby obstacles. Sample close passes more densely. Block with true-scale proxies, then verify final surfaces.
+
+Report the worst frame and deviation. Fix and recheck the transition before proceeding.
 
 ## Weight and inertia
 
