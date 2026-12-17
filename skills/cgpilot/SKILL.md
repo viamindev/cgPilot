@@ -1,7 +1,7 @@
 ---
 name: cgpilot
 license: MIT
-description: "Plan, build or review CG shots and sequences. Use for 3D, PBR sourcing, camera and lighting, animation, rendering, compositing, motion graphics, picture-led sound design and asset clearance."
+description: "Plan, build or review CG shots and sequences. Use for 3D, PBR sourcing, camera and lighting, rigging, posing, animation, rendering, compositing, motion graphics, picture-led sound design and asset clearance."
 ---
 
 # cgPilot
@@ -16,15 +16,16 @@ Use the user's language. Keep records and lessons in English. Preserve names, cr
 
 ## Choose the tools
 
-Use free, open-source production tools by default. [Blender](references/blender.md) for 3D, [PhotoCraft](references/craft.md#images-and-compositing) for images, [EffectCraft](references/craft.md#images-and-compositing) for compositing, [SoundCraft](references/craft.md#soundcraft) for audio, FilmCraft for editing. Skip unused stages. Keep the chosen host and native files. Verify installed capabilities.
+Default to free, open-source tools. [Blender](references/blender.md) for 3D, [PhotoCraft](references/craft.md#images-and-compositing) for images, [EffectCraft](references/craft.md#images-and-compositing) for compositing, [SoundCraft](references/craft.md#soundcraft) for audio, FilmCraft for editing. Skip unused stages. Keep the chosen host and native files. Verify installed capabilities.
 
-For every asset check [rights](references/rights.md). Prefer free assets cleared for commercial use. Use restricted assets where permitted and explicitly flag restrictions or unknowns to the user. Check source redistribution separately.
+Check [rights](references/rights.md) per asset. Prefer free, commercially cleared assets. Use restricted assets where permitted. Disclose restrictions and unknowns. Check source redistribution separately.
 
 ## Follow the relevant branch
 
 - **Plan** [cuts and continuity](references/sequence.md), [camera and light](references/cinematography.md) or [reference matching](references/direction.md).
 - **Build** in the [project layout](references/layout.md). Source [PBR and existing models](references/assets.md) before modeling. One lead edits. [Scout](references/team.md) may research in parallel.
 - **Review** each important model with an [independent Reviewer](references/review.md#independent-model-review) before dependent work. Recheck fixes. Use final-quality stills for materials.
+- **People, animals or isolated limbs** — check [anatomy and rig limits](references/production.md#anatomy-and-joint-limits).
 - **Animate, retime or critique motion** with [weight, inertia and procedural contact](references/production.md).
 - **Render** to one [quality target](references/rendering.md) across shots and engines. Plan passes with the compositor first.
 - **Deliver** verified files, paths, assumptions and unresolved issues. Follow [handoff](references/handoff.md#delivery).

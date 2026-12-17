@@ -2,6 +2,14 @@
 
 Block poses and destination in scene units and seconds. Establish scale, clearance, direction, timing and holds. Check the closest view. Motivate camera motion and preserve approved poses.
 
+## Anatomy and joint limits
+
+Check at blocking, after changes and before approval, including stills. Match references to species, build, action and intended stylization.
+
+1. Trace the spine and relevant joint chains through each contact. Check side, proportions, axes and bend direction. Verify palm, thumb and knuckles. Separate forearm twist from wrist flexion and lateral deviation. For animals match joint order, gait and weight-bearing surfaces.
+2. On editable rigs verify or set reversible limits per local axis from neutral. Source anatomical ranges, label estimates and separate action-specific limits. Test both sides through combined rotations, overreach and return. Move the body or target when reach runs out.
+3. Inspect the deformed mesh from the shot and a second angle. In motion, measure critical joints against limits across frames, including in-betweens, after IK, retargeting and secondary motion. Check for flips, unintended stretch, collapse, penetration and sliding. Report the worst frame and deviation. Fix and recheck before proceeding.
+
 ## Weight and inertia
 
 Check each moving subject and attachment during blocking, after changes and before sign-off. Sample the most demanding repeated use. Respect stylization.
