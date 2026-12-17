@@ -7,7 +7,7 @@ Start at delivery size. Name what works, locate the largest visible issue and re
 Include sourced and custom models affecting focus, scale, action, silhouette, depth or credibility. Group assemblies unless roles differ. Sample identical copies at the hardest placement. Reassess after changes to use, contact, view or asset.
 
 1. Give an [independent Reviewer](team.md#independent-review) the intent, reference, subject list, shot and closest relevant view. Batch models but keep one decision per distinct use.
-2. Check construction, proportions, silhouette, connections, contact and integration. For people and animals include [anatomy](production.md#anatomy-and-joint-limits) and the most demanding pose. Separate geometry, surfaces and motion. Report view, observation, visible quality /10 and decision. Leave unassessable scores blank. 5 indicates distracting defects, 7 credible with weaknesses, 9 convincing at intended distance.
+2. Check construction, proportions, silhouette, connections, contact and integration. Send significant human or animal poses and movement to [Anatomy Reviewer](team.md#anatomy-review). Separate geometry, surfaces and motion. Report view, observation, visible quality /10 and decision. Leave unassessable scores blank. 5 indicates distracting defects, 7 credible with weaknesses, 9 convincing at intended distance.
 3. **KEEP** permits dependent work for this stage. **FIX** requires correction and independent recheck. **NEEDS EVIDENCE** leaves that judgment pending. Prioritize up to three fixes, keep other findings open and check for regressions. A score cannot overrule a defect or replace artist approval.
 
 ## Standalone asset stills

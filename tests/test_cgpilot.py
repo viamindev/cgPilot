@@ -55,6 +55,19 @@ class Distribution(unittest.TestCase):
         self.assertIn("Read", tools)
         self.assertLessEqual(tools, {"Read", "Glob", "Grep", "WebSearch", "WebFetch"})
 
+    def test_anatomy_reviewer_profiles_match(self):
+        agents = ROOT / "agents"
+        codex = tomllib.loads((agents / "cgpilot_anatomy_reviewer.toml").read_text())
+        _, header, brief = (agents / "cgpilot-anatomy-reviewer.md").read_text().split("---", 2)
+        claude = yaml.safe_load(header)
+        self.assertEqual((codex["name"], codex["model"], codex["model_reasoning_effort"]),
+                         ("cgpilot_anatomy_reviewer", "gpt-6.3-astra", "high"))
+        self.assertEqual((claude["name"], claude["model"], claude["effort"], claude["tools"]),
+                         ("cgpilot-anatomy-reviewer", "opus", "high", "Read"))
+        self.assertEqual(codex["description"], claude["description"])
+        self.assertTrue(brief.strip())
+        self.assertEqual(codex["developer_instructions"].strip(), brief.strip())
+
     def test_links_survive_standalone_install(self):
         for doc in ROOT.rglob("*.md"):
             base = SKILL if doc.is_relative_to(SKILL) else ROOT

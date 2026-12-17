@@ -24,10 +24,12 @@ Keep existing native files and the artist's choice of software. Editing needs a 
 
 ## Install
 
-| Client | Invoke | Suggested lead | Model reviewer | Asset search |
-| --- | --- | --- | --- | --- |
-| Codex | `$cgpilot` | GPT-6.3 Astra, high or above | `cgpilot_reviewer` · Astra, medium | `cgpilot_scout` |
-| Claude Code | `/cgpilot` | Opus, medium or high | `cgpilot-reviewer` · Opus, low | `cgpilot-scout` · Sonnet, medium |
+| Role | Codex | Claude Code |
+| --- | --- | --- |
+| Lead | `$cgpilot` · GPT-6.3 Astra, high or above | `/cgpilot` · Opus, medium or high |
+| Model review | `cgpilot_reviewer` · Astra, medium | `cgpilot-reviewer` · Opus, low |
+| [Anatomy review](skills/cgpilot/references/team.md#anatomy-review) | `cgpilot_anatomy_reviewer` · Astra, high | `cgpilot-anatomy-reviewer` · Opus, high |
+| Asset search | `cgpilot_scout` | `cgpilot-scout` · Sonnet, medium |
 
 Choose one install method per client. See the [model guide](skills/cgpilot/references/models.md) for session commands, task-specific settings and provider differences. No global model settings are changed.
 
@@ -39,7 +41,7 @@ Paste this into Codex with the [skill installer](https://learn.chatgpt.com/docs/
 $skill-installer install https://github.com/viamindev/cgPilot/tree/main/skills/cgpilot
 ```
 
-### From a checkout with Reviewer and Scout
+### From a checkout with all three roles
 
 Clone once on macOS or Linux. Review the files, then use the sections for your clients. These commands assume fresh installs and default home paths. If a target already exists, preserve local edits and reconcile the existing installation first.
 
@@ -47,7 +49,7 @@ Clone once on macOS or Linux. Review the files, then use the sections for your c
 git clone https://github.com/viamindev/cgPilot.git "$HOME/developer/cgPilot"
 ```
 
-**Codex** uses a [skill](https://learn.chatgpt.com/docs/build-skills) and two [custom agents](https://learn.chatgpt.com/docs/agent-configuration/subagents).
+**Codex** uses a [skill](https://learn.chatgpt.com/docs/build-skills) and three [custom agents](https://learn.chatgpt.com/docs/agent-configuration/subagents).
 
 ```sh
 (
@@ -56,7 +58,10 @@ git clone https://github.com/viamindev/cgPilot.git "$HOME/developer/cgPilot"
   skill="$HOME/.agents/skills/cgpilot"
   scout="$HOME/.codex/agents/cgpilot/cgpilot_scout.toml"
   reviewer="$HOME/.codex/agents/cgpilot/cgpilot_reviewer.toml"
-  for path in "$skill" "$HOME/.codex/skills/cgpilot" "$scout" "$reviewer" "$HOME/.codex/agents/cgpilot_scout.toml" "$HOME/.codex/agents/cgpilot_reviewer.toml"
+  anatomy="$HOME/.codex/agents/cgpilot/cgpilot_anatomy_reviewer.toml"
+  for path in "$skill" "$HOME/.codex/skills/cgpilot" "$scout" "$reviewer" "$anatomy" \
+      "$HOME/.codex/agents/cgpilot_scout.toml" "$HOME/.codex/agents/cgpilot_reviewer.toml" \
+      "$HOME/.codex/agents/cgpilot_anatomy_reviewer.toml"
   do
     if [ -e "$path" ] || [ -L "$path" ]; then
       echo "Already installed at $path. Review your existing installation first."
@@ -67,6 +72,7 @@ git clone https://github.com/viamindev/cgPilot.git "$HOME/developer/cgPilot"
   ln -s "$PWD/skills/cgpilot" "$skill"
   ln -s "$PWD/agents/cgpilot_scout.toml" "$scout"
   ln -s "$PWD/agents/cgpilot_reviewer.toml" "$reviewer"
+  ln -s "$PWD/agents/cgpilot_anatomy_reviewer.toml" "$anatomy"
 )
 ```
 
@@ -79,7 +85,8 @@ git clone https://github.com/viamindev/cgPilot.git "$HOME/developer/cgPilot"
   skill="$HOME/.claude/skills/cgpilot"
   scout="$HOME/.claude/agents/cgpilot-scout.md"
   reviewer="$HOME/.claude/agents/cgpilot-reviewer.md"
-  for path in "$skill" "$scout" "$reviewer"
+  anatomy="$HOME/.claude/agents/cgpilot-anatomy-reviewer.md"
+  for path in "$skill" "$scout" "$reviewer" "$anatomy"
   do
     if [ -e "$path" ] || [ -L "$path" ]; then
       echo "Already installed at $path. Review your existing installation first."
@@ -90,12 +97,13 @@ git clone https://github.com/viamindev/cgPilot.git "$HOME/developer/cgPilot"
   ln -s "$PWD/skills/cgpilot" "$skill"
   ln -s "$PWD/agents/cgpilot-scout.md" "$scout"
   ln -s "$PWD/agents/cgpilot-reviewer.md" "$reviewer"
+  ln -s "$PWD/agents/cgpilot-anatomy-reviewer.md" "$anatomy"
 )
 ```
 
-If Scout is already installed from this checkout, add only the missing reviewer link for your client. Where the host requires regular files, copy the corresponding profile and refresh the copy after updates.
+For an existing checkout, add only missing role links using the paths above. Where the host requires regular files, copy the corresponding profile and refresh the copy after updates.
 
-To try cgPilot for one Claude Code session without personal links, use `claude --plugin-dir "$HOME/developer/cgPilot"`. The [plugin name](https://code.claude.com/docs/en/plugins/manifest-reference) comes from the folder. With this checkout, use `/cgPilot:cgpilot`, `cgPilot:cgpilot-reviewer` and `cgPilot:cgpilot-scout`.
+To try cgPilot for one Claude Code session without personal links, use `claude --plugin-dir "$HOME/developer/cgPilot"`. The [plugin name](https://code.claude.com/docs/en/plugins/manifest-reference) comes from the folder. With this checkout, use `/cgPilot:cgpilot`, `cgPilot:cgpilot-reviewer`, `cgPilot:cgpilot-anatomy-reviewer` and `cgPilot:cgpilot-scout`.
 
 Start a fresh session. Both linked installations read from the same checkout. Review incoming changes and update with `git pull --ff-only`. To pin a reviewed revision in a clean checkout, use `git switch --detach <commit-sha>`. Switch back with `git switch main`.
 
@@ -115,6 +123,7 @@ and recommend one. Stay in planning mode.
 - [Plan the brief](skills/cgpilot/references/interview.md), choose [camera and light](skills/cgpilot/references/cinematography.md) and compare [cuts](skills/cgpilot/references/sequence.md) at the same runtime.
 - [Source PBR and models](skills/cgpilot/references/assets.md) before building. [Scout](skills/cgpilot/references/team.md) can research in parallel. One lead edits.
 - [Review each important model](skills/cgpilot/references/review.md#independent-model-review). Check geometry in context and [surfaces in a production still](skills/cgpilot/references/review.md#standalone-asset-stills).
+- For a significant pose or motion change, [Anatomy Reviewer](skills/cgpilot/references/team.md#anatomy-review) checks joint limits, deformation and contact. The lead makes edits and returns the affected interval for review.
 - Check [weight and inertia](skills/cgpilot/references/production.md#weight-and-inertia), share a [render quality target](skills/cgpilot/references/rendering.md) and [carry sound across cuts](skills/cgpilot/references/craft.md#soundcraft).
 - Use [Blender's native workflow](skills/cgpilot/references/blender.md) for saves and capture. The optional viewport encoder requires FFmpeg with libx264 and ffprobe.
 

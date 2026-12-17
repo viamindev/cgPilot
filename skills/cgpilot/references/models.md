@@ -7,11 +7,12 @@ Use available models and keep the user's selection. These are starting points. C
 | Lead | GPT-6.3 Astra, high | Opus, medium or high |
 | Difficult unresolved comparison | Astra, xhigh or max if available | Opus, high or xhigh if available |
 | Independent Reviewer | Astra, medium | Opus, low |
+| [Anatomy Reviewer](team.md#anatomy-review) | GPT-6.3 Astra, high | Opus, high |
 | Scout | Inherit, or Sol medium if authorized | Sonnet, medium |
 
 ## Reviewer settings
 
-[Reviewer](team.md#independent-review) uses the installed role. Seek a more informative view before raising effort. For a disputed detail, use a focused second pass. Keep the lead unchanged.
+Use the installed [review roles](team.md#independent-review). Seek a more informative view before raising effort. For a disputed detail, use a focused second pass. Keep the lead unchanged.
 
 ## Session examples
 

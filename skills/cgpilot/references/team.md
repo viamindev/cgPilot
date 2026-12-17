@@ -1,4 +1,4 @@
-# Lead, Scout and Reviewer
+# Lead and specialist roles
 
 The lead handles user decisions, private records, downloads, binary inspection, native edits and publishing. Delegate only when permitted. Assign a bounded task and approved inputs. Keep reports in English. Use the role names exposed by the client.
 
@@ -11,5 +11,13 @@ Use Codex `cgpilot_scout` or Claude Code `cgpilot-scout` for independent [sourci
 ## Independent review
 
 Use Codex `cgpilot_reviewer` or Claude Code `cgpilot-reviewer` with the [reviewer settings](models.md#reviewer-settings). Supply only approved views, measurements, shot intent and constraints. Require [per-model decisions](review.md#independent-model-review). For motion include FPS, support constraints and timed evidence. Have the same reviewer check corrections.
+
+## Anatomy review
+
+Assign Codex `cgpilot_anatomy_reviewer` or Claude Code `cgpilot-anatomy-reviewer` for significant human or animal [poses and motion](production.md#anatomy-and-joint-limits), including isolated limbs. Recheck affected actions after rig, contact, timing or pose changes. Skip this role when only lighting or materials change. For pose-only work this is the independent review.
+
+Batch by action. Supply the reference, shot and alternate view, critical frames with FPS, evaluated local angles, limits and contacts when available. Report pose, motion and measured limits separately. Use [review decisions](review.md#independent-model-review). The lead fixes defects and returns the interval to the same specialist before dependent work.
+
+## Missing reviewers
 
 If unavailable, assign an authorized independent, image-capable helper with the same limits and disclose the substitution. Otherwise label the lead check, leave independent review pending and continue unrelated work. If blocked, offer artist review or an explicit waiver. Never invent a review or approval.
