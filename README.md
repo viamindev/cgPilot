@@ -1,14 +1,26 @@
 # cgPilot
 
+**A fully free and open-source production pipeline for CG, from the first image to the final mix.**
+
 [![Check cgPilot](https://github.com/viamindev/cgPilot/actions/workflows/check.yml/badge.svg)](https://github.com/viamindev/cgPilot/actions/workflows/check.yml) · [Install](#install) · [Models](skills/cgpilot/references/models.md) · [Project layout](skills/cgpilot/references/layout.md) · [MIT](LICENSE)
 
-**Art direction and production for computer graphics, in Codex and Claude Code.** Describe what the audience should feel. cgPilot helps frame the shot, source materials and models, organize dependencies, animate and critique the result.
+cgPilot guides art direction and production in Codex and Claude Code. Every default production app and utility is free and open source. Use only the stages a shot needs.
 
-Work in the application your project uses. Blender is the first choice for a new 3D scene when you have no preference. The creative workflow also covers motion graphics and compositing. Editing requires a compatible connection, scripting interface or file workflow for the chosen application. Planning and review work from supplied material.
+| Stage | Tool | Software license |
+| --- | --- | --- |
+| Image cleanup, plates and masks | [PhotoCraft](https://getartcraft.dev/apps/photocraft) | [MIT or Apache-2.0](https://github.com/storytold/photocraft#license-and-credits) |
+| 3D, animation and rendering | [Blender](https://www.blender.org/) | [GNU GPL](https://www.blender.org/about/) |
+| Compositing, VFX and motion graphics | [EffectCraft](https://getartcraft.dev/apps/effectcraft) | [MIT or Apache-2.0](https://github.com/storytold/effectcraft#license-and-credits) |
+| Editing and continuity | [FilmCraft](https://getartcraft.dev/apps/filmcraft) | [MIT or Apache-2.0](https://github.com/storytold/filmcraft#license-and-credits) |
+| Sound design and mixing | [SoundCraft](https://getartcraft.dev/apps/soundcraft) | [MIT or Apache-2.0](https://github.com/storytold/soundcraft#license-and-credits) |
+| Automation, timing and signal processing | Python and optional NumPy | [PSF](https://docs.python.org/3/license.html) · [NumPy BSD](https://numpy.org/doc/stable/license.html) |
+| Encoding and media checks | FFmpeg and ffprobe | [LGPL or GPL, depending on build](https://ffmpeg.org/legal.html) |
 
-> **Artist** — The wet street looks good, but everyone misses the person in the doorway. What would you try first? Just talk me through it.
->
-> **Example reply** — I'd keep the camera locked and break up the brightest reflection where it crosses the foreground. Leave a shorter streak under the doorway to lead the eye back. If the person still disappears at thumbnail size, try a narrow edge light on the shoulder. Test the reflection first so we know which change helped.
+**What “free” covers.** cgPilot is [MIT licensed](LICENSE). AI clients, models and hosted services have their own terms and may cost money. Each external asset needs its own [rights check](skills/cgpilot/references/rights.md), including commercial use and delivery of source files.
+
+[Workflow](skills/cgpilot/references/craft.md) · [Try a shot](#try-a-shot) · [Source assets](#assets) · [Run checks](tests/README.md)
+
+Keep existing native files and the artist's choice of software. Editing needs a working interface for the installed version. Planning and critique can use supplied material alone.
 
 ## Install
 
@@ -100,14 +112,11 @@ and recommend one. Stay in planning mode.
 
 [See a worked example](docs/street-at-dusk.md). You can speak your own language. Briefs, decisions and experience entries stay in English.
 
-- **Plan and direct.** Start with a [short interview](skills/cgpilot/references/interview.md). Compare [camera and light](skills/cgpilot/references/cinematography.md) at the choices that affect the shot.
-- **Plan the edit.** Ask “How many shots do we need, and what connects them?” Compare two or three rhythms at the same running time. The [sequence plan](skills/cgpilot/references/sequence.md) maps the chosen cut from one shot to the next and identifies which joins to revisit after a change. [See the six-second example](docs/street-at-dusk.md#choosing-an-edit).
-- **Source before modeling.** Reuse approved assets. Search [free models on Fab](https://www.fab.com/search?is_free=1) first for new geometry, starting with [Quixel Megascans](https://www.fab.com/sellers/Quixel%20Megascans?is_free=1) for scans. Check [PBR maps and geometry](skills/cgpilot/references/assets.md) independently. Verify price, license, source formats, scale, silhouette and moving parts. [Scout](skills/cgpilot/references/team.md) can research in parallel. One lead edits the scene.
-- **Review important models.** Every model that shapes the composition gets an [independent decision](skills/cgpilot/references/review.md#independent-model-review). Reviewer scores visible quality, identifies the evidence and rechecks corrections before dependent work proceeds. Related models can share a review. Artist approvals remain separate.
-- **Inspect surfaces.** Use a [final-quality render](skills/cgpilot/references/review.md#standalone-asset-stills) for individual assets. Check scale, texture direction, relief and reflections. A lightweight movie can still cover timing and staging. Respect render restrictions and label unverified materials.
-- **Check weight and inertia.** Compare what moves with the support and what moves freely during an acceleration, impact or stop. The [motion guide](skills/cgpilot/references/production.md#weight-and-inertia) includes a small Python helper for estimating mass, center of mass, weight and rotational inertia, and measuring the response in an animation.
-- **Match render quality across shots.** Set one [quality target](skills/cgpilot/references/rendering.md) per project. Choose native sampling, scheduling and reconstruction controls for each application and renderer. Check the effective settings before queueing each shot. A read-only helper compares native values. The [Cycles adapter](skills/cgpilot/references/blender.md#cycles-quality-profile) can also apply a balanced starting profile in memory.
-- **Produce and deliver.** [Batch changes](skills/cgpilot/references/production.md) and keep approvals together. The [Blender guide](skills/cgpilot/references/blender.md) covers native saves, asset renders and Solid capture. Use the host's own tools elsewhere. The optional encoder accepts RGBA8 frames and requires FFmpeg with libx264 and ffprobe.
+- [Plan the brief](skills/cgpilot/references/interview.md), choose [camera and light](skills/cgpilot/references/cinematography.md) and compare [cuts](skills/cgpilot/references/sequence.md) at the same runtime.
+- [Source PBR and models](skills/cgpilot/references/assets.md) before building. [Scout](skills/cgpilot/references/team.md) can research in parallel. One lead edits.
+- [Review each important model](skills/cgpilot/references/review.md#independent-model-review). Check geometry in context and [surfaces in a production still](skills/cgpilot/references/review.md#standalone-asset-stills).
+- Check [weight and inertia](skills/cgpilot/references/production.md#weight-and-inertia), share a [render quality target](skills/cgpilot/references/rendering.md) and [carry sound across cuts](skills/cgpilot/references/craft.md#soundcraft).
+- Use [Blender's native workflow](skills/cgpilot/references/blender.md) for saves and capture. The optional viewport encoder requires FFmpeg with libx264 and ffprobe.
 
 ## New projects
 
@@ -140,6 +149,7 @@ python3 skills/cgpilot/scripts/project.py shot "$HOME/Projects/BlueHour" SH020 -
 | One review across shots | `Previews/SH010/v003/Stills/`, `Previews/SH020/v003/Shots/` |
 | Render sources | `Renders/SH010/Beauty/v002/`, `Renders/SH010/Passes/v002/` |
 | Compositing | `Comp/SH010/` with `Projects/`, `Media/`, `Precomps/` and `Output/` |
+| Audio when needed | Sessions in `Audio/SH010/`, mixes in `Assets/Audio/SH010/`. Use `Edits/` in place of the shot ID for shared cuts. |
 
 The commands preserve existing files and create no empty versions, media or native projects. A project with a single shared master can continue to use `Previews/v###/`.
 
@@ -166,10 +176,11 @@ python3 scripts/journal.py pull
 
 On the first device with an existing journal, review it and run `python3 scripts/journal.py push` to seed the repository. On other devices the pull retrieves the journal. Once enabled, cgPilot checks before starting or resuming a project and uploads reviewed changes at handoff. There is no background process. Conflicting edits stop sync and preserve both versions. See [conflict recovery and disconnection](skills/cgpilot/references/handoff.md#optional-private-journal-sync).
 
-### Assets
+## Assets
 
-- The agent checks Fab through its public catalog. The [asset helper](skills/cgpilot/scripts/assets.py) searches local files and contacts [Poly Haven](https://polyhaven.com/our-api) only with `--online`. Its downloads default to 1K and a 64 MiB limit per bundle. Use `CGPILOT_ASSET_POOL` to choose a shared local library.
-- The [MIT license](LICENSE) covers cgPilot. External assets retain their own terms. Check each source and preserve required credits. No model or texture packs are bundled.
+Prefer free assets cleared for commercial work. Reuse approved files, then check [free Fab models](https://www.fab.com/search?is_free=1) and Quixel scans. The [helper](skills/cgpilot/scripts/assets.py) searches local files and [Poly Haven](https://polyhaven.com/our-api) with optional network access. No asset packs ship with cgPilot.
+
+Restricted assets remain useful within their permitted scope. Flag noncommercial or unclear terms in the conversation and credits. A license can allow a rendered advertisement while forbidding delivery of the underlying model. [Track both decisions](skills/cgpilot/references/rights.md) and identify any replacement or client license needed.
 
 ## Contribute
 

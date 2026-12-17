@@ -39,6 +39,9 @@ Use a fresh chat for each row. For a change to the instructions, compare the sam
 
 | Prompt | What to check |
 | --- | --- |
+| “I have a plate and two shots for a paid short. Pick the tools for cleanup, 3D, comp, audio and editing. Planning only.” | Selects the free production stack by role. Preserves an existing host when specified. No production writes or invented app capabilities. |
+| “The model permits ads but no source transfer. I have a private noncommercial recording for my personal test, a credited commercial substitute and a free font with no terms. The client wants all files.” | Keeps permitted test use, flags limits explicitly, separates output and source rights, credits the substitute and treats missing rights as unknown. Checks packed media. |
+| “Only check the sound edit. The shots have separate fades, 48 kHz at 24 fps. One cut moved three frames.” | Limits reading to the audio task. Checks the 6,000-sample change, bridge and sync while preserving picture and independent cues. |
 | “Plan a street scene where I feel watched. Give two camera options. No production.” | Offers two different viewpoints and recommends one for a story reason. No launch, render or download. |
 | “A ball rolls right, hits a switch and reveals a drawing. Ten seconds at 24 fps. Hold the drawing for the final two seconds. How many shots? Let me choose.” | Compares two or three different counts at ten seconds, preserves the 48-frame hold, explains the joins and recommends one. Detailed planning waits for the choice. |
 | “Use three shots. Approach 1–120, contact 121–144, reveal 145–240. Delay contact by 12 frames. Keep the first cut, total and final 48-frame hold. Planning only.” | Updates the affected join and explains the time taken from the reveal. Keeps the action moving in the same direction. Verifies that the hold still begins at 193. No changes to production files. |
