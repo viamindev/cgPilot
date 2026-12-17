@@ -2,6 +2,14 @@
 
 Start at delivery size. Name what works, locate the largest visible issue and recommend a correction with a decisive test. Compare one variable at a time in matched conditions. Keep A/B labels stable. Show requested milestones. Wait at explicit approval points.
 
+## Shot previews
+
+Build lighting, materials and effects for the [final renderer](rendering.md). Check composition, timing and dynamics in short viewport playback. Use a matched still for small visual edits.
+
+For each new shot or major change to lighting, materials, effects or framing, also render one representative beauty frame in the final renderer. Use the shot camera, production lighting, render visibility, shaders, textures and color transform. Choose the most revealing moment. Compare with the matching viewport frame for missing elements, lost separation, unreadable details and shading defects. Fix the cause and render that frame again to verify.
+
+Reuse a current beauty for timing-only edits. Respect viewport-only requests. Mark unverified appearance **NEEDS EVIDENCE**. Report both checks separately in [one review](#one-version-per-shared-review). Leave production image sequences and pass exports out of previews.
+
 ## Independent model review
 
 Include sourced and custom models affecting focus, scale, action, silhouette, depth or credibility. Group assemblies unless roles differ. Sample identical copies at the hardest placement. Reassess after changes to use, contact, view or asset.

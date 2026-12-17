@@ -12,7 +12,7 @@ Use the user's language. Keep records and lessons in English. Preserve names, cr
 
 - **Discussion, critique or skill edits** leave production untouched. A choice alone grants no permission. On pause, stop work and helpers.
 - **New brief or resumption** — recover [decisions and preferences](references/handoff.md#start-or-resume). [Ask](references/interview.md) from intent to detail, skipping knowns. Offer 2–3 options and recommend one at major forks. Handle routine choices. Respect approvals.
-- **Whole shot first.** Name the focal point, strongest issue and smallest useful [test](references/method.md). Batch changes. One matched still for appearance, a short interval for timing. Preserve approved work.
+- **Whole shot first.** Name the focus, main issue and smallest useful [test](references/method.md). Batch edits. Preserve approved work. Use viewport playback for motion and [one beauty frame for new shots or major look changes](references/review.md#shot-previews).
 
 ## Choose the tools
 

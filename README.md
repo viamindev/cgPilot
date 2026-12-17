@@ -125,6 +125,7 @@ and recommend one. Stay in planning mode.
 - [Review each important model](skills/cgpilot/references/review.md#independent-model-review). Check geometry in context and [surfaces in a production still](skills/cgpilot/references/review.md#standalone-asset-stills).
 - [Study matching movement](skills/cgpilot/references/production.md#motion-references) before animating people or animals. [Anatomy Reviewer](skills/cgpilot/references/team.md#anatomy-review) checks timing, joint limits, deformation and contact. The lead corrects and resubmits the affected interval.
 - Check [weight and inertia](skills/cgpilot/references/production.md#weight-and-inertia), share a [render quality target](skills/cgpilot/references/rendering.md) and [carry sound across cuts](skills/cgpilot/references/craft.md#soundcraft).
+- [Preview motion and composition](skills/cgpilot/references/review.md#shot-previews) in the viewport. For new shots and major look changes, also check one beauty frame in the final renderer.
 - Use [Blender's native workflow](skills/cgpilot/references/blender.md) for saves and capture. The optional viewport encoder requires FFmpeg with libx264 and ffprobe.
 
 ## New projects
