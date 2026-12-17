@@ -18,12 +18,19 @@ Inspect mapping, seams, texture scale, relief, wear and highlight continuity. A 
 
 ## One version per shared review
 
-Share one increasing v### across shots, stills, movies and variants. Preserve published versions. Omit letters for single results. Verify pose, orientation, legibility, duration and decoding before publication. Remove only disposable work of this pass.
+Increment v### per batch across shots, stills, movies and variants. Preserve published versions. Label alternatives A/B/C.
 
-With a saved master use one [review batch](../scripts/project.py). Request each path once. Supply registered shot IDs. Raise errors inside the context. Read final paths from `batch.files` after exit.
+[`project.review()`](../scripts/project.py) defaults to `shots` (exact registered IDs) for masters in `Scenes/<ID>/` and `shared` (labels) elsewhere. Specify scope in mixed projects. Let errors abort publication. Read `batch.files` after exit.
 
 ```python
-with project.review() as batch:
-    copyfile(still, batch.path("SH010", "A", frame=48))
-    copyfile(movie, batch.path("SH020", "A"))
+with project.review(scope="shots") as batch:
+    copyfile(checked_still, batch.path("SH010", "A", frame=48))
+    copyfile(checked_movie, batch.path("SH020", "A"))
 ```
+
+Check pose, orientation, legibility, duration and decoding before publication. Report separately.
+
+- **FILE PRESENT** — batch confirmed expected nonempty files.
+- **METADATA VERIFIED** — dimensions, FPS, frame count and tracks match.
+- **DECODE VERIFIED** — every expected frame decoded cleanly.
+- **PLAYBACK REVIEWED** — specify interval watched or heard.

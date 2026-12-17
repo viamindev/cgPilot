@@ -12,13 +12,14 @@ python3 scripts/project.py shot "$ROOT" SH020 --include Cache Scripts
 
 ## Multiple shots
 
-Share one scene for related angles. Separate independent, locked or heavy shots. Register existing masters in place. Keep IDs stable through reorders. Use portable IDs such as `SH010` or `SQ020_SH010`. Reserve `Edit` and version numbers. Map ID to source, camera or comp, frame range, approval and latest review.
+Share scenes across related angles. Separate independent, locked or heavy shots. Register masters in place. Keep portable IDs (`SH010`, `SQ020_SH010`) stable through reorders. Reserve `Edit` and version numbers. Track source, camera or comp, range, approval and latest review per ID.
 
 | Path | Use |
 | --- | --- |
 | `Scenes/<ID>/` | One native master per editable shot. Use `Scenes/` for a shared master. Save in place with one rotating recovery copy where supported. |
 | `Assets/` | Shared originals, [credits](rights.md) and dependencies. Pin revisions used by locked shots. Keep references separate from plates. |
-| `Previews/<ID>/v###/` | [Review batch](review.md#one-version-per-shared-review) with Stills and Shots. Omit ID for a shared master. |
+| `Previews/v###/` | `review(scope="shared")` for the whole cut. |
+| `Previews/<ID>/v###/` | `review(scope="shots")` for [registered shots](review.md#one-version-per-shared-review). Both use Stills and Shots. |
 | `Cache/<ID>/` | Rebuildable data by effect. Record range, inputs and rebuild method. |
 | `Audio/<ID>/` | [SoundCraft](craft.md#soundcraft) session and linked media. Put mix WAVs in `Assets/Audio/<ID>/`. Substitute `Edits` for shared cuts. Add these folders manually as needed. |
 | `Delivery/v###/` | Agreed finals, permitted sources and credits. |

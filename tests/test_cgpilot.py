@@ -19,7 +19,7 @@ SKILL = ROOT / "skills" / "cgpilot"
 sys.path.insert(0, str(SKILL / "scripts"))
 
 import assets
-from preview import preview
+from preview import preview, verify_preview
 from project import Project
 
 
@@ -152,7 +152,7 @@ class Reviews(Scratch):
         self.project = Project(self.master)
         self.output = self.base / "Previews"
 
-    def test_version_shared_by_stills_and_shots(self):
+    def test_still_and_shot_files_present_under_one_version(self):
         previous = self.output / "v002" / "keep"
         previous.parent.mkdir(parents=True)
         previous.write_text("original")
@@ -190,5 +190,15 @@ class Reviews(Scratch):
         metadata = subprocess.check_output(["ffprobe", "-v", "error", "-show_entries",
                                             "format_tags=comment", "-of", "json", str(target)])
         self.assertNotIn(b"Blender", metadata)
+
+        # Keep the header and file size intact, destroy only the encoded frames.
+        data = target.read_bytes()
+        start = data.index(b"mdat") + 4
+        with self.project.review() as batch:
+            batch.path("broken").write_bytes(data[:start] + bytes(len(data) - start))
+        broken, = batch.files
+        self.assertEqual(broken.stat().st_size, len(data))
+        with self.assertRaises(ValueError):
+            verify_preview(broken, 64, 32, 24, 2)
         with self.assertRaises(FileExistsError), preview(target, 64, 32, 24, 2):
             pass

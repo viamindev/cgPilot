@@ -35,4 +35,5 @@ Link existing credits or track assets here. Use YES, CONDITIONAL, NO or UNKNOWN 
 
 - Quality target, engine/version/device, native settings, exceptions and measured cost.
 - Shot, render channels, comp, audio, edit and review versions. Note dimensions, alpha, blur, sync and handles.
-- Verified links, playback, approvals, unresolved issues and next check.
+- Evidence for links, file presence, metadata, decoding and playback. Specify reviewed intervals.
+- Handoff result by app version, settings, format and channels. Approvals, open issues and next check.

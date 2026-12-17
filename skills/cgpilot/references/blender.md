@@ -28,4 +28,4 @@ For [studio stills](review.md#standalone-asset-stills) use the production engine
 
 For engine-free capture use Solid, hidden overlays, a VIEW_3D context and a reusable GPUOffScreen. Update frame, dependency graph and camera projection each step. After draw_view3d read contiguous RGBA UBYTE. Restore state and free the buffer.
 
-[preview.py](../scripts/preview.py) takes ordered RGBA8 frames with even dimensions. Supply the exact FPS ratio and frame count. Bottom-up by default. Use `bottom_up=False` for top-down. Requires FFmpeg with libx264 and ffprobe. Verify orientation and complete silent MP4 decoding before [publication](review.md#one-version-per-shared-review).
+[preview.py](../scripts/preview.py) takes ordered RGBA8 frames, even dimensions, exact FPS and count. Set `bottom_up=False` for top-down input. FFmpeg/libx264 encodes a silent MP4. `verify_preview` checks metadata and decodes every frame with ffprobe. [Review playback](review.md#one-version-per-shared-review) and orientation separately.

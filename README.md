@@ -151,7 +151,7 @@ python3 skills/cgpilot/scripts/project.py shot "$HOME/Projects/BlueHour" SH020 -
 | Compositing | `Comp/SH010/` with `Projects/`, `Media/`, `Precomps/` and `Output/` |
 | Audio when needed | Sessions in `Audio/SH010/`, mixes in `Assets/Audio/SH010/`. Use `Edits/` in place of the shot ID for shared cuts. |
 
-The commands preserve existing files and create no empty versions, media or native projects. A project with a single shared master can continue to use `Previews/v###/`.
+Setup preserves existing files and creates no versions or media. Use [`review(scope="shared")`](skills/cgpilot/references/review.md#one-version-per-shared-review) for `Previews/v###/` or `review(scope="shots")` for `Previews/<ID>/v###/`. Unknown shot IDs stop the batch.
 
 ## Memory and privacy
 

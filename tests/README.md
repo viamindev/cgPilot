@@ -13,7 +13,13 @@ Follow the [installation instructions](../README.md#install) with one fresh chec
 
 The tests use temporary files, synthetic frames and simulated network responses. Project tests cover initialization, expanding a project without overwriting files, moving the root, using scene-relative links and keeping one shared review version. Native extensions in these tests are fixtures. They do not prove that the corresponding application is installed. They exercise metadata, local links, glTF dependencies, interrupted downloads, file integrity, versioned reviews and video encoding. Journal tests use an in-memory GitHub substitute and two temporary device folders to check opt-in, private destinations, concurrent edits and exclusions. They need no GitHub credentials. Live Blender saves, real asset availability and artistic quality need separate checks.
 
-Shot layout tests cover a new shot alongside a locked master, repeat initialization, shared assets, optional shot-specific sections, invalid paths, symlink rejection and project-wide review numbering after moving the root.
+Layout tests cover shared and per-shot destinations, exact IDs, missing folders, relocation and one version sequence. The MP4 test keeps the header and size while corrupting the frame data. File presence passes, decoding fails. Playback needs a separate review.
+
+## Blender → EffectCraft
+
+Outside CI, render one small asymmetric frame with color patches and transparency. Import it at native size, save, reopen, export RGBA and compare decoded pixels.
+
+Verified on macOS with Blender 5.3.1 (Cycles CPU, Standard) → EffectCraft CLI 0.26.0 (software). One 64 × 36 PNG RGBA8 matched in all 2,304 pixels, including transparent and opaque areas. Partial alpha, EXR passes and sequences remain unverified.
 
 ## Render quality
 

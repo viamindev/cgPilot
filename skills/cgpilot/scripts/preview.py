@@ -7,9 +7,30 @@ import os
 import subprocess as sp
 import tempfile
 
+
+def verify_preview(path, width, height, fps, count):
+    """Check metadata and decode every frame of a silent preview. Playback is separate."""
+    probe = sp.run(["ffprobe", "-v", "error", "-threads", "1", "-count_frames",
+                    "-show_streams", "-of", "json", str(Path(path).absolute())],
+                   capture_output=True, text=True)
+    if probe.returncode or probe.stderr.strip():
+        raise ValueError(f"Preview decode failed: {probe.stderr.strip()[:240]}")
+    streams = json.loads(probe.stdout)["streams"]
+    if len(streams) != 1 or streams[0]["codec_type"] != "video":
+        raise ValueError("Expected one silent video track")
+    video = streams[0]
+    rate = Fraction(str(fps)).limit_denominator(100000)
+    metadata = video["width"], video["height"], video.get("nb_frames")
+    fps_ratio = video.get("avg_frame_rate", "0/0")
+    if metadata != (width, height, str(count)) or fps_ratio == "0/0" or Fraction(fps_ratio) != rate:
+        raise ValueError("Encoded size, frame count or rate differs")
+    if video.get("nb_read_frames") != str(count):
+        raise ValueError(f"Expected {count} decoded frames, got {video.get('nb_read_frames', 0)}")
+
+
 @contextmanager
 def preview(path, width, height, fps, count, *, bottom_up=True):
-    """Yield put(index, rgba) with zero-based indices. Publish only a verified complete silent MP4."""
+    """Yield put(index, rgba) with zero-based indices. Decode the silent MP4 before publishing."""
     target = Path(path).expanduser().absolute()
     rate = Fraction(str(fps)).limit_denominator(100000)
     if min(width,height,count,rate)<=0 or width%2 or height%2 or target.suffix.lower()!=".mp4":
@@ -52,10 +73,5 @@ def preview(path, width, height, fps, count, *, bottom_up=True):
                     proc.stdin.close()
                 except BrokenPipeError:
                     pass
-        streams=json.loads(sp.check_output(["ffprobe","-v","error","-show_streams","-of","json",str(movie)]))["streams"]
-        if len(streams)!=1 or streams[0]["codec_type"]!="video":
-            raise ValueError("expected one silent video track")
-        s=streams[0]
-        if (s["width"],s["height"],int(s["nb_frames"]),Fraction(s["avg_frame_rate"]))!=(width,height,count,rate):
-            raise ValueError("encoded size, duration or rate differs")
+        verify_preview(movie, width, height, rate, count)
         os.link(movie,target)

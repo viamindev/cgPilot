@@ -129,8 +129,11 @@ class Project:
         return self.master
 
     @contextmanager
-    def review(self):
-        """Stage a single user-visible review. Earlier versions are immutable."""
+    def review(self, *, scope=None):
+        """Default to 'shots' in Scenes/<ID> and 'shared' elsewhere.
+
+        Publish expected nonempty files. Verify media separately before exit.
+        """
         self._unchanged()
         if self._initial is None:
             raise RuntimeError("Save the working scene first")
@@ -138,34 +141,40 @@ class Project:
         if root.is_symlink():
             raise ValueError("Previews must be local to the project")
         root.mkdir(exist_ok=True)
-        # Explicit shot folders identify this layout. A single master and legacy
-        # productions can continue to use Previews/v###.
         parent = self.master.parent
         owner = parent.name if parent.parent == self.root / "Scenes" else None
-        scopes = {}
+        if scope is None:
+            scope = "shots" if owner else "shared"
+        if scope not in ("shared", "shots"):
+            raise ValueError("Review scope must be 'shared' or 'shots'")
+        shot_folders = {}
         for folder in root.iterdir():
             scene_dir = self.root / "Scenes" / folder.name
             if not scene_dir.is_dir():
                 continue
             if folder.is_symlink() or scene_dir.is_symlink() or not folder.is_dir():
                 raise ValueError(f"Unexpected shot folder: {folder}")
-            scopes[folder.name] = folder
-        versions = (int(p.name[1:]) for folder in (root, *scopes.values())
+            shot_folders[folder.name] = folder
+        if scope == "shots" and owner and owner not in shot_folders:
+            raise ValueError(f"Prepare the shot folder before review: {owner}")
+        versions = (int(p.name[1:]) for folder in (root, *shot_folders.values())
                     for p in folder.iterdir() if re.fullmatch(r"v[0-9]+", p.name, re.I))
         version = f"v{max(versions, default=0) + 1:03d}"
         with tempfile.TemporaryDirectory(prefix=".review-", dir=root) as tmp:
-            batch = _Batch(Path(tmp), root, version, owner, scopes)
+            batch = _Batch(Path(tmp), root, version, owner, shot_folders, scope)
             yield batch
             self._unchanged()
             batch.publish()
 
 
 class _Batch:
-    def __init__(self, stage, root, version, owner, scopes):
+    def __init__(self, stage, root, version, owner, shot_folders, scope):
         self._stage, self._root, self._files = stage, root, set()
-        self._version_roots = (root, *scopes.values())
-        self._scopes = scopes if owner in scopes else {}
-        self.folder = self._scopes.get(owner, root) / version
+        self._version_roots = (root, *shot_folders.values())
+        self._shot_folders = shot_folders if scope == "shots" else None
+        self._version = version
+        anchor = shot_folders.get(owner) if scope == "shots" else root
+        self.folder = anchor / version if anchor else None
 
     def path(self, shot, variant="", *, frame=None, ext=None):
         """Return a temporary output name. After publication use batch.files."""
@@ -181,11 +190,10 @@ class _Batch:
         allowed = {"png","jpg","jpeg","exr","webp","tif","tiff"} if frame is not None else {"mp4","mov","webm"}
         if ext not in allowed:
             raise ValueError(f"Unsupported {kind} format")
-        if (self._scopes and shot not in self._scopes
-                and re.fullmatch(r"(?:SQ[0-9]+_)?SH[0-9]+", shot, re.I)):
+        owner = self._root if self._shot_folders is None else self._shot_folders.get(shot)
+        if owner is None:
             raise ValueError(f"Prepare the shot folder before review: {shot}")
-        owner = self._scopes.get(shot, self.folder.parent)
-        rel = owner.relative_to(self._root) / self.folder.name / kind / f"{shot}_{self.folder.name}{suffix}.{ext}"
+        rel = owner.relative_to(self._root) / self._version / kind / f"{shot}_{self._version}{suffix}.{ext}"
         if rel in self._files:
             raise FileExistsError(rel)
         p = self._stage / rel
@@ -209,7 +217,7 @@ class _Batch:
             raise ValueError("Previews must be local to the project")
         # A separate shot may have completed a different review while we staged.
         # Hold the version only during publication, never during a render.
-        claim = self._root / (".publishing-" + self.folder.name)
+        claim = self._root / (".publishing-" + self._version)
         claim.touch(exist_ok=False)
         try:
             self._publish_folders()
@@ -220,7 +228,7 @@ class _Batch:
         for parent in self._version_roots:
             if parent.is_symlink():
                 raise ValueError(f"Unexpected linked preview folder: {parent}")
-            version = parent / self.folder.name
+            version = parent / self._version
             if version.exists() or version.is_symlink():
                 raise FileExistsError(version)
         folders = sorted({p.parent.parent for p in self._files})

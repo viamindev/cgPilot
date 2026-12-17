@@ -141,6 +141,22 @@ class Layout(unittest.TestCase):
         self.assertEqual(retry.folder, previews / "SH010/v009")
         self.assertTrue(all(path.is_file() for path in retry.files))
 
+    def test_shared_master_can_review_a_cut_or_individual_shots(self):
+        self.shot("SH010", "Opening")
+        master = self.root / "Scenes/Cut.blend"
+        master.write_bytes(b"fixture")
+        project = Project(master)
+        with project.review(scope="shared") as cut:
+            cut.path("FullCut").write_bytes(b"fixture")
+        with project.review(scope="shots") as shots:
+            for shot in ("SH010", "Opening"):
+                shots.path(shot).write_bytes(b"fixture")
+        previews = self.root / "Previews"
+        self.assertEqual(cut.files, [previews / "v001/Shots/FullCut_v001.mp4"])
+        self.assertEqual(shots.files, [previews / name / f"v002/Shots/{name}_v002.mp4"
+                                       for name in ("Opening", "SH010")])
+        self.assertTrue(all(path.is_file() for path in cut.files + shots.files))
+
     def test_partial_or_misdirected_batch_never_publishes_any_shot(self):
         self.shot("SH010", "SH020")
         master = self.root / "Scenes/SH010/Blue.hip"
@@ -149,12 +165,22 @@ class Layout(unittest.TestCase):
         with self.assertRaises(ValueError), project.review() as batch:
             batch.path("SH010").write_bytes(b"movie")
             batch.path("SH020")
-        with self.assertRaises(ValueError), project.review() as batch:
-            batch.path("SH010").write_bytes(b"movie")
-            batch.path("SH030").write_bytes(b"wrong shot")
+        for unknown in ("SH030", "SHO30", "Opening"):
+            with self.subTest(shot=unknown), self.assertRaises(ValueError), project.review() as batch:
+                batch.path("SH010").write_bytes(b"movie")
+                batch.path(unknown).write_bytes(b"wrong shot")
         previews = self.root / "Previews"
         self.assertEqual(list(previews.glob("*/v*")), [])
         self.assertEqual(list(previews.glob(".*")), [])
+
+    def test_missing_shot_folder_cannot_redirect_a_review(self):
+        self.shot("SH010", "SH020")
+        master = self.root / "Scenes/SH010/Blue.hip"
+        master.write_bytes(b"fixture")
+        (self.root / "Previews/SH010").rmdir()
+        with self.assertRaises(ValueError), Project(master).review() as batch:
+            batch.path("SH020").write_bytes(b"fixture")
+        self.assertFalse(any((self.root / "Previews").rglob("v*")))
 
     def test_existing_flat_reviews_and_new_shots_keep_one_numbering_sequence(self):
         self.init()
