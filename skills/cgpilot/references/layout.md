@@ -28,7 +28,9 @@ Share scenes across related angles. Separate independent, locked or heavy shots.
 
 Under `Renders/<ID>/` use `Passes/v###/` for multilayer EXRs or aligned split channels. Add `Beauty/v###/` under the same version only if required. Test the [destination importer](rendering.md#passes) first.
 
-Under `Comp/<ID>/` keep native work or project exports in `Projects/`, extra inputs in `Media/`, materialized intermediates in `Precomps/` and masters in `Output/v###/`. Use `Comp/Edit/` for a shared timeline. Link render sources in place. Version renders, comps and reviews independently.
+For new [EffectCraft projects](craft.md#effectcraft), put the shared master in `Comp/`, for example `Comp/MASTER_COMP.ecproj`. Keep existing masters and per-shot projects in place.
+
+Under `Comp/<ID>/` keep interchange files and shot projects from other hosts in `Projects/`, extra inputs in `Media/`, rendered intermediates in `Precomps/` and exports in `Output/v###/`. Use `Comp/Edit/` for shared edit exports. Link render sources in place. Version renders, compositions and reviews independently.
 
 ## Resolve paths
 

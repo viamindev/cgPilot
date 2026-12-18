@@ -10,7 +10,7 @@ Intent, delivery, fixed choices, exclusions, assumptions, resource limits and pe
 
 ## Sequence and working paths
 
-Record FPS, units, color, frame convention, total duration, locks and the final hold or loop. Keep stable IDs in edit order.
+Record FPS, units, color, frame convention, total duration, locks and the final hold or loop. Keep stable IDs in edit order. For EffectCraft, record the active edit and each shot’s project path and composition version.
 
 | Shot | Edit and source ranges | Master in Scenes/, camera or comp | Purpose, action and next cue | Status and review |
 | --- | --- | --- | --- | --- |

@@ -12,7 +12,9 @@ Reuse a current beauty for timing-only edits. Respect viewport-only requests. Ma
 
 ## Independent model review
 
-Include sourced and custom models affecting focus, scale, action, silhouette, depth or credibility. Group assemblies unless roles differ. Sample identical copies at the hardest placement. Reassess after changes to use, contact, view or asset.
+For a first review, cover every sourced or custom model affecting focus, scale, action, silhouette, depth or credibility. Group assemblies unless roles differ. Sample identical copies at the hardest placement.
+
+On revision, carry forward prior decisions only for unchanged uses with matching evidence. Trace shared meshes, materials, rigs and nested compositions to the views they affect. Send the reviewer the changed uses, earlier findings and likely regressions such as contact, occlusion or continuity at a cut. Recheck a newly prominent instance or a changed camera even if the asset is unchanged. Keep open issues pending. Expand the review if the change reaches further or the artist requests a full pass.
 
 1. Give an [independent Reviewer](team.md#independent-review) the intent, reference, subject list, shot and closest relevant view. Batch models but keep one decision per distinct use.
 2. Check construction, proportions, silhouette, connections, contact and integration. Send significant human or animal poses and movement to [Anatomy Reviewer](team.md#anatomy-review). Separate geometry, surfaces and motion. Report view, observation, visible quality /10 and decision. Leave unassessable scores blank. 5 indicates distracting defects, 7 credible with weaknesses, 9 convincing at intended distance.

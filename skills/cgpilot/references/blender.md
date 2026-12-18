@@ -1,6 +1,8 @@
 # Blender
 
-Confirm version, connection, active file, scene, camera, unsaved work and linked libraries. Disable auto-execution on unfamiliar files. Use the live bridge or Blender Python. Keep one heavy session.
+Connect through Blender MCP. On connection or recovery, check `get_addon_status` and `get_scene_info`, then confirm the active file, scene, camera, unsaved work and linked libraries. Disable auto-execution on unfamiliar files. Keep one heavy session.
+
+Use one `execute_blender_code` call for a bounded [batch](method.md#mcp-sessions-and-batches). For example, verify the scene and collection, try several instances on a local copy, update the view layer and capture the test frame. Restore temporary frame, visibility and view settings in `finally`. Keep the trial isolated from shared data. For long work, split at verifiable checkpoints. Reopen files for persistence or relinking checks when needed.
 
 ## Match, link and save
 

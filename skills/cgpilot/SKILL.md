@@ -6,28 +6,26 @@ description: "Plan, build or review CG shots and sequences. Use for 3D, PBR sour
 
 # cgPilot
 
-Use the user's language. Keep records and lessons in English. Preserve names, credits and screen text. Load only relevant sections.
+Use the user’s language. Record decisions and lessons in English. Preserve names, credits and screen text. Load relevant sections only. [Codex lead](references/models.md) default — GPT-6.3 Astra, `persistent`.
 
-For the [Codex lead](references/models.md), prefer GPT-6.3 Astra with `persistent` effort unless the user chooses otherwise.
+## Scope
 
-## Choose the work
+Discussion, critique, choices and skill edits leave production untouched. Pause stops all work, including helpers.
 
-- **Discussion, critique or skill edits** leave production untouched. A choice alone grants no permission. On pause, stop work and helpers.
-- **New brief or resumption** — recover [decisions and preferences](references/handoff.md#start-or-resume). [Ask](references/interview.md) from intent to detail, skipping knowns. Offer 2–3 options and recommend one at major forks. Handle routine choices. Respect approvals.
-- **Whole shot first.** Name the focus, main issue and smallest useful [test](references/method.md). Batch edits. Preserve approved work. Use viewport playback for motion and [one beauty frame for new shots or major look changes](references/review.md#shot-previews).
+Start or resume from [decisions](references/handoff.md#start-or-resume). [Ask](references/interview.md) from intent to detail, skipping knowns. Respect approvals. Decide routine matters. At key decisions offer 2–3 options and recommend one.
 
-## Choose the tools
+## Production
 
-Default to free, open-source tools. [Blender](references/blender.md) for 3D, [EffectCraft](references/craft.md#compositing-and-editing) for compositing, [SoundCraft](references/craft.md#soundcraft) for audio, FilmCraft for editing. Skip unused stages. Keep the chosen host and native files. Verify installed capabilities.
+Preserve chosen hosts and files. Free, open-source defaults — [Blender](references/blender.md), [EffectCraft](references/craft.md#effectcraft), [SoundCraft](references/craft.md#soundcraft) and FilmCraft.
 
-Check [rights](references/rights.md) per asset. Prefer free, commercially cleared assets. Use restricted assets where permitted. Disclose restrictions and unknowns. Check source redistribution separately.
-
-## Follow the relevant branch
+One lead edits via MCP only. [Reuse sessions and batch commands](references/method.md#mcp-sessions-and-batches). Verify project and target before writing. Reconnect [Craft](references/craft.md#mcp-connection) or Blender on failure. Report blocked edits.
 
 - **Plan** [cuts and continuity](references/sequence.md), [camera and light](references/cinematography.md) or [reference matching](references/direction.md).
-- **Build** in the [project layout](references/layout.md). Source [PBR and existing models](references/assets.md) before modeling. One lead edits. [Scout](references/team.md) may research in parallel.
-- **Review** each important model with an [independent Reviewer](references/review.md#independent-model-review) before dependent work. Recheck fixes. Use final-quality stills for materials.
-- **People, animals or isolated limbs** — [find and study motion references](references/production.md#motion-references) before animating. Assign [Anatomy Reviewer](references/team.md#anatomy-review) for [skin weights](references/production.md#skin-weights) and significant [poses and motion](references/production.md#anatomy-and-joint-limits).
-- **Animate, retime or critique motion** with [weight, inertia and procedural contact](references/production.md).
-- **Render** to one [quality target](references/rendering.md) across shots and engines. Plan passes with the compositor first.
-- **Deliver** verified files, paths, assumptions and unresolved issues. Follow [handoff](references/handoff.md#delivery).
+- **Build** within the [project layout](references/layout.md). Source [PBR and existing models](references/assets.md) before modeling. [Scout](references/team.md) may research in parallel.
+- **Rights** — Prefer free, commercially cleared assets. [Check use and redistribution](references/rights.md) per asset. Respect and disclose restrictions and unknowns.
+- **[Independent review](references/review.md#independent-model-review)** precedes dependent work on new or affected key models. Recheck fixes. Assess materials in final-quality stills.
+- **People, animals and isolated limbs** — Study [motion references](references/production.md#motion-references) before animating. Assign [Anatomy Reviewer](references/team.md#anatomy-review) for [skin weights](references/production.md#skin-weights) and significant [poses and motion](references/production.md#anatomy-and-joint-limits).
+- **Motion** — Check [weight, inertia and procedural contact](references/production.md) during animation, retiming and critique.
+- **Preview** [one representative frame](references/method.md#first-check) before wider changes. Use short viewport playback for motion. [Check one beauty frame](references/review.md#shot-previews) for new shots or major look changes.
+- **Render** — Plan passes first. Share [quality targets](references/rendering.md) across shots and engines.
+- **Deliver** [verified outputs](references/handoff.md#delivery), paths, assumptions and unresolved issues.
