@@ -29,6 +29,30 @@ class Gates(unittest.TestCase):
         self.addCleanup(folder.cleanup)
         self.prod = Production(folder.name)
 
+    def test_projects_record_the_skill_version(self):
+        meta = yaml.safe_load((SKILL / "SKILL.md").read_text().split("---", 2)[1])
+        self.assertEqual(stage.VERSION, meta["metadata"]["version"])
+        self.prod.init()
+        self.assertEqual(self.prod.load()["cgpilot"], stage.VERSION)
+        self.assertNotIn("upgrade", self.prod.status())
+
+    def test_status_warns_about_another_minor_version(self):
+        self.prod.init()
+        major, minor, _ = stage.VERSION.split(".")
+        for started, warns in ((f"{major}.{minor}.0", False), (f"{major}.{int(minor) + 1}.0", True), (None, True)):
+            state = self.prod.load()
+            if started is None:
+                state.pop("cgpilot")
+            else:
+                state["cgpilot"] = started
+            self.prod.save(state)
+            self.assertEqual("run upgrade" in self.prod.status(), warns, started)
+        self.assertIn(f"to {stage.VERSION}", self.prod.upgrade())
+        self.assertNotIn("run upgrade", self.prod.status())
+        self.assertEqual(self.prod.load()["history"][-1]["event"], "upgrade")
+        self.assertTrue(stage.compatible("1.2.0", "1.5.3"))
+        self.assertFalse(stage.compatible("1.9.0", "2.0.0"))
+
     def round_folder(self, name):
         info = self.prod.load()["stages"][name]
         return self.prod.round_dir(name, info["round"])

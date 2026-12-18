@@ -20,6 +20,7 @@ ARTIST_GATES = {"brief", "layout", "final"}
 NO_REVIEW = {"brief"}
 MAX_ROUNDS = 3
 DOCS = Path(__file__).resolve().parents[1] / "stages"
+SKILL_FILE = Path(__file__).resolve().parents[1] / "SKILL.md"
 DECISION = re.compile(r"^\s*[-*]?\s*(KEEP|FIX|NEEDS[ _]EVIDENCE)\s*\|\s*(.+?)\s*$", re.M)
 VERDICT = re.compile(r"^\s*VERDICT\s*\|\s*(PASS|BLOCK)\b", re.M)
 VIEWS = ("front", "back", "left", "right", "top", "three_quarter")
@@ -31,6 +32,28 @@ MEDIA = {".png", ".jpg", ".jpeg", ".exr", ".mp4", ".mov", ".webm", ".gif"}
 
 class Refused(Exception):
     pass
+
+
+def skill_version():
+    try:
+        header = SKILL_FILE.read_text().split("---", 2)[1]
+    except (OSError, IndexError):
+        return "unknown"
+    found = re.search(r'^\s+version:\s*"?([0-9][0-9A-Za-z.+-]*)"?\s*$', header, re.M)
+    return found.group(1) if found else "unknown"
+
+
+VERSION = skill_version()
+
+
+def compatible(started, current):
+    """Same major version, or the same minor while the major is 0."""
+    try:
+        a = tuple(int(x) for x in started.split(".")[:2])
+        b = tuple(int(x) for x in current.split(".")[:2])
+    except (AttributeError, ValueError):
+        return False
+    return a == b if a[0] == 0 else a[0] == b[0]
 
 
 def now():
@@ -95,7 +118,7 @@ class Production:
         if skip and not reason:
             raise Refused("Give --reason for skipped stages.")
         self.folder.mkdir(parents=True, exist_ok=True)
-        state = {"version": 1, "stages": {}, "history": []}
+        state = {"version": 1, "cgpilot": VERSION, "stages": {}, "history": []}
         for name in STAGES:
             state["stages"][name] = {"status": "skipped" if name in skip else "pending",
                                      "round": 0, "waivers": [], "reason": reason if name in skip else ""}
@@ -115,7 +138,24 @@ class Production:
         active = [n for n in STAGES if state["stages"][n]["status"] in ("active", "escalated")]
         lines.append("active: " + (", ".join(active) or "none"))
         lines.append("can enter: " + (", ".join(ready) or "none"))
+        started = state.get("cgpilot")
+        if started is None:
+            lines.append(f"This project predates cgPilot version records. Current: {VERSION}. "
+                         "Check it against the current stages, then run upgrade.")
+        elif not compatible(started, VERSION):
+            lines.append(f"Project started with cgPilot {started}. Current: {VERSION}. "
+                         "Read the release notes, then run upgrade.")
         return "\n".join(lines)
+
+    def upgrade(self):
+        state = self.load()
+        old = state.get("cgpilot", "none")
+        if old == VERSION:
+            return f"Project already records cgPilot {VERSION}."
+        state["cgpilot"] = VERSION
+        self.log(state, None, "upgrade", previous=old, current=VERSION)
+        self.save(state)
+        return f"Project moved from cgPilot {old} to {VERSION}."
 
     def enter(self, stage):
         state = self.load()
@@ -365,6 +405,7 @@ def main(argv=None):
     c.add_argument("--skip", nargs="*", default=[], choices=STAGES)
     c.add_argument("--reason", default="")
     cmd("status", stage=False)
+    cmd("upgrade", stage=False)
     cmd("enter")
     c = cmd("plan")
     c.add_argument("--hero", nargs="*", default=[])
@@ -393,6 +434,8 @@ def main(argv=None):
             out = prod.init(a.skip, a.reason)
         elif a.cmd == "status":
             out = prod.status()
+        elif a.cmd == "upgrade":
+            out = prod.upgrade()
         elif a.cmd == "enter":
             out = prod.enter(a.stage)
         elif a.cmd == "plan":

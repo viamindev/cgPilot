@@ -266,9 +266,8 @@ Type `$cgpilot` and your brief. Stage gates need the [full setup](docs/install.m
 - **Color and delivery**: ACES/OCIO and HDR, with delivery presets for YouTube, vertical 9:16 and cinema.
 - **Rendering**: cloud and batch rendering of long sequences with time and cost estimates.
 - **Sequences**: several shots with shared assets, continuity between shots, storyboards and animatics.
-- **Music and voice**: licensed or generated music, voiceover and subtitles.
 - **DaVinci Resolve**: working rules for editing, color grading and compositing.
-- **Platforms**: Windows support. Gemini CLI, Cursor and GitHub Copilot alongside Codex and Claude Code.
+- **Windows**: support alongside macOS and Linux.
 - **Examples**: more sample projects in other genres, with video breakdowns.
 
 ## Documentation

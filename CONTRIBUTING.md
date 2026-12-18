@@ -12,6 +12,10 @@
 - `skills/cgpilot/stages/` is read through `stage.py enter`, never linked from `SKILL.md`. Stage names in `stage.py` and the file names must match.
 - New terms go in the [glossary](GLOSSARY.md).
 
+## Release
+
+Set `metadata.version` in `skills/cgpilot/SKILL.md`, then tag that commit `v<version>`. Raise the minor version for changes to stages, evidence files, role names or `state.json`, and the patch version for fixes. While the major version is 0, `stage.py status` warns on projects started with another minor version.
+
 ## Check a change
 
 ```sh

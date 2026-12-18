@@ -8,7 +8,10 @@ Run all commands from the skill folder. `$ROOT` is the project root.
 python3 scripts/stage.py init "$ROOT"              # once, after the project layout exists
 python3 scripts/stage.py status "$ROOT"            # active stage, what can start next
 python3 scripts/stage.py enter "$ROOT" models      # prints the stage steps and round folder
+python3 scripts/stage.py upgrade "$ROOT"           # after a version warning from status
 ```
+
+`status` warns when the project was started with an incompatible cgPilot version. Tell the artist, read the release notes for that range, then run `upgrade`.
 
 Read stage steps only from `enter`. It refuses while an earlier gate is open, which keeps later stages out of the current one.
 

@@ -37,6 +37,7 @@ class Distribution(unittest.TestCase):
         self.assertTrue(0 < len(meta["description"]) <= 1024)
         self.assertTrue(body.strip())
         self.assertEqual(meta["license"], "MIT")
+        self.assertRegex(meta["metadata"]["version"], r"^\d+\.\d+\.\d+$")
         self.assertEqual((SKILL / "LICENSE.txt").read_bytes(), (ROOT / "LICENSE").read_bytes())
         ui = yaml.safe_load((SKILL / "agents/openai.yaml").read_text())["interface"]
         self.assertIn("$" + meta["name"], ui["default_prompt"])
