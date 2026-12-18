@@ -258,6 +258,19 @@ Type `$cgpilot` and your brief. Stage gates need the [full setup](docs/install.m
 
 > A black sedan turns off the highway into a motel lot. Rain is heard before the car appears. Hold on the red reflections. One six-second shot, 16:9, 4K.
 
+## Roadmap
+
+- **Simulations**: cloth, hair and fur, liquids, particles such as rain, snow and dust, smoke, fire and destruction, all with physically correct behavior. Each follows the same stages: real references first, then independent review.
+- **Characters**: facial animation and lip sync to dialogue. Motion capture import, cleanup and retargeting, including capture from video.
+- **VFX**: camera tracking and CG integrated into live-action footage. Photogrammetry and Gaussian splats for scanned assets.
+- **Color and delivery**: ACES/OCIO and HDR, with delivery presets for YouTube, vertical 9:16 and cinema.
+- **Rendering**: cloud and batch rendering of long sequences with time and cost estimates.
+- **Sequences**: several shots with shared assets, continuity between shots, storyboards and animatics.
+- **Music and voice**: licensed or generated music, voiceover and subtitles.
+- **DaVinci Resolve**: working rules for editing, color grading and compositing.
+- **Platforms**: Windows support. Gemini CLI, Cursor and GitHub Copilot alongside Codex and Claude Code.
+- **Examples**: more sample projects in other genres, with video breakdowns.
+
 ## Documentation
 
 [Installation](docs/install.md) · [Stages and gates](docs/stages.md) · [Production guide](docs/guide.md) · [Glossary](GLOSSARY.md) · [Contributing](CONTRIBUTING.md)
