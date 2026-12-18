@@ -1,0 +1,225 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="1676" viewBox="0 0 1200 1676" role="img" aria-labelledby="tit desc">
+<title id="tit">G · Куда вернуться за правкой</title>
+<desc id="desc">Выберите условие у развилки. Стрелка ведёт к исполнителю и коду следующей развилки.</desc>
+<defs>
+<marker id="go" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 1L11 6L0 11L3 6Z" fill="#24211d"/></marker>
+<marker id="reject" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 1L11 6L0 11L3 6Z" fill="#b2301c"/></marker>
+<clipPath id="ball"><circle cx="-3" cy="-3" r="36"/></clipPath>
+<pattern id="lines" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M0 5L5 0" stroke="#24211d" stroke-width="1"/></pattern>
+<path id="n47" d="M307 12Q229 12 170 -20Q111 -53 78 -112Q45 -172 45 -253Q45 -337 73 -409Q101 -481 152 -534Q202 -588 270 -618Q338 -648 417 -648Q447 -648 478 -644Q508 -641 534 -636Q559 -632 574 -628Q590 -625 590 -625L593 -619Q593 -619 586 -597Q578 -575 568 -538Q557 -500 548 -455L505 -451Q505 -451 507 -462Q509 -472 512 -486Q514 -500 514 -510Q514 -594 383 -594Q310 -594 253 -555Q196 -516 164 -446Q132 -376 132 -282Q132 -170 182 -102Q233 -33 322 -33Q362 -33 392 -42Q422 -52 440 -62Q457 -72 457 -72L472 -198Q476 -232 467 -242Q458 -252 425 -252Q414 -252 398 -252Q382 -252 370 -252Q358 -252 358 -252L357 -256L371 -303Q371 -303 382 -302Q392 -302 410 -301Q428 -300 450 -300Q471 -299 492 -299Q513 -299 532 -300Q551 -302 563 -303Q575 -304 575 -304L576 -284Q562 -274 552 -252Q541 -230 536 -195Q533 -177 530 -152Q527 -127 524 -105Q522 -83 522 -73Q522 -66 522 -54Q523 -43 523 -43L517 -35Q517 -35 490 -24Q462 -12 415 0Q368 12 307 12Z"/>
+<path id="n2f" d="M339 -665Q339 -665 327 -634Q315 -604 296 -554Q277 -503 254 -443Q231 -383 208 -324Q185 -264 167 -215Q144 -153 122 -95Q101 -37 84 10Q66 56 56 83Q46 110 46 110H-2L-8 102Q-8 102 4 72Q16 43 36 -5Q55 -53 78 -111Q100 -169 121 -226L286 -675H333Z"/>
+<path id="n41a" d="M494 14Q469 14 444 -12Q420 -39 400 -82L299 -300H168L175 -354L322 -344L339 -373L466 -117Q486 -77 512 -56Q537 -34 576 -34L581 -31L572 2ZM28 1 41 -43Q87 -47 104 -62Q121 -76 126 -119L179 -542Q184 -574 178 -584Q172 -595 152 -595Q142 -595 129 -594Q116 -593 116 -593L115 -597L126 -639Q125 -639 144 -638Q162 -638 186 -638Q211 -637 229 -637Q251 -637 276 -639Q301 -641 318 -644Q336 -646 334 -646L326 -603Q289 -597 274 -584Q259 -571 254 -542L188 -109Q182 -69 189 -56Q196 -42 221 -42Q237 -42 252 -44Q268 -45 267 -45L269 -42L255 2Q257 2 237 2Q217 1 190 0Q162 0 140 0Q115 0 88 0Q62 0 44 0Q27 1 28 1ZM322 -299 286 -321 412 -501Q448 -552 478 -584Q509 -616 542 -631Q574 -646 616 -645Q631 -632 632 -603Q632 -574 627 -549L619 -545Q580 -564 550 -559Q520 -554 496 -532Q472 -510 449 -478Z"/>
+<path id="n443" d="M287 -442 368 -464Q384 -454 394 -434Q403 -413 403 -388Q403 -339 357 -246Q311 -152 223 -21Q132 114 72 174Q11 235 -35 235Q-64 235 -85 224Q-106 214 -111 198Q-110 182 -105 162Q-100 141 -93 124H-79Q-51 155 -18 156Q14 158 52 130Q89 101 131 43Q127 -29 122 -95Q117 -161 110 -226Q103 -292 93 -362Q89 -385 80 -394Q72 -402 52 -402Q46 -402 30 -400Q14 -399 0 -397L3 -435L151 -459L162 -449Q173 -367 178 -270Q183 -172 182 -48H192Q238 -120 268 -178Q299 -235 315 -278Q331 -320 331 -346Q331 -393 283 -425Z"/>
+<path id="n434" d="M132 12Q83 12 56 -27Q30 -66 30 -136Q30 -195 48 -250Q65 -305 96 -350Q127 -395 168 -424Q208 -453 253 -460L363 -442L326 -371Q292 -389 268 -398Q244 -406 227 -406Q193 -406 164 -374Q134 -343 116 -290Q99 -238 99 -176Q99 -115 117 -79Q135 -43 166 -43Q194 -43 218 -74Q243 -104 262 -158Q281 -211 292 -282Q302 -352 302 -432Q302 -509 291 -560Q280 -612 256 -640Q233 -668 196 -674Q158 -681 105 -667L99 -680L102 -687Q181 -744 244 -732Q306 -721 342 -650Q378 -578 378 -454Q378 -362 358 -278Q338 -195 304 -130Q269 -64 224 -26Q180 12 132 12Z"/>
+<path id="n430" d="M332 -60Q337 -60 344 -64Q350 -67 366 -80Q381 -93 411 -119L423 -118L436 -94Q392 -52 364 -29Q337 -6 321 3Q305 12 292 12Q278 12 269 4Q260 -3 260 -15Q260 -26 272 -82Q283 -137 303 -225L297 -227Q248 -137 203 -80Q158 -22 110 12Q73 12 52 -24Q30 -59 30 -122Q30 -184 50 -244Q69 -305 102 -354Q135 -402 176 -431Q217 -460 259 -460L359 -444L368 -469L373 -470L404 -455L412 -443Q396 -390 380 -322Q364 -255 350 -188Q337 -120 329 -64ZM131 -69Q144 -69 166 -94Q189 -118 216 -160Q244 -203 273 -258Q302 -312 329 -373Q306 -387 278 -396Q250 -406 231 -406Q197 -406 167 -373Q137 -340 118 -286Q100 -233 100 -171Q100 -127 109 -98Q118 -69 131 -69Z"/>
+<path id="n432" d="M150 10Q88 10 58 -28Q28 -66 28 -139Q28 -201 50 -259Q71 -317 107 -363Q143 -409 188 -436Q233 -464 280 -464Q317 -464 338 -444Q358 -424 358 -386Q358 -344 330 -310Q302 -275 242 -245Q181 -215 81 -185L86 -227Q193 -256 238 -287Q284 -318 284 -361Q284 -406 244 -406Q217 -406 190 -386Q164 -365 142 -330Q121 -294 108 -250Q95 -205 95 -158Q95 -97 114 -66Q133 -34 172 -34Q213 -34 234 -62Q255 -89 255 -126Q255 -155 241 -186Q227 -218 197 -241L230 -254Q274 -241 297 -213Q320 -185 320 -144Q320 -101 296 -66Q273 -31 234 -10Q196 10 150 10Z"/>
+<path id="n435" d="M337 -386Q337 -344 313 -310Q289 -277 237 -248Q185 -219 99 -190Q95 -126 114 -87Q134 -48 169 -48Q199 -48 229 -72Q259 -95 279 -134L293 -133L308 -109Q289 -74 262 -46Q235 -19 206 -4Q176 12 147 12Q93 12 62 -32Q31 -77 31 -153Q31 -211 50 -266Q70 -322 102 -366Q135 -411 176 -438Q216 -464 258 -464Q296 -464 316 -444Q337 -424 337 -386ZM226 -406Q200 -406 174 -382Q149 -359 130 -320Q111 -280 103 -232Q190 -259 228 -289Q266 -319 266 -360Q266 -406 226 -406Z"/>
+<path id="n440" d="M-9 199Q14 197 25 184Q36 170 46 133Q49 121 56 82Q63 44 72 -10Q80 -64 89 -122Q98 -180 106 -233Q113 -286 118 -322Q122 -359 122 -368Q122 -389 112 -398Q102 -408 79 -408H38L45 -446Q66 -446 95 -447Q124 -448 154 -450Q184 -451 207 -452L216 -440Q176 -326 154 -205L158 -202Q193 -275 222 -324Q250 -374 276 -408Q303 -441 331 -464Q376 -464 404 -420Q433 -377 433 -307Q433 -250 414 -194Q396 -139 365 -93Q334 -47 296 -20Q259 8 221 8L126 -5L105 140Q101 168 110 178Q119 189 147 189H188L189 195L183 228Q152 228 116 229Q79 230 45 232Q11 233 -15 235ZM318 -381Q303 -381 274 -342Q246 -304 210 -235Q175 -166 137 -75Q164 -62 198 -54Q231 -46 254 -46Q281 -46 306 -78Q332 -109 348 -158Q364 -207 364 -259Q364 -291 358 -319Q351 -347 340 -364Q330 -381 318 -381Z"/>
+<path id="n43d" d="M73 9 66 0Q76 -59 86 -120Q96 -181 104 -234Q112 -288 116 -324Q121 -360 121 -368Q121 -389 112 -398Q102 -408 79 -408H38L45 -446Q70 -446 115 -448Q160 -449 206 -452L215 -440Q199 -379 187 -328Q175 -277 166 -230Q158 -183 151 -132L135 -14Q135 -11 122 -6Q110 0 96 4Q81 9 73 9ZM126 -198 134 -252Q167 -252 200 -252Q233 -251 266 -251Q292 -251 318 -254Q343 -256 387 -262L382 -209L259 -210Q251 -210 230 -208Q208 -207 180 -204Q152 -201 126 -198ZM467 -118 480 -94Q443 -57 416 -34Q388 -10 370 1Q351 12 338 12Q323 12 316 0Q309 -13 312 -32L379 -442L389 -452L450 -455L457 -447Q428 -334 408 -243Q388 -152 374 -64L377 -60Q382 -60 389 -64Q396 -69 412 -82Q427 -94 455 -119Z"/>
+<path id="n442" d="M591 -60Q596 -60 602 -64Q609 -67 624 -80Q640 -93 671 -119L683 -118L696 -94Q658 -58 630 -34Q602 -11 584 0Q565 12 554 12Q523 12 523 -17Q523 -35 532 -66Q540 -96 552 -133Q564 -170 576 -208Q588 -245 596 -278Q605 -310 605 -330Q605 -348 596 -360Q586 -371 571 -371Q550 -371 518 -334Q486 -297 449 -232Q412 -166 375 -79L363 -14Q363 -11 350 -6Q338 0 324 4Q309 9 301 9L294 0Q294 0 299 -22Q304 -43 312 -77Q319 -111 328 -151Q336 -191 344 -228Q351 -266 356 -294Q361 -321 361 -330Q361 -348 352 -360Q342 -371 327 -371Q307 -371 278 -337Q248 -303 214 -242Q181 -180 147 -99L136 -14Q136 -11 124 -6Q111 0 96 4Q82 9 74 9L67 0Q67 0 71 -24Q75 -49 81 -88Q87 -127 94 -172Q102 -217 108 -258Q114 -300 118 -330Q122 -360 122 -368Q122 -389 112 -398Q102 -408 79 -408H38L45 -446Q68 -446 96 -447Q123 -448 148 -449Q174 -450 190 -451Q207 -452 207 -452L216 -440Q216 -440 210 -420Q203 -399 193 -365Q183 -331 172 -288Q162 -246 155 -202L158 -199Q209 -301 260 -369Q311 -437 357 -464Q389 -464 412 -436Q434 -409 434 -371Q434 -358 428 -330Q422 -303 414 -274Q405 -244 399 -223Q393 -202 393 -202L396 -199Q446 -297 500 -366Q554 -436 603 -464Q635 -464 656 -438Q677 -411 677 -371Q677 -344 666 -305Q655 -266 640 -222Q625 -179 610 -138Q596 -96 588 -64Z"/>
+<path id="n44c" d="M202 6Q169 6 132 -1Q94 -8 75 -17L133 -159L145 -155Q189 -226 226 -266Q262 -305 301 -327Q345 -327 372 -298Q399 -270 399 -221Q399 -178 383 -138Q367 -97 339 -64Q311 -32 276 -13Q241 6 202 6ZM75 -17 64 -35Q75 -88 84 -144Q94 -200 102 -248Q111 -297 116 -330Q120 -362 120 -369Q120 -389 110 -398Q101 -408 78 -408H37L45 -446Q70 -446 116 -448Q161 -449 207 -452L216 -440Q201 -397 186 -342Q171 -288 158 -234Q146 -181 138 -140ZM108 -31 101 -70Q121 -63 148 -56Q175 -50 200 -46Q224 -41 237 -41Q264 -41 286 -62Q309 -84 323 -118Q337 -152 337 -188Q337 -218 322 -241Q308 -264 288 -264Q277 -264 260 -248Q243 -233 220 -204Q197 -174 169 -130Q141 -87 108 -31Z"/>
+<path id="n441" d="M228 -405Q197 -405 168 -373Q139 -341 121 -290Q103 -239 103 -183Q103 -121 122 -84Q141 -47 172 -47Q202 -47 232 -72Q263 -96 281 -134L295 -133L310 -109Q291 -74 264 -46Q237 -19 208 -4Q178 12 149 12Q95 12 64 -32Q33 -77 33 -153Q33 -212 52 -268Q71 -323 104 -368Q136 -412 176 -438Q216 -464 259 -464Q285 -464 308 -458Q330 -453 344 -443L349 -432L315 -365L301 -362Q270 -405 228 -405Z"/>
+<path id="n44f" d="M280 12Q266 12 258 0Q251 -13 254 -32L317 -429L348 -401L260 -408Q207 -408 178 -386Q150 -364 150 -322Q150 -258 196 -234Q241 -211 311 -239L317 -204Q266 -185 222 -184Q179 -182 146 -196Q114 -210 96 -239Q78 -268 78 -309Q78 -348 102 -380Q126 -413 167 -434Q208 -454 258 -456L327 -452L391 -455L396 -443Q384 -409 370 -349Q356 -289 342 -215Q328 -141 317 -64L320 -60Q330 -60 350 -74Q370 -89 401 -119L412 -118L424 -94Q392 -60 364 -36Q336 -13 315 0Q294 12 280 12ZM27 13Q3 -24 -6 -61L4 -75Q36 -75 60 -81Q83 -87 104 -104Q126 -122 152 -156L201 -224L238 -208L171 -104Q139 -55 118 -30Q96 -4 76 4Q56 13 27 13Z"/>
+<path id="n437" d="M96 9Q44 9 12 -10L7 -21L38 -87L51 -90Q84 -48 143 -48Q187 -48 216 -72Q245 -95 245 -130Q245 -162 218 -181Q192 -200 148 -200H96L93 -206L105 -245L171 -253Q203 -270 223 -299Q243 -328 243 -356Q243 -378 230 -390Q217 -403 194 -403Q168 -403 140 -386Q111 -369 82 -335H74L52 -360Q128 -459 221 -459Q265 -459 292 -437Q318 -415 318 -378Q318 -345 293 -312Q268 -280 218 -248L217 -243Q265 -231 290 -208Q315 -184 315 -149Q315 -108 284 -72Q253 -36 203 -14Q153 9 96 9Z"/>
+<path id="n43f" d="M321 12Q290 12 290 -17Q290 -35 298 -66Q305 -97 316 -134Q328 -170 340 -208Q351 -245 358 -277Q366 -309 366 -330Q366 -348 356 -360Q347 -371 332 -371Q310 -371 278 -333Q246 -295 209 -228Q172 -161 136 -72L140 -210L159 -199Q211 -300 264 -368Q316 -437 362 -464Q394 -464 416 -436Q438 -409 438 -368Q438 -342 428 -304Q417 -265 402 -222Q388 -178 374 -137Q361 -96 354 -64L357 -60Q362 -60 368 -64Q375 -67 390 -80Q406 -93 436 -119L448 -118L461 -94Q426 -58 398 -34Q371 -11 352 0Q333 12 321 12ZM73 9 66 0Q76 -59 86 -120Q96 -181 104 -234Q112 -288 116 -324Q121 -360 121 -368Q121 -389 111 -398Q101 -408 78 -408H37L44 -446Q69 -446 114 -448Q160 -449 206 -452L215 -440Q202 -403 190 -357Q177 -311 167 -266Q157 -221 152 -186L151 -132L135 -14Q135 -11 122 -6Q110 0 96 4Q81 9 73 9Z"/>
+<path id="n43a" d="M127 -49 100 -68Q167 -203 222 -288Q276 -374 322 -416Q369 -457 411 -460Q419 -441 422 -416Q425 -390 422 -364L412 -357Q377 -364 346 -354Q316 -343 284 -308Q253 -274 215 -211Q177 -148 127 -49ZM73 9 66 0Q72 -30 80 -73Q87 -116 94 -163Q101 -210 108 -253Q114 -296 118 -327Q121 -358 121 -368Q121 -389 111 -398Q101 -408 78 -408H37L44 -446Q101 -446 142 -448Q182 -449 206 -452L215 -440Q203 -402 190 -354Q176 -306 165 -258Q154 -209 147 -169L161 -161L144 -101L135 -14Q135 -11 122 -6Q110 0 96 4Q81 9 73 9ZM377 10Q353 10 336 1Q318 -8 302 -30Q286 -53 266 -93L208 -212L239 -257L315 -125Q338 -86 356 -74Q374 -61 410 -59L417 -45Q408 -30 398 -17Q389 -4 377 10Z"/>
+<path id="n43e" d="M146 12Q97 12 66 -32Q34 -77 34 -152Q34 -214 52 -270Q70 -326 102 -370Q134 -413 175 -438Q216 -464 261 -464Q314 -464 344 -425Q375 -386 375 -315Q375 -249 357 -190Q339 -131 308 -86Q276 -40 234 -14Q193 12 146 12ZM186 -43Q219 -43 245 -71Q271 -99 286 -148Q300 -198 300 -260Q300 -327 278 -366Q257 -404 219 -404Q187 -404 161 -378Q135 -351 120 -306Q106 -260 106 -202Q106 -132 128 -88Q151 -43 186 -43Z"/>
+<path id="n439" d="M146 12Q106 12 82 -11Q58 -34 58 -72Q58 -89 66 -120Q73 -152 84 -190Q95 -227 106 -264Q117 -301 124 -330Q132 -359 132 -372Q132 -408 90 -408H49L57 -446Q78 -446 107 -447Q136 -448 166 -450Q196 -451 219 -452L228 -440Q200 -361 178 -290Q155 -220 142 -170Q129 -120 129 -102Q129 -84 136 -76Q143 -67 159 -67Q179 -67 212 -107Q245 -147 284 -218Q324 -289 364 -381L352 -220L328 -228Q283 -142 238 -82Q193 -23 146 12ZM329 12Q293 12 293 -16Q293 -22 296 -39Q299 -56 305 -86Q311 -115 320 -158Q329 -200 341 -255L342 -294L371 -453L380 -456L440 -447L447 -439Q431 -387 414 -320Q398 -254 384 -187Q370 -120 362 -64L365 -60Q370 -60 376 -64Q383 -67 398 -80Q414 -93 444 -119L456 -118L469 -94Q428 -55 400 -32Q373 -9 356 2Q339 12 329 12ZM419 -647Q402 -606 372 -580Q342 -555 308 -546Q273 -537 242 -544Q212 -552 193 -576Q174 -600 176 -641L217 -665L225 -664Q228 -630 248 -612Q268 -594 296 -593Q325 -592 354 -608Q382 -624 401 -657L409 -656Z"/>
+</defs>
+<rect width="100%" height="100%" fill="#f2ecdc"/>
+<g stroke-linejoin="round" stroke-linecap="round">
+<g transform="translate(77 61) scale(0.89)"><rect x="-10" y="6" width="20" height="19" rx="1" fill="url(#lines)" stroke="#24211d" stroke-width="1.8"/><path d="M-34 47L-33 34Q-30 20 -14 20H14Q30 20 33 34L34 47Z" fill="#f2ecdc" stroke="#24211d" stroke-width="2" /><path d="M-25 46V30M25 46V30M-15 21L-9 29H9L15 21M-8 39H8" fill="none" stroke="#24211d" stroke-width="1.7" /><ellipse cx="-19" cy="35" rx="1.65" ry="1.65" stroke="#24211d" stroke-width="0" fill="#24211d"/><ellipse cx="19" cy="35" rx="1.65" ry="1.65" stroke="#24211d" stroke-width="0" fill="#24211d"/><path d="M-39 47H39" fill="none" stroke="#24211d" stroke-width="2.1" /><g transform="rotate(5)"><rect x="-34" y="-20" width="68" height="22" rx="4" fill="url(#lines)" stroke="#24211d" stroke-width="1.8"/><rect x="-28" y="-33" width="56" height="46" rx="10" fill="#f2ecdc" stroke="#24211d" stroke-width="2"/><rect x="-23" y="-24" width="46" height="24" rx="7" fill="#24211d" stroke="#24211d" stroke-width="1.6"/><rect x="-15" y="-18" width="6" height="11" rx="3" fill="#f2ecdc" stroke="#f2ecdc" stroke-width="0"/><rect x="8" y="-18" width="6" height="11" rx="3" fill="#f2ecdc" stroke="#f2ecdc" stroke-width="0"/><path d="M-6 7H6" fill="none" stroke="#24211d" stroke-width="2" /><ellipse cx="-20" cy="6" rx="1.2" ry="1.2" stroke="#24211d" stroke-width="0" fill="#24211d"/><ellipse cx="20" cy="6" rx="1.2" ry="1.2" stroke="#24211d" stroke-width="0" fill="#24211d"/><rect x="-20" y="-38" width="30" height="6" rx="2" fill="url(#lines)" stroke="#24211d" stroke-width="1.8"/><path d="M-21 -31Q-23 -50 -3 -48L20 -46L25 -33Z" fill="#24211d" stroke="#24211d" stroke-width="1.8" /><path d="M-20 -34L23 -35" fill="none" stroke="#f2ecdc" stroke-width="1.1" /></g><path d="M27 5L43 28" fill="none" stroke="#24211d" stroke-width="8" /><path d="M28 7L42 26" fill="none" stroke="#b2301c" stroke-width="4.7" /><ellipse cx="17" cy="-9" rx="21" ry="21" stroke="#24211d" stroke-width="2.6" fill="#f2ecdc"/><ellipse cx="17" cy="-9" rx="17" ry="17" stroke="#24211d" stroke-width="1.7" fill="#24211d"/><ellipse cx="15" cy="-10" rx="5.2" ry="8.7" stroke="#f2ecdc" stroke-width="0" fill="#f2ecdc"/><path d="M23 -19Q28 -16 28 -11" fill="none" stroke="#f2ecdc" stroke-width="2" /><ellipse cx="37" cy="23" rx="6.6" ry="6.6" stroke="#24211d" stroke-width="1.8" fill="#f2ecdc"/><path d="M32 27L23 38" fill="none" stroke="#24211d" stroke-width="2" /><path d="M-38 -32H-45V-23M-45 0V8H-38M37 -33H45V-25" fill="none" stroke="#b2301c" stroke-width="2.7" /></g>
+<g aria-label="G  /  Куда вернуться за правкой" transform="translate(150.00 75) scale(0.041000)" fill="#24211d"><use xlink:href="#n47" x="0"/><use xlink:href="#n2f" x="978"/><use xlink:href="#n41a" x="1632"/><use xlink:href="#n443" x="2252"/><use xlink:href="#n434" x="2661"/><use xlink:href="#n430" x="3063"/><use xlink:href="#n432" x="3697"/><use xlink:href="#n435" x="4085"/><use xlink:href="#n440" x="4447"/><use xlink:href="#n43d" x="4912"/><use xlink:href="#n443" x="5422"/><use xlink:href="#n442" x="5831"/><use xlink:href="#n44c" x="6563"/><use xlink:href="#n441" x="6980"/><use xlink:href="#n44f" x="7333"/><use xlink:href="#n437" x="7954"/><use xlink:href="#n430" x="8316"/><use xlink:href="#n43f" x="8950"/><use xlink:href="#n440" x="9446"/><use xlink:href="#n430" x="9911"/><use xlink:href="#n432" x="10376"/><use xlink:href="#n43a" x="10764"/><use xlink:href="#n43e" x="11215"/><use xlink:href="#n439" x="11624"/></g>
+<text x="1161" y="69" text-anchor="end" font-family="Georgia,Times New Roman,serif" font-weight="400" font-style="italic" font-size="23" fill="#24211d" textLength="329.0" lengthAdjust="spacingAndGlyphs">Условие → кто действует → куда дальше</text>
+<path d="M32 121H1168" fill="none" stroke="#24211d" stroke-width="1.6" />
+<g id="G1">
+<ellipse cx="57" cy="358" rx="22" ry="22" stroke="#24211d" stroke-width="0" fill="#24211d"/><text x="57" y="365" text-anchor="middle" font-family="Golos Text,Helvetica Neue,Arial,sans-serif" font-weight="600" font-style="normal" font-size="21" fill="#f2ecdc" textLength="25.8" lengthAdjust="spacingAndGlyphs">G1</text>
+<text x="101" y="344" text-anchor="start" font-family="Georgia,Times New Roman,serif" font-weight="400" font-style="italic" font-size="24" fill="#24211d" textLength="42.4" lengthAdjust="spacingAndGlyphs">Lead</text>
+<text x="101" y="379" text-anchor="start" font-family="Golos Text,Helvetica Neue,Arial,sans-serif" font-weight="600" font-style="normal" font-size="26" fill="#24211d" textLength="250.8" lengthAdjust="spacingAndGlyphs">Что именно не так?</text>
+<path d="M398 358H424 M424 190V526" fill="none" stroke="#24211d" stroke-width="1.85" />
+<g aria-label="Форма или ракурс → Lead → Проверить ракурс и форму → G2">
+<ellipse cx="424" cy="190" rx="3.8" ry="3.8" stroke="#24211d" stroke-width="0" fill="#24211d"/>
+<path d="M424 190H453" fill="none" stroke="#24211d" stroke-width="1.9" marker-end="url(#go)"/>
+<text x="469" y="197" text-anchor="start" font-family="Golos Text,Helvetica Neue,Arial,sans-serif" font-weight="600" font-style="normal" font-size="22" fill="#24211d" textLength="191.0" lengthAdjust="spacingAndGlyphs">Форма или ракурс</text>
+<path d="M674 190H708" fill="none" stroke="#24211d" stroke-width="1.9" marker-end="url(#go)"/>
+<text x="725" y="181" text-anchor="start" font-family="Georgia,Times New Roman,serif" font-weight="400" font-style="italic" font-size="23" fill="#24211d" textLength="40.7" lengthAdjust="spacingAndGlyphs">Lead</text>
+<text x="725" y="213" text-anchor="start" font-family="Golos Text,Helvetica Neue,Arial,sans-serif" font-weight="400" font-style="normal" font-size="23" fill="#24211d" textLength="311.0" lengthAdjust="spacingAndGlyphs">Проверить ракурс и форму</text>
+<path d="M1080 190H1108" fill="none" stroke="#24211d" stroke-width="1.9" marker-end="url(#go)"/>
+<text x="1148" y="197" text-anchor="middle" font-family="Golos Text,Helvetica Neue,Arial,sans-serif" font-weight="600" font-style="normal" font-size="23" fill="#24211d" textLength="30.4" lengthAdjust="spacingAndGlyphs">G2</text>
+</g>
+<g aria-label="Материал или свет → Lead → Сравнить рендер и композ → G3">
+<ellipse cx="424" cy="274" rx="3.8" ry="3.8" stroke="#24211d" stroke-width="0" fill="#24211d"/>
+<path d="M424 274H453" fill="none" stroke="#24211d" stroke-width="1.9" marker-end="url(#go)"/>
+<text x="469" y="281" text-anchor="start" font-family="Golos Text,Helvetica Neue,Arial,sans-serif" font-weight="600" font-style="normal" font-size="22" fill="#24211d" textLength="191.0" lengthAdjust="spacingAndGlyphs">Материал или свет</text>
+<path d="M674 274H708" fill="none" stroke="#24211d" stroke-width="1.9" marker-end="url(#go)"/>
+<text x="725" y="265" text-anchor="start" font-family="Georgia,Times New Roman,serif" font-weight="400" font-style="italic" font-size="23" fill="#24211d" textLength="40.7" lengthAdjust="spacingAndGlyphs">Lead</text>
+<text x="725" y="297" text-anchor="start" font-family="Golos Text,Helvetica Neue,Arial,sans-serif" font-weight="400" font-style="normal" font-size="23" fill="#24211d" textLength="306.2" lengthAdjust="spacingAndGlyphs">Сравнить рендер и композ</text>
+<path d="M1080 274H1108" fill="none" stroke="#24211d" stroke-width="1.9" marker-end="url(#go)"/>
+<text x="1148" y="281" text-anchor="middle" font-family="Golos Text,Helvetica Neue,Arial,sans-serif" font-weight="600" font-style="normal" font-size="23" fill="#24211d" textLength="30.5" lengthAdjust="spacingAndGlyphs">G3</text>
+</g>
+<g aria-label="Движение → Lead → Проверить риг и позу → G4">
+<ellipse cx="424" cy="358" rx="3.8" ry="3.8" stroke="#24211d" stroke-width="0" fill="#24211d"/>
+<path d="M424 358H453" fill="none" stroke="#24211d" stroke-width="1.9" marker-end="url(#go)"/>
+<text x="469" y="365" text-anchor="start" font-family="Golos Text,Helvetica Neue,Arial,sans-serif" font-weight="600" font-style="normal" font-size="22" fill="#24211d" textLength="112.9" lengthAdjust="spacingAndGlyphs">Движение</text>
+<path d="M674 358H708" fill="none" stroke="#24211d" stroke-width="1.9" marker-end="url(#go)"/>
+<text x="725" y="349" text-anchor="start" font-family="Georgia,Times New Roman,serif" font-weight="400" font-style="italic" font-size="23" fill="#24211d" textLength="40.7" lengthAdjust="spacingAndGlyphs">Lead</text>
+<text x="725" y="381" text-anchor="start" font-family="Golos Text,Helvetica Neue,Arial,sans-serif" font-weight="400" font-style="normal" font-size="23" fill="#24211d" textLength="247.0" lengthAdjust="spacingAndGlyphs">Проверить риг и позу</text>
+<path d="M1080 358H1108" fill="none" stroke="#24211d" stroke-width="1.9" marker-end="url(#go)"/>
+<text x="1148" y="365" text-anchor="middle" font-family="Golos Text,Helvetica Neue,Arial,sans-serif" font-weight="600" font-style="normal" font-size="23" fill="#24211d" textLength="31.1" lengthAdjust="spacingAndGlyphs">G4</text>
+</g>
+<g aria-label="Другая задача → Вы → Обновить бриф → A2">
+<ellipse cx="424" cy="442" rx="3.8" ry="3.8" stroke="#b2301c" stroke-width="0" fill="#b2301c"/>
+<path d="M424 442H453" fill="none" stroke="#b2301c" stroke-width="1.9" marker-end="url(#reject)" stroke-dasharray="6 6"/>
+<text x="469" y="449" text-anchor="start" font-family="Golos Text,Helvetica Neue,Arial,sans-serif" font-weight="600" font-style="normal" font-size="22" fill="#b2301c" textLength="160.1" lengthAdjust="spacingAndGlyphs">Другая задача</text>
+<path d="M674 442H708" fill="none" stroke="#b2301c" stroke-width="1.9" marker-end="url(#reject)"/>
+<text x="725" y="433" text-anchor="start" font-family="Georgia,Times New Roman,serif" font-weight="400" font-style="italic" font-size="23" fill="#24211d" textLength="27.1" lengthAdjust="spacingAndGlyphs">Вы</text>
+<text x="725" y="465" text-anchor="start" font-family="Golos Text,Helvetica Neue,Arial,sans-serif" font-weight="400" font-style="normal" font-size="23" fill="#24211d" textLength="174.7" lengthAdjust="spacingAndGlyphs">Обновить бриф</text>
+<path d="M1080 442H1108" fill="none" stroke="#b2301c" stroke-width="1.9" marker-end="url(#reject)" stroke-dasharray="6 6"/>
+<text x="1148" y="449" text-anchor="middle" font-family="Golos Text,Helvetica Neue,Arial,sans-serif" font-weight="600" font-style="normal" font-size="23" fill="#b2301c" textLength="29.6" lengthAdjust="spacingAndGlyphs">A2</text>
+</g>
+<g aria-label="Монтаж или звук → Lead → Проверить склейки и экспорт → G5">
+<ellipse cx="424" cy="526" rx="3.8" ry="3.8" stroke="#24211d" stroke-width="0" fill="#24211d"/>
+<path d="M424 526H453" fill="none" stroke="#24211d" stroke-width="1.9" marker-end="url(#go)"/>
+<text x="469" y="533" text-anchor="start" font-family="Golos Text,Helvetica Neue,Arial,sans-serif" font-weight="600" font-style="normal" font-size="22" fill="#24211d" textLength="188.8" lengthAdjust="spacingAndGlyphs">Монтаж или звук</text>
+<path d="M674 526H708" fill="none" stroke="#24211d" stroke-width="1.9" marker-end="url(#go)"/>
+<text x="725" y="517" text-anchor="start" font-family="Georgia,Times New Roman,serif" font-weight="400" font-style="italic" font-size="23" fill="#24211d" textLength="40.7" lengthAdjust="spacingAndGlyphs">Lead</text>
+<text x="725" y="549" text-anchor="start" font-family="Golos Text,Helvetica Neue,Arial,sans-serif" font-weight="400" font-style="normal" font-size="23" fill="#24211d" textLength="341.6" lengthAdjust="spacingAndGlyphs">Проверить склейки и экспорт</text>
+<path d="M1080 526H1108" fill="none" stroke="#24211d" stroke-width="1.9" marker-end="url(#go)"/>
+<text x="1148" y="533" text-anchor="middle" font-family="Golos Text,Helvetica Neue,Arial,sans-serif" font-weight="600" font-style="normal" font-size="23" fill="#24211d" textLength="30.4" lengthAdjust="spacingAndGlyphs">G5</text>
+</g>
+<path d="M57 382V677" fill="none" stroke="#24211d" stroke-width="1.9" marker-end="url(#go)"/>
+<path d="M101 598H1174" fill="none" stroke="#c9beaa" stroke-width="1.15" />
+</g>
+<g id="G2">
+<ellipse cx="57" cy="705" rx="22" ry="22" stroke="#24211d" stroke-width="0" fill="#24211d"/><text x="57" y="712" text-anchor="middle" font-family="Golos Text,Helvetica Neue,Arial,sans-serif" font-weight="600" font-style="normal" font-size="21" fill="#f2ecdc" textLength="27.8" lengthAdjust="spacingAndGlyphs">G2</text>
+<text x="101" y="675" text-anchor="start" font-family="Georgia,Times New Roman,serif" font-weight="400" font-style="italic" font-size="24" fill="#24211d" textLength="42.4" lengthAdjust="spacingAndGlyphs">Lead</text>
+<text x="101" y="710" text-anchor="start" font-family="Golos Text,Helvetica Neue,Arial,sans-serif" font-weight="600" font-style="normal" font-size="26" fill="#24211d" textLength="195.5" lengthAdjust="spacingAndGlyphs">Почему объект</text>
+<text x="101" y="742" text-anchor="start" font-family="Golos Text,Helvetica Neue,Arial,sans-serif" font-weight="600" font-style="normal" font-size="26" fill="#24211d" textLength="251.2" lengthAdjust="spacingAndGlyphs">выглядит неверно?</text>
+<path d="M398 705H424 M424 663V747" fill="none" stroke="#24211d" stroke-width="1.85" />
+<g aria-label="Не тот ракурс → Lead → Поправить компоновку → A5">
+<ellipse cx="424" cy="663" rx="3.8" ry="3.8" stroke="#24211d" stroke-width="0" fill="#24211d"/>
+<path d="M424 663H453" fill="none" stroke="#24211d" stroke-width="1.9" marker-end="url(#go)"/>
+<text x="469" y="670" text-anchor="start" font-family="Golos Text,Helvetica Neue,Arial,sans-serif" font-weight="600" font-style="normal" font-size="22" fill="#24211d" textLength="153.6" lengthAdjust="spacingAndGlyphs">Не тот ракурс</text>
+<path d="M674 663H708" fill="none" stroke="#24211d" stroke-width="1.9" marker-end="url(#go)"/>
+<text x="725" y="654" text-anchor="start" font-family="Georgia,Times New Roman,serif" font-weight="400" font-style="italic" font-size="23" fill="#24211d" textLength="40.7" lengthAdjust="spacingAndGlyphs">Lead</text>
+<text x="725" y="686" text-anchor="start" font-family="Golos Text,Helvetica Neue,Arial,sans-serif" font-weight="400" font-style="normal" font-size="23" fill="#24211d" textLength="267.8" lengthAdjust="spacingAndGlyphs">Поправить компоновку</text>
+<path d="M1080 663H1108" fill="none" stroke="#24211d" stroke-width="1.9" marker-end="url(#go)"/>
+<text x="1148" y="670" text-anchor="middle" font-family="Golos Text,Helvetica Neue,Arial,sans-serif" font-weight="600" font-style="normal" font-size="23" fill="#24211d" textLength="29.6" lengthAdjust="spacingAndGlyphs">A5</text>
+</g>
+<g aria-label="Размер или сетка → Lead → Проверить модель, свет и риг → C2">
+<ellipse cx="424" cy="747" rx="3.8" ry="3.8" stroke="#b2301c" stroke-width="0" fill="#b2301c"/>
+<path d="M424 747H453" fill="none" stroke="#b2301c" stroke-width="1.9" marker-end="url(#reject)" stroke-dasharray="6 6"/>
+<text x="469" y="754" text-anchor="start" font-family="Golos Text,Helvetica Neue,Arial,sans-serif" font-weight="600" font-style="normal" font-size="22" fill="#b2301c" textLength="191.0" lengthAdjust="spacingAndGlyphs">Размер или сетка</text>
+<path d="M674 747H708" fill="none" stroke="#b2301c" stroke-width="1.9" marker-end="url(#reject)"/>
+<text x="725" y="738" text-anchor="start" font-family="Georgia,Times New Roman,serif" font-weight="400" font-style="italic" font-size="23" fill="#24211d" textLength="40.7" lengthAdjust="spacingAndGlyphs">Lead</text>
+<text x="725" y="770" text-anchor="start" font-family="Golos Text,Helvetica Neue,Arial,sans-serif" font-weight="400" font-style="normal" font-size="23" fill="#24211d" textLength="341.2" lengthAdjust="spacingAndGlyphs">Проверить модель, свет и риг</text>
+<path d="M1080 747H1108" fill="none" stroke="#b2301c" stroke-width="1.9" marker-end="url(#reject)" stroke-dasharray="6 6"/>
+<text x="1148" y="754" text-anchor="middle" font-family="Golos Text,Helvetica Neue,Arial,sans-serif" font-weight="600" font-style="normal" font-size="23" fill="#b2301c" textLength="29.9" lengthAdjust="spacingAndGlyphs">C2</text>
+</g>
+<path d="M101 819H1174" fill="none" stroke="#c9beaa" stroke-width="1.15" />
+</g>
+<g id="G3">
+<ellipse cx="57" cy="926" rx="22" ry="22" stroke="#24211d" stroke-width="0" fill="#24211d"/><text x="57" y="933" text-anchor="middle" font-family="Golos Text,Helvetica Neue,Arial,sans-serif" font-weight="600" font-style="normal" font-size="21" fill="#f2ecdc" textLength="27.9" lengthAdjust="spacingAndGlyphs">G3</text>
+<text x="101" y="896" text-anchor="start" font-family="Georgia,Times New Roman,serif" font-weight="400" font-style="italic" font-size="24" fill="#24211d" textLength="42.4" lengthAdjust="spacingAndGlyphs">Lead</text>
+<text x="101" y="931" text-anchor="start" font-family="Golos Text,Helvetica Neue,Arial,sans-serif" font-weight="600" font-style="normal" font-size="26" fill="#24211d" textLength="220.3" lengthAdjust="spacingAndGlyphs">Дефект виден до</text>
+<text x="101" y="963" text-anchor="start" font-family="Golos Text,Helvetica Neue,Arial,sans-serif" font-weight="600" font-style="normal" font-size="26" fill="#24211d" textLength="123.3" lengthAdjust="spacingAndGlyphs">композа?</text>
+<path d="M398 926H424 M424 884V968" fill="none" stroke="#24211d" stroke-width="1.85" />
+<g aria-label="Да → Lead → Проверить свет и материал → D1">
+<ellipse cx="424" cy="884" rx="3.8" ry="3.8" stroke="#24211d" stroke-width="0" fill="#24211d"/>
+<path d="M424 884H453" fill="none" stroke="#24211d" stroke-width="1.9" marker-end="url(#go)"/>
+<text x="469" y="891" text-anchor="start" font-family="Golos Text,Helvetica Neue,Arial,sans-serif" font-weight="600" font-style="normal" font-size="22" fill="#24211d" textLength="29.1" lengthAdjust="spacingAndGlyphs">Да</text>
+<path d="M674 884H708" fill="none" stroke="#24211d" stroke-width="1.9" marker-end="url(#go)"/>
+<text x="725" y="875" text-anchor="start" font-family="Georgia,Times New Roman,serif" font-weight="400" font-style="italic" font-size="23" fill="#24211d" textLength="40.7" lengthAdjust="spacingAndGlyphs">Lead</text>
+<text x="725" y="907" text-anchor="start" font-family="Golos Text,Helvetica Neue,Arial,sans-serif" font-weight="400" font-style="normal" font-size="23" fill="#24211d" textLength="315.1" lengthAdjust="spacingAndGlyphs">Проверить свет и материал</text>
+<path d="M1080 884H1108" fill="none" stroke="#24211d" stroke-width="1.9" marker-end="url(#go)"/>
+<text x="1148" y="891" text-anchor="middle" font-family="Golos Text,Helvetica Neue,Arial,sans-serif" font-weight="600" font-style="normal" font-size="23" fill="#24211d" textLength="27.9" lengthAdjust="spacingAndGlyphs">D1</text>
+</g>
+<g aria-label="Только в композе → Lead → Проверить сборку пассов и цвет → H2">
+<ellipse cx="424" cy="968" rx="3.8" ry="3.8" stroke="#b2301c" stroke-width="0" fill="#b2301c"/>
+<path d="M424 968H453" fill="none" stroke="#b2301c" stroke-width="1.9" marker-end="url(#reject)" stroke-dasharray="6 6"/>
+<text x="469" y="975" text-anchor="start" font-family="Golos Text,Helvetica Neue,Arial,sans-serif" font-weight="600" font-style="normal" font-size="22" fill="#b2301c" textLength="191.0" lengthAdjust="spacingAndGlyphs">Только в композе</text>
+<path d="M674 968H708" fill="none" stroke="#b2301c" stroke-width="1.9" marker-end="url(#reject)"/>
+<text x="725" y="959" text-anchor="start" font-family="Georgia,Times New Roman,serif" font-weight="400" font-style="italic" font-size="23" fill="#24211d" textLength="40.7" lengthAdjust="spacingAndGlyphs">Lead</text>
+<text x="725" y="991" text-anchor="start" font-family="Golos Text,Helvetica Neue,Arial,sans-serif" font-weight="400" font-style="normal" font-size="23" fill="#24211d" textLength="343.0" lengthAdjust="spacingAndGlyphs">Проверить сборку пассов и цвет</text>
+<path d="M1080 968H1108" fill="none" stroke="#b2301c" stroke-width="1.9" marker-end="url(#reject)" stroke-dasharray="6 6"/>
+<text x="1148" y="975" text-anchor="middle" font-family="Golos Text,Helvetica Neue,Arial,sans-serif" font-weight="600" font-style="normal" font-size="23" fill="#b2301c" textLength="31.3" lengthAdjust="spacingAndGlyphs">H2</text>
+</g>
+<path d="M101 1040H1174" fill="none" stroke="#c9beaa" stroke-width="1.15" />
+</g>
+<g id="G4">
+<ellipse cx="57" cy="1189" rx="22" ry="22" stroke="#24211d" stroke-width="0" fill="#24211d"/><text x="57" y="1196" text-anchor="middle" font-family="Golos Text,Helvetica Neue,Arial,sans-serif" font-weight="600" font-style="normal" font-size="21" fill="#f2ecdc" textLength="28.4" lengthAdjust="spacingAndGlyphs">G4</text>
+<text x="101" y="1159" text-anchor="start" font-family="Georgia,Times New Roman,serif" font-weight="400" font-style="italic" font-size="24" fill="#24211d" textLength="42.4" lengthAdjust="spacingAndGlyphs">Lead</text>
+<text x="101" y="1194" text-anchor="start" font-family="Golos Text,Helvetica Neue,Arial,sans-serif" font-weight="600" font-style="normal" font-size="26" fill="#24211d" textLength="151.6" lengthAdjust="spacingAndGlyphs">Что мешает</text>
+<text x="101" y="1226" text-anchor="start" font-family="Golos Text,Helvetica Neue,Arial,sans-serif" font-weight="600" font-style="normal" font-size="26" fill="#24211d" textLength="149.0" lengthAdjust="spacingAndGlyphs">движению?</text>
+<path d="M398 1189H424 M424 1105V1273" fill="none" stroke="#24211d" stroke-width="1.85" />
+<g aria-label="Оси или веса → Lead → Риг → анимация → пост → финал → E2">
+<ellipse cx="424" cy="1105" rx="3.8" ry="3.8" stroke="#24211d" stroke-width="0" fill="#24211d"/>
+<path d="M424 1105H453" fill="none" stroke="#24211d" stroke-width="1.9" marker-end="url(#go)"/>
+<text x="469" y="1112" text-anchor="start" font-family="Golos Text,Helvetica Neue,Arial,sans-serif" font-weight="600" font-style="normal" font-size="22" fill="#24211d" textLength="143.9" lengthAdjust="spacingAndGlyphs">Оси или веса</text>
+<path d="M674 1105H708" fill="none" stroke="#24211d" stroke-width="1.9" marker-end="url(#go)"/>
+<text x="725" y="1096" text-anchor="start" font-family="Georgia,Times New Roman,serif" font-weight="400" font-style="italic" font-size="23" fill="#24211d" textLength="40.7" lengthAdjust="spacingAndGlyphs">Lead</text>
+<text x="725" y="1128" text-anchor="start" font-family="Golos Text,Helvetica Neue,Arial,sans-serif" font-weight="400" font-style="normal" font-size="23" fill="#24211d" textLength="343.0" lengthAdjust="spacingAndGlyphs">Риг → анимация → пост → финал</text>
+<path d="M1080 1105H1108" fill="none" stroke="#24211d" stroke-width="1.9" marker-end="url(#go)"/>
+<text x="1148" y="1112" text-anchor="middle" font-family="Golos Text,Helvetica Neue,Arial,sans-serif" font-weight="600" font-style="normal" font-size="23" fill="#24211d" textLength="28.0" lengthAdjust="spacingAndGlyphs">E2</text>
+</g>
+<g aria-label="Поза или тайминг → Lead → Анимация → пост → финал → E5">
+<ellipse cx="424" cy="1189" rx="3.8" ry="3.8" stroke="#b2301c" stroke-width="0" fill="#b2301c"/>
+<path d="M424 1189H453" fill="none" stroke="#b2301c" stroke-width="1.9" marker-end="url(#reject)" stroke-dasharray="6 6"/>
+<text x="469" y="1196" text-anchor="start" font-family="Golos Text,Helvetica Neue,Arial,sans-serif" font-weight="600" font-style="normal" font-size="22" fill="#b2301c" textLength="191.0" lengthAdjust="spacingAndGlyphs">Поза или тайминг</text>
+<path d="M674 1189H708" fill="none" stroke="#b2301c" stroke-width="1.9" marker-end="url(#reject)"/>
+<text x="725" y="1180" text-anchor="start" font-family="Georgia,Times New Roman,serif" font-weight="400" font-style="italic" font-size="23" fill="#24211d" textLength="40.7" lengthAdjust="spacingAndGlyphs">Lead</text>
+<text x="725" y="1212" text-anchor="start" font-family="Golos Text,Helvetica Neue,Arial,sans-serif" font-weight="400" font-style="normal" font-size="23" fill="#24211d" textLength="296.4" lengthAdjust="spacingAndGlyphs">Анимация → пост → финал</text>
+<path d="M1080 1189H1108" fill="none" stroke="#b2301c" stroke-width="1.9" marker-end="url(#reject)" stroke-dasharray="6 6"/>
+<text x="1148" y="1196" text-anchor="middle" font-family="Golos Text,Helvetica Neue,Arial,sans-serif" font-weight="600" font-style="normal" font-size="23" fill="#b2301c" textLength="28.0" lengthAdjust="spacingAndGlyphs">E5</text>
+</g>
+<g aria-label="Форма детали → Lead → Модели → свет и риг → C2">
+<ellipse cx="424" cy="1273" rx="3.8" ry="3.8" stroke="#b2301c" stroke-width="0" fill="#b2301c"/>
+<path d="M424 1273H453" fill="none" stroke="#b2301c" stroke-width="1.9" marker-end="url(#reject)" stroke-dasharray="6 6"/>
+<text x="469" y="1280" text-anchor="start" font-family="Golos Text,Helvetica Neue,Arial,sans-serif" font-weight="600" font-style="normal" font-size="22" fill="#b2301c" textLength="157.4" lengthAdjust="spacingAndGlyphs">Форма детали</text>
+<path d="M674 1273H708" fill="none" stroke="#b2301c" stroke-width="1.9" marker-end="url(#reject)"/>
+<text x="725" y="1264" text-anchor="start" font-family="Georgia,Times New Roman,serif" font-weight="400" font-style="italic" font-size="23" fill="#24211d" textLength="40.7" lengthAdjust="spacingAndGlyphs">Lead</text>
+<text x="725" y="1296" text-anchor="start" font-family="Golos Text,Helvetica Neue,Arial,sans-serif" font-weight="400" font-style="normal" font-size="23" fill="#24211d" textLength="232.6" lengthAdjust="spacingAndGlyphs">Модели → свет и риг</text>
+<path d="M1080 1273H1108" fill="none" stroke="#b2301c" stroke-width="1.9" marker-end="url(#reject)" stroke-dasharray="6 6"/>
+<text x="1148" y="1280" text-anchor="middle" font-family="Golos Text,Helvetica Neue,Arial,sans-serif" font-weight="600" font-style="normal" font-size="23" fill="#b2301c" textLength="29.9" lengthAdjust="spacingAndGlyphs">C2</text>
+</g>
+<path d="M101 1345H1174" fill="none" stroke="#c9beaa" stroke-width="1.15" />
+</g>
+<g id="G5">
+<ellipse cx="57" cy="1494" rx="22" ry="22" stroke="#24211d" stroke-width="0" fill="#24211d"/><text x="57" y="1501" text-anchor="middle" font-family="Golos Text,Helvetica Neue,Arial,sans-serif" font-weight="600" font-style="normal" font-size="21" fill="#f2ecdc" textLength="27.8" lengthAdjust="spacingAndGlyphs">G5</text>
+<text x="101" y="1464" text-anchor="start" font-family="Georgia,Times New Roman,serif" font-weight="400" font-style="italic" font-size="24" fill="#24211d" textLength="42.4" lengthAdjust="spacingAndGlyphs">Lead</text>
+<text x="101" y="1499" text-anchor="start" font-family="Golos Text,Helvetica Neue,Arial,sans-serif" font-weight="600" font-style="normal" font-size="26" fill="#24211d" textLength="245.5" lengthAdjust="spacingAndGlyphs">Что изменилось на</text>
+<text x="101" y="1531" text-anchor="start" font-family="Golos Text,Helvetica Neue,Arial,sans-serif" font-weight="600" font-style="normal" font-size="26" fill="#24211d" textLength="119.8" lengthAdjust="spacingAndGlyphs">склейке?</text>
+<path d="M398 1494H424 M424 1410V1578" fill="none" stroke="#24211d" stroke-width="1.85" />
+<g aria-label="Только монтаж → Lead → Пост → финал → H3">
+<ellipse cx="424" cy="1410" rx="3.8" ry="3.8" stroke="#24211d" stroke-width="0" fill="#24211d"/>
+<path d="M424 1410H453" fill="none" stroke="#24211d" stroke-width="1.9" marker-end="url(#go)"/>
+<text x="469" y="1417" text-anchor="start" font-family="Golos Text,Helvetica Neue,Arial,sans-serif" font-weight="600" font-style="normal" font-size="22" fill="#24211d" textLength="167.8" lengthAdjust="spacingAndGlyphs">Только монтаж</text>
+<path d="M674 1410H708" fill="none" stroke="#24211d" stroke-width="1.9" marker-end="url(#go)"/>
+<text x="725" y="1401" text-anchor="start" font-family="Georgia,Times New Roman,serif" font-weight="400" font-style="italic" font-size="23" fill="#24211d" textLength="40.7" lengthAdjust="spacingAndGlyphs">Lead</text>
+<text x="725" y="1433" text-anchor="start" font-family="Golos Text,Helvetica Neue,Arial,sans-serif" font-weight="400" font-style="normal" font-size="23" fill="#24211d" textLength="156.1" lengthAdjust="spacingAndGlyphs">Пост → финал</text>
+<path d="M1080 1410H1108" fill="none" stroke="#24211d" stroke-width="1.9" marker-end="url(#go)"/>
+<text x="1148" y="1417" text-anchor="middle" font-family="Golos Text,Helvetica Neue,Arial,sans-serif" font-weight="600" font-style="normal" font-size="23" fill="#24211d" textLength="31.4" lengthAdjust="spacingAndGlyphs">H3</text>
+</g>
+<g aria-label="Ракурс → Lead → Пересобрать композицию кадра → A5">
+<ellipse cx="424" cy="1494" rx="3.8" ry="3.8" stroke="#b2301c" stroke-width="0" fill="#b2301c"/>
+<path d="M424 1494H453" fill="none" stroke="#b2301c" stroke-width="1.9" marker-end="url(#reject)" stroke-dasharray="6 6"/>
+<text x="469" y="1501" text-anchor="start" font-family="Golos Text,Helvetica Neue,Arial,sans-serif" font-weight="600" font-style="normal" font-size="22" fill="#b2301c" textLength="78.6" lengthAdjust="spacingAndGlyphs">Ракурс</text>
+<path d="M674 1494H708" fill="none" stroke="#b2301c" stroke-width="1.9" marker-end="url(#reject)"/>
+<text x="725" y="1485" text-anchor="start" font-family="Georgia,Times New Roman,serif" font-weight="400" font-style="italic" font-size="23" fill="#24211d" textLength="40.7" lengthAdjust="spacingAndGlyphs">Lead</text>
+<text x="725" y="1517" text-anchor="start" font-family="Golos Text,Helvetica Neue,Arial,sans-serif" font-weight="400" font-style="normal" font-size="23" fill="#24211d" textLength="343.0" lengthAdjust="spacingAndGlyphs">Пересобрать композицию кадра</text>
+<path d="M1080 1494H1108" fill="none" stroke="#b2301c" stroke-width="1.9" marker-end="url(#reject)" stroke-dasharray="6 6"/>
+<text x="1148" y="1501" text-anchor="middle" font-family="Golos Text,Helvetica Neue,Arial,sans-serif" font-weight="600" font-style="normal" font-size="23" fill="#b2301c" textLength="29.6" lengthAdjust="spacingAndGlyphs">A5</text>
+</g>
+<g aria-label="Движение → Lead → Анимация → пост → финал → E5">
+<ellipse cx="424" cy="1578" rx="3.8" ry="3.8" stroke="#b2301c" stroke-width="0" fill="#b2301c"/>
+<path d="M424 1578H453" fill="none" stroke="#b2301c" stroke-width="1.9" marker-end="url(#reject)" stroke-dasharray="6 6"/>
+<text x="469" y="1585" text-anchor="start" font-family="Golos Text,Helvetica Neue,Arial,sans-serif" font-weight="600" font-style="normal" font-size="22" fill="#b2301c" textLength="112.9" lengthAdjust="spacingAndGlyphs">Движение</text>
+<path d="M674 1578H708" fill="none" stroke="#b2301c" stroke-width="1.9" marker-end="url(#reject)"/>
+<text x="725" y="1569" text-anchor="start" font-family="Georgia,Times New Roman,serif" font-weight="400" font-style="italic" font-size="23" fill="#24211d" textLength="40.7" lengthAdjust="spacingAndGlyphs">Lead</text>
+<text x="725" y="1601" text-anchor="start" font-family="Golos Text,Helvetica Neue,Arial,sans-serif" font-weight="400" font-style="normal" font-size="23" fill="#24211d" textLength="296.4" lengthAdjust="spacingAndGlyphs">Анимация → пост → финал</text>
+<path d="M1080 1578H1108" fill="none" stroke="#b2301c" stroke-width="1.9" marker-end="url(#reject)" stroke-dasharray="6 6"/>
+<text x="1148" y="1585" text-anchor="middle" font-family="Golos Text,Helvetica Neue,Arial,sans-serif" font-weight="600" font-style="normal" font-size="23" fill="#b2301c" textLength="28.0" lengthAdjust="spacingAndGlyphs">E5</text>
+</g>
+</g>
+</g>
+</svg>

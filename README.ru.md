@@ -1,175 +1,272 @@
 <h1 align="center">cgPilot</h1>
 
 <p align="center">
-  <strong>Полный CG-пайплайн для ИИ-агентов. Студийная дисциплина, ревью на каждом этапе.</strong><br>
-  От первого брифа до финального кадра в Blender и ArtCraft. Ведущий художник — Codex или Claude Code.
+  <strong>Создавайте синематики на открытом ПО.</strong><br>
+  Скилл для Codex и Claude Code.
 </p>
 
 <p align="center">
-  <a href="https://github.com/viamindev/cgPilot/actions/workflows/check.yml"><img src="https://github.com/viamindev/cgPilot/actions/workflows/check.yml/badge.svg" alt="Тесты"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="Лицензия MIT"></a>
-  <img src="https://img.shields.io/badge/Codex-ready-111111?logo=openai&logoColor=white" alt="Codex">
-  <img src="https://img.shields.io/badge/Claude_Code-ready-d97757?logo=claude&logoColor=white" alt="Claude Code">
-  <img src="https://img.shields.io/badge/Blender-MCP-e87d0d?logo=blender&logoColor=white" alt="Blender MCP">
+  <a href="#пайплайн">Пайплайн</a> ·
+  <a href="#маршруты">Маршруты</a> ·
+  <a href="#быстрый-старт"><strong>Установка</strong></a> ·
+  <a href="README.md" lang="en">English</a>
 </p>
 
 <p align="center">
-  <a href="README.md">English</a> &nbsp;·&nbsp; <strong>Русский</strong>
+  <a href="docs/images/alder-creek-final.webp"><img src="docs/images/alder-creek-final.webp" width="100%" alt="Чёрная Impala сворачивает к мотелю Alder Creek. На мокром асфальте отражаются красные фонари и тёплый свет окон."></a><br>
+  <sub><strong>Alder Creek Motel</strong> &nbsp; · &nbsp; Blender Cycles + EffectCraft</sub>
 </p>
+
+## Как собирали шот
 
 <p align="center">
-  <a href="#быстрый-старт"><strong>Быстрый старт</strong></a> &nbsp;·&nbsp;
-  <a href="#пайплайн">Пайплайн</a> &nbsp;·&nbsp;
-  <a href="#команда">Команда</a> &nbsp;·&nbsp;
-  <a href="#сделано-в-cgpilot">Витрина</a> &nbsp;·&nbsp;
-  <a href="#документация">Документация</a>
+  <a href="docs/images/alder-creek-breakdown.webp"><img src="docs/images/alder-creek-breakdown.webp" width="100%" alt="Сначала в кадре появляются модели. Затем видна их сетка, а в финале — сцена со светом и материалами до и после цветокоррекции."></a><br>
+  <sub><strong>Разбор шота</strong> &nbsp; · &nbsp; От блокинга до цветокоррекции</sub>
 </p>
+
+На переднем плане — отражения задних фонарей, дальше — машины, вывеска и фасад мотеля. За крышей в дымке теряются ряды деревьев. Чтобы мокрый асфальт, дерево и черепица по-разному отражали свет, для каждой поверхности подобрали свои PBR-карты. Цветокоррекцию сделали в EffectCraft.
+
+### Один поворот с двух ракурсов
 
 <p align="center">
-  <a href="docs/images/alder-creek-breakdown.webp"><img src="docs/images/alder-creek-breakdown.webp" width="100%" alt="Мотель Alder Creek собирается, пока к нему подъезжает машина. Кадр проходит путь от сетки до шейдинга и цветокоррекции."></a><br>
-  <sub><strong>Alder Creek Motel</strong> &nbsp;·&nbsp; лэйаут → модели → риг → анимация → лукдев → финиш, один шот, собранный в cgPilot</sub>
+  <a href="docs/images/alder-creek-steering.webp"><img src="docs/images/alder-creek-steering.webp" width="55.65%" alt="Вид с места водителя. Во время поворота руки перехватывают руль."></a>
+  <a href="docs/images/alder-creek-framing.webp"><img src="docs/images/alder-creek-framing.webp" width="42.4%" alt="Руки и руль сбоку. Оранжевые линии показывают границы поля зрения камеры."></a><br>
+  <sub><strong>Глазами водителя</strong> &nbsp; / &nbsp; <strong>Сбоку</strong> с границами кадра</sub>
 </p>
 
-## Зачем cgPilot
-
-<table>
-  <tr>
-    <td width="33%" valign="top">
-      <h3>🎬 Весь пайплайн</h3>
-      Бриф, лэйаут, моделинг, лукдев, риггинг, анимация, рендер, композ, монтаж и звук. Один скилл ведёт шот целиком, а не отдельный шаг.
-    </td>
-    <td width="33%" valign="top">
-      <h3>🔒 Ничего без проверки</h3>
-      Каждый этап закрывается по заранее заданным доказательствам, слепому независимому ревью и аудиту Gatekeeper. <code>stage.py</code> не даёт перескочить вперёд, а лид никогда не принимает свою работу сам.
-    </td>
-    <td width="33%" valign="top">
-      <h3>🦴 Анатомия без ошибок</h3>
-      Отдельный ревьюер проверяет суставы, веса скиннинга, хваты и перенос веса в каждом кадре, вплоть до одной руки на руле.
-    </td>
-  </tr>
-  <tr>
-    <td valign="top">
-      <h3>🔁 Исправления идут к причине</h3>
-      Дефект, найденный поздно, возвращается на тот этап, где он возник. Переделывается только зависящая от него работа.
-    </td>
-    <td valign="top">
-      <h3>🆓 Свободные инструменты</h3>
-      По умолчанию Blender, EffectCraft, FilmCraft и SoundCraft. Бесплатные ассеты из вашей библиотеки, Fab, Quixel и Poly Haven, права на каждый ассет записаны.
-    </td>
-    <td valign="top">
-      <h3>💾 Продолжает с того же места</h3>
-      Состояние этапов, доказательства и ревью хранятся в папке проекта. Новая сессия продолжает ту же работу.
-    </td>
-  </tr>
-</table>
+Посмотрите, как водитель перехватывает руль. Одна рука принимает нагрузку, другая по инерции продолжает движение и снова ложится на обод. Сбоку легче проверить **положение кисти и контакт пальцев с рулём**, даже когда руки выходят за границы кадра.
 
 ## Пайплайн
 
+В **Blender** команда собирает сцену, ставит свет и камеру, анимирует и рендерит шоты. В **EffectCraft** собирает кадр из пассов и корректирует цвет по маскам объектов. За саунд-дизайн и сведение отвечает **SoundCraft**, за монтаж — **FilmCraft**.
+
+Вы утверждаете **бриф, ракурс и готовый шот**. Сцену собирает и правит только ведущий агент **Lead**. Остальные помогают с поиском ассетов и независимо оценивают результат.
+
+<p align="center"><a href="docs/images/flow-ru.svg"><picture><source media="(max-width: 640px)" srcset="docs/images/compact-flow-ru-mobile.svg"><img width="94%" src="docs/images/compact-flow-ru.svg" alt="Общая блок-схема от брифа до сдачи шота. Ромбы обозначают выбор, пунктир возвращает к исправлению."></picture></a></p>
+
+[Развернуть подробную схему](docs/images/flow-ru.svg)
+
+<details>
+<summary><strong>Команда и короткая схема</strong></summary>
+
+<p align="center">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/pipeline-ru-dark.svg">
-  <img src="docs/images/pipeline-ru-light.svg" width="100%" alt="Этапы cgPilot: бриф, лэйаут, модели, затем параллельно лукдев и риг, анимация, финиш и финальное ревью. Между этапами стоят гейты, а проваленные проверки возвращаются на этап, где причина.">
+  <source media="(max-width: 640px)" srcset="docs/images/stages-ru-compact.svg">
+  <img src="docs/images/stages-ru.svg" width="90%" alt="Бриф, компоновка и модели. Свет и материалы идут параллельно с ригом и анимацией. Обе ветки ведут к рендеру и финальной проверке. Scout помогает Lead искать материалы. Reviewer и Anatomy Reviewer возвращают замечания ведущему. Gatekeeper проверяет отчёты.">
 </picture>
-
-Этап открывается только после того, как пройден гейт предыдущего. На каждом гейте:
-
-1. **Доказательства заданы заранее.** Кадры с камеры шота, шесть ракурсов и сетка для каждой ключевой модели, beauty-кадры из финального рендера, плейбек на скорости показа. Удачные ракурсы не выбрать.
-2. **Ревьюеры смотрят вслепую.** Сначала оценивают кадр, потом видят список построенного и отвечают `KEEP`, `FIX` или `NEEDS EVIDENCE`.
-3. **Gatekeeper проверяет процесс.** Все файлы на месте, проверяли нужные ревьюеры, прошлые замечания перепроверены, нет работы из следующих этапов.
-4. **`stage.py` закрывает этап.** Он отказывает, пока всё это не лежит на диске. После трёх неудачных кругов решение за вами.
-
-[Как устроены этапы и гейты, с разобранным примером →](docs/stages.md) <sub>(на английском)</sub>
-
-## Команда
-
-Один лид собирает. Четыре специалиста только читают, проверяют работу и никогда не трогают сцену. У каждой роли своя модель и свой уровень reasoning effort: высокий там, где ошибка дорога, ниже там, где проверка идёт по чеклисту.
-
-| Роль | Что делает | Codex | Claude Code |
-| --- | --- | --- | --- |
-| **Лид** | Проводит интервью, собирает сцену в Blender и ArtCraft, снимает доказательства, ведёт этапы | `$cgpilot`<br><sub>GPT-6.3 Astra · persistent</sub> | `/cgpilot`<br><sub>Opus · medium или high</sub> |
-| **Ревьюер** | Оценивает композицию, модели, свет и материалы по доказательствам | `cgpilot_reviewer`<br><sub>Astra · medium</sub> | `cgpilot-reviewer`<br><sub>Opus · medium</sub> |
-| **Ревьюер анатомии** | Проверяет тела и конечности: суставы, веса, контакты, перенос веса | `cgpilot_anatomy_reviewer`<br><sub>Astra · high</sub> | `cgpilot-anatomy-reviewer`<br><sub>Opus · high</sub> |
-| **Gatekeeper** | Проверяет каждый гейт и выносит PASS или BLOCK | `cgpilot_gatekeeper`<br><sub>Astra · medium</sub> | `cgpilot-gatekeeper`<br><sub>Sonnet · medium</sub> |
-| **Скаут** | Ищет референсы образа и движения, бесплатные ассеты и проверяет права | `cgpilot_scout`<br><sub>Astra · medium</sub> | `cgpilot-scout`<br><sub>Sonnet · medium</sub> |
-
-Настройки лежат в профилях в [`agents/`](agents), их можно менять там. В [руководстве по моделям](skills/cgpilot/references/models.md) — команды запуска и когда поднимать effort.
-
-## Сделано в cgPilot
-
-<p align="center">
-  <a href="docs/images/alder-creek-steering.webp"><img src="docs/images/alder-creek-steering.webp" width="55.65%" alt="Вид от водителя. Руки перехватывают руль на повороте и меняют хват, когда машина выравнивается."></a>
-  <a href="docs/images/alder-creek-framing.webp"><img src="docs/images/alder-creek-framing.webp" width="42.4%" alt="Вид сбоку. Оранжевые линии показывают поле зрения камеры, стрелка — её направление."></a><br>
-  <sub><strong>Анимация рук</strong> &nbsp;·&nbsp; вид от водителя и вид сбоку с кадрированием камеры</sub>
 </p>
 
-- **Анатомия** · Лимиты запястий и контакт пальцев с ободом руля проверены на протяжении всего поворота.
-- **Вес и инерция** · Одна рука держит нагрузку, другая отпускает руль, проходит по дуге и снова ложится на обод.
-- **Ассеты сцены** · Машины, пикап, ели, кусты, трава, придорожный реквизит и PBR-карты для асфальта, дерева и черепицы.
+</details>
+
+**Reviewer** сначала оценивает весь шот. Форму моделей и работу механизмов проверяет с разных ракурсов, движение — в реальном времени, а свет и материалы — по кадру из финального рендерера.
+
+**Anatomy Reviewer** проверяет позы людей и животных. Даже если в кадре одна кисть, важно, как сгибаются суставы, как распределены веса скиннинга и не отрываются ли пальцы от предмета.
+
+При `FIX` ведущий исправляет дефект и показывает тому же ревьюеру прежний ракурс. При `NEEDS EVIDENCE` добавляет недостающий вид или крупный план. **Gatekeeper** сверяет кадры и заключения с планом проверки. Если что-то пропустили, этап остаётся открытым (`BLOCK`).
+
+<details>
+<summary><strong>Какие ИИ-модели выбрать для каждой роли</strong></summary>
+
+| Роль | Codex | Claude Code |
+| --- | --- | --- |
+| <sub>Lead</sub> | GPT-6.3 Astra<br><sub>persistent</sub> | Opus<br><sub>medium или high</sub> |
+| <sub>Scout</sub> | [Astra · medium](agents/cgpilot_scout.toml) | [Sonnet · medium](agents/cgpilot-scout.md) |
+| <sub>Reviewer</sub> | [Astra · medium](agents/cgpilot_reviewer.toml) | [Opus · medium](agents/cgpilot-reviewer.md) |
+| <sub>Anatomy Reviewer</sub> | [Astra · high](agents/cgpilot_anatomy_reviewer.toml) | [Opus · high](agents/cgpilot-anatomy-reviewer.md) |
+| <sub>Gatekeeper</sub> | [Astra · medium](agents/cgpilot_gatekeeper.toml) | [Sonnet · medium](agents/cgpilot-gatekeeper.md) |
+
+[Имена ролей и команды](docs/install.md#roles) · [Выбор и замена моделей](skills/cgpilot/references/models.md)
+
+</details>
+
+### Как отбирают модели и текстуры
+
+Сначала Lead проверяет файлы проекта и общую библиотеку. Если чего-то не хватает, **Scout** с вашего разрешения ищет это в интернете. Для моделей отправная точка — Fab Free, но подойдёт любой доступный источник, от стока до сайта автора. PBR-текстуры Scout подбирает отдельно.
 
 <p align="center">
-  <a href="docs/images/alder-creek-final.webp"><img src="docs/images/alder-creek-final.webp" width="100%" alt="Чёрная Impala поворачивает к мотелю. Красный неон и тёплый свет окон отражаются на мокрой дороге."></a><br>
-  <sub><strong>Финальный кадр</strong> &nbsp;·&nbsp; рендер в Blender Cycles, цветокоррекция в EffectCraft</sub>
+<picture>
+  <source media="(max-width: 640px)" srcset="docs/images/assets-ru-compact.svg">
+  <img src="docs/images/assets-ru.svg" width="90%" alt="Модели и PBR-текстуры ищут локально, затем через Scout на любых разрешённых сайтах. Проверяют права и пригодность, используют готовое или адаптируют аналог. Моделируют только недостающее. На примере колеса показаны устройство, геометрия, шейдеры и разрешение карт.">
+</picture>
 </p>
+
+**Почему надпись на шине размыта, хотя текстура в 4K?** Допустим, под надпись отвели восьмую часть ширины карты. Из 4096 пикселей ей досталось 512, а в крупном плане она занимает 800. Поэтому сначала проверяют UV-развёртку и маску надписи. Увеличивать разрешение всех карт колеса незачем.
+
+<details>
+<summary><strong>Как проверяют исходник, шейдеры и разрешение карт</strong></summary>
+
+1. **На сайте.** Scout сверяет модель с фото, чертежами и видео. Например, у колеса важно понять, какие детали вращаются вместе со ступицей. Scout проверяет форматы файлов, заявленное разрешение карт и условия лицензии. Права на коммерческий рендер и передачу исходников проверяет отдельно.
+2. **В сцене.** Lead открывает копию модели, проверяет масштаб, оси, сетку, модификаторы, нормали и UV. Затем поворачивает колесо до упора в обе стороны и смотрит, не задевает ли шина арку.
+3. **В материале.** Lead прослеживает связи от выхода шейдера до каждой карты. Проверяет цветовое пространство, раскладку каналов, направление нормалей, шероховатость и глубину рельефа.
+4. **На рендере.** Lead проверяет фактическое разрешение подключённых карт и размер детали в кадре. Reviewer сравнивает блики на резине и металле, ищет швы и проверяет, читается ли маркировка. После правки смотрит тот же фрагмент в масштабе 1:1, затем весь шот.
+
+[Порядок поиска и проверки файлов](skills/cgpilot/references/assets.md#source-order) · [Права на ассеты](skills/cgpilot/references/rights.md)
+
+</details>
+
+## Маршруты
+
+В готовом шоте пропал блик на кузове. Lead сравнивает финальный кадр с исходным рендером **(G1 → G3)**. Если блика нет и там, возвращается к материалу и свету **(D1)**. Если на рендере блик есть, ищет причину в композе **(H2)**. В обоих случаях анимацию оставляют как есть.
+
+<details>
+<summary><strong>A · Запрос, бриф и камера</strong></summary>
+
+<p align="center">
+<picture>
+  <source media="(max-width: 640px)" srcset="docs/images/routes/a-ru-compact.svg">
+  <img src="docs/images/routes/a-ru.svg" width="100%" alt="A1 С чего начнём? A2 На что ориентируемся? A3 Уже знаете, где будут склейки? A4 Бриф можно утвердить? A5 Как проверим ракурс? A6 Композиция готова к ревью?">
+</picture>
+</p>
+
+</details>
+
+<details>
+<summary><strong>B · Поиск ассетов и проверка прав</strong></summary>
+
+<p align="center">
+<picture>
+  <source media="(max-width: 640px)" srcset="docs/images/routes/b-ru-compact.svg">
+  <img src="docs/images/routes/b-ru.svg" width="100%" alt="B1 Что понадобится для шота? B2 Есть подходящий ассет в проекте или библиотеке? B3 Где продолжить поиск? B4 Подходит ли исходный файл? B5 Можно использовать этот ассет? B6 Чем заменить ассет? B7 Что удалось открыть? B8 Условия и стоимость устраивают? B9 Когда применить карты?">
+</picture>
+</p>
+
+</details>
+
+<details>
+<summary><strong>C · Геометрия и стыки</strong></summary>
+
+<p align="center">
+<picture>
+  <source media="(max-width: 640px)" srcset="docs/images/routes/c-ru-compact.svg">
+  <img src="docs/images/routes/c-ru.svg" width="100%" alt="C1 Как прошёл импорт? C2 Нужно менять форму? C3 Что изменило сглаживание? C4 Как стыкуются детали? C5 Всё важное видно в кадре? C6 Хватает ракурсов для ревью?">
+</picture>
+</p>
+
+</details>
+
+<details>
+<summary><strong>D · Шейдеры, карты и свет</strong></summary>
+
+<p align="center">
+<picture>
+  <source media="(max-width: 640px)" srcset="docs/images/routes/d-ru-compact.svg">
+  <img src="docs/images/routes/d-ru.svg" width="100%" alt="D1 Как устроен материал? D2 Правильно ли читаются карты? D3 В кадре хватает детализации? D4 Есть контрольный кадр из финального движка? D5 Что видно на рендере? D6 Сколько пикселей занимает деталь?">
+</picture>
+</p>
+
+</details>
+
+<details>
+<summary><strong>E · Риг, анатомия и движение</strong></summary>
+
+<p align="center">
+<picture>
+  <source media="(max-width: 640px)" srcset="docs/images/routes/e-ru-compact.svg">
+  <img src="docs/images/routes/e-ru.svg" width="100%" alt="E1 Нужен ли риг? E2 Что будем анимировать? E3 Как ведёт себя риг в крайних позах? E4 Нужна анимация? E5 Есть пример движения? E6 Что происходит между ключами? E7 Видно движение от начала до конца?">
+</picture>
+</p>
+
+</details>
+
+<details>
+<summary><strong>F · Ревью и повторная проверка</strong></summary>
+
+<p align="center">
+<picture>
+  <source media="(max-width: 640px)" srcset="docs/images/routes/f-ru-compact.svg">
+  <img src="docs/images/routes/f-ru.svg" width="100%" alt="F1 Всё готово к ревью? F2 Кто проверяет работу? F3 Каков итог ревью? F4 Все проверки подтверждены? F5 Можно повторить проверку? F6 Что делать после трёх раундов? F7 Нужно ваше согласование? F8 Есть кому поручить проверку?">
+</picture>
+</p>
+
+</details>
+
+<details>
+<summary><strong>G · Куда вернуться за правкой</strong></summary>
+
+<p align="center">
+<picture>
+  <source media="(max-width: 640px)" srcset="docs/images/routes/g-ru-compact.svg">
+  <img src="docs/images/routes/g-ru.svg" width="100%" alt="G1 Что именно не так? G2 Почему объект выглядит неверно? G3 Дефект виден до композа? G4 Что мешает движению? G5 Что изменилось на склейке?">
+</picture>
+</p>
+
+</details>
+
+<details>
+<summary><strong>H · Рендер, композ и сдача</strong></summary>
+
+<p align="center">
+<picture>
+  <source media="(max-width: 640px)" srcset="docs/images/routes/h-ru-compact.svg">
+  <img src="docs/images/routes/h-ru.svg" width="100%" alt="H1 Что нужно для композа? H2 Тестовый кадр в композе совпал с рендером? H3 Что осталось собрать? H4 Все файлы на месте и параметры верны? H5 Все кадры декодируются? H6 Как смотрится монтаж целиком? H7 Что можно передать заказчику?">
+</picture>
+</p>
+
+</details>
+
+<details>
+<summary><strong>P · Переходы между этапами</strong></summary>
+
+<p align="center">
+<picture>
+  <source media="(max-width: 640px)" srcset="docs/images/routes/p-ru-compact.svg">
+  <img src="docs/images/routes/p-ru.svg" width="100%" alt="P1 На чём остановились? P2 Что дальше по брифу? P3 Можно переходить к рендеру? P4 Что уже приняли?">
+</picture>
+</p>
+
+</details>
+
+[Этапы и роли](docs/stages.md) · [Когда повторяют проверку](skills/cgpilot/references/gates.md#returns)
 
 ## Быстрый старт
 
-<details open>
-<summary><strong>Claude Code</strong> · одна сессия, все роли</summary>
+Для работы со сценой [установите скилл и всех четырёх помощников](docs/install.md#full-setup-with-all-roles) и подключите Blender через MCP. Подойдут macOS и Linux. Нужен Python 3.11 или новее.
 
-Работает на macOS и Linux.
+<details>
+<summary><strong>Codex</strong> · Планирование и разбор</summary>
+
+Если в Codex доступен [установщик скиллов](https://learn.chatgpt.com/docs/build-skills), вставьте в чат эту команду.
+
+```text
+$skill-installer install https://github.com/viamindev/cgPilot/tree/main/skills/cgpilot
+```
+
+В новом чате напишите `$cgpilot` и опишите задачу. Для планирования этого достаточно. Для независимого ревью нужна [полная установка](docs/install.md#full-setup-with-all-roles).
+
+</details>
+
+<details>
+<summary><strong>Claude Code</strong> · Запуск со всеми ролями</summary>
+
+Если репозиторий уже есть по этому пути, пропустите первую команду.
 
 ```sh
 git clone https://github.com/viamindev/cgPilot.git "$HOME/developer/cgPilot"
 claude --plugin-dir "$HOME/developer/cgPilot"
 ```
 
-Введите `/cgPilot:cgpilot` и затем свой бриф.
+Напишите `/cgPilot:cgpilot` и добавьте описание задачи.
 
 </details>
 
-<details>
-<summary><strong>Codex</strong> · только скилл, для планирования и критики</summary>
+**Пример первого запроса**
 
-Вставьте в Codex при доступном [skill installer](https://learn.chatgpt.com/docs/build-skills), затем откройте новую сессию и введите `$cgpilot` с брифом.
+> Чёрный седан сворачивает с трассы к мотелю. Пусть шум дождя будет слышен ещё до появления машины. Когда гул мотора стихнет, задержи камеру на отражении задних фонарей в мокром асфальте. Один шот на 6 секунд, 16:9. Финал в 4K с цветокоррекцией.
 
-```text
-$skill-installer install https://github.com/viamindev/cgPilot/tree/main/skills/cgpilot
-```
-
-Гейтам нужны роли ревьюеров. Для продакшена используйте [полную установку](docs/install.md#full-setup-with-all-roles).
-
-</details>
-
-**Первый бриф**
-
-```text
-$cgpilot Чёрный седан ночью под дождём сворачивает к придорожному мотелю.
-Один шот на шесть секунд, 16:9, финал — отгрейженный рендер в 4K.
-```
-
-**Приносите референсы, если они есть.** Фото, кадр из фильма или набросок задают камеру, свет и материалы гораздо точнее слов. В начале cgPilot спросит, с чего начинаем: с референсов, с текста с подбором референсов для вас или только с текста.
-
-cgPilot задаёт вопросы, пока бриф не станет ясным, ждёт вашего одобрения и сначала ставит камеру на этапе лэйаута, до любого финального моделинга. Вы утверждаете бриф, камеру и итог. Всё между ними собирается, проверяется и исправляется этап за этапом.
-
-Пишите на любом языке: брифы, решения и записи опыта cgPilot ведёт на английском.
-
-Нужны Python 3.11+ и подключение [Blender MCP](docs/install.md) для 3D. [Полная установка со всеми ролями →](docs/install.md#full-setup-with-all-roles)
+Можно приложить референс, попросить подобрать его или описать сцену своими словами. Пишите на удобном языке. cgPilot записывает принятые решения по-английски, чтобы в следующей сессии можно было продолжить с того же места.
 
 ## Документация
 
-Подробная документация на английском.
-
-| | |
-| --- | --- |
-| [Установка](docs/install.md) | Требования, роли, полная установка для обоих клиентов, обновление |
-| [Этапы и гейты](docs/stages.md) | Восемь этапов, цикл гейта, на что опирается каждый этап, разобранный пример |
-| [Руководство](docs/guide.md) | Структура проекта, приватность и синхронизация журнала, ассеты, лицензии инструментов |
-| [Улица в синий час](docs/street-at-dusk.md) | Сессия планирования от брифа до выбранной камеры |
-| [Глоссарий](GLOSSARY.md) | Этап, гейт, ключевая модель, KEEP, FIX и остальные термины |
-| [Как участвовать](CONTRIBUTING.md) | Как сообщить о проблеме, изменить скилл и прогнать проверки |
+[Установка](docs/install.md) · [Этапы и проверки](docs/stages.md) · [Руководство](docs/guide.md) · [Глоссарий](GLOSSARY.md) · [Как помочь](CONTRIBUTING.md)
 
 ---
 
 <p align="center">
-  <strong>Свободные инструменты</strong> &nbsp; Blender · EffectCraft · FilmCraft · SoundCraft · Python · FFmpeg<br>
-  <sub>cgPilot распространяется по лицензии MIT. ИИ-сервисы могут быть платными. Перед сдачей проверьте <a href="docs/guide.md#tools-and-licenses">лицензии инструментов</a> и <a href="docs/guide.md#assets">права на ассеты</a>.</sub>
+  <strong>Бесплатные инструменты с открытым кодом</strong><br>
+  Blender · EffectCraft · FilmCraft · SoundCraft · Python · FFmpeg
 </p>
+
+<p align="center"><sub>
+  <a href="LICENSE">Лицензия MIT</a> &nbsp; · &nbsp; <a href="https://github.com/viamindev/cgPilot/actions/workflows/check.yml">Тесты</a> &nbsp; · &nbsp; <a href="docs/guide.md#tools-and-licenses">Лицензии программ</a> &nbsp; · &nbsp; <a href="docs/guide.md#assets">Права на ассеты</a><br>
+  Доступ к ИИ-моделям может быть платным. У каждого ассета своя лицензия.
+</sub></p>

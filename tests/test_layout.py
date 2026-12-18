@@ -16,7 +16,7 @@ class Layout(unittest.TestCase):
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
         self.base = Path(temp.name).resolve()
-        self.root = self.base / "Blue Hour"
+        self.root = self.base / "Test Project"
 
     def init(self, *args, success=True):
         proc = subprocess.run(
@@ -159,7 +159,7 @@ class Layout(unittest.TestCase):
 
     def test_partial_or_misdirected_batch_never_publishes_any_shot(self):
         self.shot("SH010", "SH020")
-        master = self.root / "Scenes/SH010/Blue.hip"
+        master = self.root / "Scenes/SH010/Shot.hip"
         master.write_bytes(b"fixture")
         project = Project(master)
         with self.assertRaises(ValueError), project.review() as batch:
@@ -175,7 +175,7 @@ class Layout(unittest.TestCase):
 
     def test_missing_shot_folder_cannot_redirect_a_review(self):
         self.shot("SH010", "SH020")
-        master = self.root / "Scenes/SH010/Blue.hip"
+        master = self.root / "Scenes/SH010/Shot.hip"
         master.write_bytes(b"fixture")
         (self.root / "Previews/SH010").rmdir()
         with self.assertRaises(ValueError), Project(master).review() as batch:
@@ -209,7 +209,7 @@ class Layout(unittest.TestCase):
         note = self.root / "PROJECT.md"
         self.assertIn("Scenes/", note.read_text())
         note.write_text(note.read_text() + "\nKeep the warm key.\n")
-        master = self.root / "Scenes/blue-hour.ma"
+        master = self.root / "Scenes/test-project.ma"
         master.write_bytes(b"working scene")
         self.init("--include", "Assets/Textures", "References")
         self.assertTrue((self.root / "Assets/Textures").is_dir())
@@ -236,7 +236,7 @@ class Layout(unittest.TestCase):
 
     def test_links_survive_moving_the_whole_project(self):
         self.init("--include", "Assets/Textures")
-        master = self.root / "Scenes/blue-hour.hip"
+        master = self.root / "Scenes/test-project.hip"
         master.write_bytes(b"fixture")
         texture = self.root / "Assets/Textures/stone.png"
         texture.write_bytes(b"map")
@@ -249,13 +249,13 @@ class Layout(unittest.TestCase):
         outside = self.base / "other.png"
         outside.write_bytes(b"private")
         with self.assertRaises(ValueError):
-            Project(moved / "Scenes/blue-hour.hip").relative(outside)
+            Project(moved / "Scenes/test-project.hip").relative(outside)
         with self.assertRaises(ValueError):
-            Project(moved / "Scenes/blue-hour.hip").save()
+            Project(moved / "Scenes/test-project.hip").save()
 
     def test_new_reviews_use_project_root_and_legacy_reviews_keep_their_path(self):
         self.init()
-        master = self.root / "Scenes/blue-hour.c4d"
+        master = self.root / "Scenes/test-project.c4d"
         master.write_bytes(b"fixture")
         (self.root / "Previews/v002").mkdir()
         with Project(master).review() as batch:

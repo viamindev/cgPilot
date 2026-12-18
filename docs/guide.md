@@ -7,11 +7,11 @@
 From the checkout, initialize an approved new project with Python 3. Use your own destination.
 
 ```sh
-python3 skills/cgpilot/scripts/project.py init "$HOME/Projects/BlueHour"
+python3 skills/cgpilot/scripts/project.py init "$HOME/Projects/MyProject"
 ```
 
 ```text
-BlueHour/
+MyProject/
   PROJECT.md
   Scenes/
   Assets/
@@ -23,8 +23,8 @@ BlueHour/
 For [independent shots](../skills/cgpilot/references/layout.md#multiple-shots), organize by section, then shot ID. The first command below prepares two shots for rendering and [compositing](../skills/cgpilot/references/layout.md#render-and-compositing-handoff). The second adds a cache and scripts for one shot. Assets, review numbering and the project record stay shared.
 
 ```sh
-python3 skills/cgpilot/scripts/project.py shot "$HOME/Projects/BlueHour" SH010 SH020 --include Renders Comp
-python3 skills/cgpilot/scripts/project.py shot "$HOME/Projects/BlueHour" SH020 --include Cache Scripts
+python3 skills/cgpilot/scripts/project.py shot "$HOME/Projects/MyProject" SH010 SH020 --include Renders Comp
+python3 skills/cgpilot/scripts/project.py shot "$HOME/Projects/MyProject" SH020 --include Cache Scripts
 ```
 
 | Project section | Example after production starts |
@@ -63,7 +63,9 @@ On the first device with an existing journal, review it and run `python3 scripts
 
 ## Assets
 
-Prefer free assets cleared for commercial work. Reuse approved files, then check [free Fab models](https://www.fab.com/search?is_free=1) and Quixel scans. The [helper](../skills/cgpilot/scripts/assets.py) searches local files and [Poly Haven](https://polyhaven.com/our-api) with optional network access. No asset packs ship with cgPilot.
+Prefer free assets cleared for commercial work. Reuse approved files first. For external models, start with [Fab Free](https://www.fab.com/search?is_free=1) and Quixel scans. Scout can research any permitted source, including individual artists and specialist libraries. The [command-line helper](../skills/cgpilot/scripts/assets.py) searches local files and, optionally, [Poly Haven](https://polyhaven.com/our-api). No asset packs ship with cgPilot.
+
+Scout compares published claims with photos, diagrams or footage of the real subject. The Lead [checks the actual files](../skills/cgpilot/references/assets.md#import-and-validate), including the mesh, dependencies and active shader inputs. Judge [texture resolution](../skills/cgpilot/references/assets.md#selective-map-upgrades) by the closest view at delivery size.
 
 Restricted assets remain useful within their permitted scope. Flag noncommercial or unclear terms in the conversation and credits. A license can allow a rendered advertisement while forbidding delivery of the underlying model. [Track both decisions](../skills/cgpilot/references/rights.md) and identify any replacement or client license needed.
 

@@ -1,121 +1,242 @@
 <h1 align="center">cgPilot</h1>
 
 <p align="center">
-  <strong>A full CG pipeline for AI agents. Studio discipline, every stage reviewed.</strong><br>
-  From the first brief to the final frame in Blender and ArtCraft, with Codex or Claude Code as your lead artist.
+  <strong>Build cinematics with open-source tools.</strong><br>
+  A skill for Codex and Claude Code.
 </p>
 
 <p align="center">
-  <a href="https://github.com/viamindev/cgPilot/actions/workflows/check.yml"><img src="https://github.com/viamindev/cgPilot/actions/workflows/check.yml/badge.svg" alt="Tests"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT license"></a>
-  <img src="https://img.shields.io/badge/Codex-ready-111111?logo=openai&logoColor=white" alt="Codex">
-  <img src="https://img.shields.io/badge/Claude_Code-ready-d97757?logo=claude&logoColor=white" alt="Claude Code">
-  <img src="https://img.shields.io/badge/Blender-MCP-e87d0d?logo=blender&logoColor=white" alt="Blender MCP">
+  <a href="#the-pipeline">Pipeline</a> ·
+  <a href="#decision-paths">Decision paths</a> ·
+  <a href="#quick-start"><strong>Quick start</strong></a> ·
+  <a href="README.ru.md" lang="ru">Русский</a>
 </p>
 
 <p align="center">
-  <strong>English</strong> &nbsp;·&nbsp; <a href="README.ru.md">Русский</a>
+  <a href="docs/images/alder-creek-final.webp"><img src="docs/images/alder-creek-final.webp" width="100%" alt="A black Impala turns toward Alder Creek Motel. Red taillights and amber windows reflect on wet asphalt."></a><br>
+  <sub><strong>Alder Creek Motel</strong> &nbsp; · &nbsp; Blender Cycles + EffectCraft</sub>
 </p>
-
-<p align="center">
-  <a href="#quick-start"><strong>Quick start</strong></a> &nbsp;·&nbsp;
-  <a href="#the-pipeline">Pipeline</a> &nbsp;·&nbsp;
-  <a href="#the-team">Team</a> &nbsp;·&nbsp;
-  <a href="#built-with-cgpilot">Showcase</a> &nbsp;·&nbsp;
-  <a href="#documentation">Docs</a>
-</p>
-
-<p align="center">
-  <a href="docs/images/alder-creek-breakdown.webp"><img src="docs/images/alder-creek-breakdown.webp" width="100%" alt="Alder Creek Motel takes shape as a car pulls in. The shot moves from wireframe to shading and color grading."></a><br>
-  <sub><strong>Alder Creek Motel</strong> &nbsp;·&nbsp; layout → models → rig → animation → lookdev → finish, one shot built with cgPilot</sub>
-</p>
-
-## Why cgPilot
-
-<table>
-  <tr>
-    <td width="33%" valign="top">
-      <h3>🎬 Full pipeline</h3>
-      Brief, layout, modeling, lookdev, rigging, animation, render, comp, edit and sound. One skill covers the whole shot, not a single step of it.
-    </td>
-    <td width="33%" valign="top">
-      <h3>🔒 Nothing ships unchecked</h3>
-      Every stage closes on fixed evidence, a blind independent review and a Gatekeeper audit. `stage.py` refuses to skip ahead, and the lead never signs off its own work.
-    </td>
-    <td width="33%" valign="top">
-      <h3>🦴 Anatomy that holds up</h3>
-      A dedicated reviewer checks joints, skin weights, grips and weight transfer through every frame, down to a single hand on a steering wheel.
-    </td>
-  </tr>
-  <tr>
-    <td valign="top">
-      <h3>🔁 Fixes go to the cause</h3>
-      A defect found late returns to the stage that caused it. Only the work that depends on it is redone.
-    </td>
-    <td valign="top">
-      <h3>🆓 Free, open toolchain</h3>
-      Blender, EffectCraft, FilmCraft and SoundCraft by default. Free assets from your library, Fab, Quixel and Poly Haven, with rights tracked per asset.
-    </td>
-    <td valign="top">
-      <h3>💾 Picks up where you left off</h3>
-      Stage state, evidence and reviews live in the project folder. A new session continues the same production.
-    </td>
-  </tr>
-</table>
-
-## The pipeline
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/pipeline-en-dark.svg">
-  <img src="docs/images/pipeline-en-light.svg" width="100%" alt="cgPilot stages: Brief, Layout, Models, then Lookdev and Rig in parallel, Animation, Finish and Final review. A gate sits between every stage, and failed checks return to the stage that owns the cause.">
-</picture>
-
-Each stage opens only after the previous gate passes. At every gate:
-
-1. **Evidence is fixed in advance.** Shot-camera frames, six angles and a wireframe per hero model, final-renderer beauties, playback at delivery speed. No cherry-picked views.
-2. **Reviewers look blind.** They judge the frame before they see the build list and answer `KEEP`, `FIX` or `NEEDS EVIDENCE`.
-3. **The Gatekeeper audits the process.** Every file present, the right reviewers, earlier findings rechecked, nothing from a later stage.
-4. **`stage.py` closes the stage.** It refuses until all of the above is on disk. After three failed rounds, you decide.
-
-[How stages and gates work, with a worked example →](docs/stages.md)
-
-## The team
-
-One lead builds. Four read-only specialists check the work and never touch the scene. Each role runs at its own model and reasoning effort: high where a miss is expensive, lower where the check is a checklist.
-
-| Role | What it does | Codex | Claude Code |
-| --- | --- | --- | --- |
-| **Lead** | Interviews you, builds in Blender and ArtCraft, captures evidence, runs the stages | `$cgpilot`<br><sub>GPT-6.3 Astra · persistent</sub> | `/cgpilot`<br><sub>Opus · medium or high</sub> |
-| **Reviewer** | Judges composition, models, light and materials from the evidence | `cgpilot_reviewer`<br><sub>Astra · medium</sub> | `cgpilot-reviewer`<br><sub>Opus · medium</sub> |
-| **Anatomy Reviewer** | Checks bodies and limbs: joints, skin weights, contact, weight transfer | `cgpilot_anatomy_reviewer`<br><sub>Astra · high</sub> | `cgpilot-anatomy-reviewer`<br><sub>Opus · high</sub> |
-| **Gatekeeper** | Audits each gate and returns PASS or BLOCK | `cgpilot_gatekeeper`<br><sub>Astra · medium</sub> | `cgpilot-gatekeeper`<br><sub>Sonnet · medium</sub> |
-| **Scout** | Finds look and motion references and free assets, and checks their rights | `cgpilot_scout`<br><sub>Astra · medium</sub> | `cgpilot-scout`<br><sub>Sonnet · medium</sub> |
-
-Settings live in each profile in [`agents/`](agents) and can be changed there. The [model guide](skills/cgpilot/references/models.md) covers session commands and when to raise effort.
 
 ## Built with cgPilot
 
 <p align="center">
-  <a href="docs/images/alder-creek-steering.webp"><img src="docs/images/alder-creek-steering.webp" width="55.65%" alt="Driver’s POV. The hands cross to turn the wheel and change grips as the car straightens."></a>
-  <a href="docs/images/alder-creek-framing.webp"><img src="docs/images/alder-creek-framing.webp" width="42.4%" alt="Side view. The orange lines show the camera’s field of view and the arrow shows its direction."></a><br>
-  <sub><strong>Hand animation</strong> &nbsp;·&nbsp; driver’s POV and side view with camera framing</sub>
+  <a href="docs/images/alder-creek-breakdown.webp"><img src="docs/images/alder-creek-breakdown.webp" width="100%" alt="The motel, trees and cars drop into place. A wireframe reveals the geometry before shading and the final grade."></a><br>
+  <sub><strong>Shot breakdown</strong> &nbsp; · &nbsp; From layout to final grade</sub>
 </p>
 
-- **Anatomy** · Wrist limits and fingertip contact with the rim are checked through the whole turn.
-- **Weight and inertia** · One hand takes the load while the other releases, swings around and settles back on the rim.
-- **Scene assets** · Cars, a pickup, firs, shrubs, grass, roadside props and PBR maps for asphalt, wood and roof tiles.
+Cars, roadside props and layers of trees give the shot depth. PBR maps shape the reflections on wet asphalt, timber and roof tiles. EffectCraft handles the final grade.
+
+### One turn, two views
 
 <p align="center">
-  <a href="docs/images/alder-creek-final.webp"><img src="docs/images/alder-creek-final.webp" width="100%" alt="A black Impala turns toward the motel. Red neon and warm window light reflect on the rain-soaked road."></a><br>
-  <sub><strong>Final frame</strong> &nbsp;·&nbsp; rendered in Blender Cycles, graded in EffectCraft</sub>
+  <a href="docs/images/alder-creek-steering.webp"><img src="docs/images/alder-creek-steering.webp" width="55.65%" alt="Driver’s view of both hands changing grip through a turn."></a>
+  <a href="docs/images/alder-creek-framing.webp"><img src="docs/images/alder-creek-framing.webp" width="42.4%" alt="Side view of the hands and wheel. The orange outline shows the camera’s field of view."></a><br>
+  <sub><strong>Driver’s view</strong> &nbsp; / &nbsp; <strong>Side view</strong> with camera framing</sub>
 </p>
+
+Watch the hand that lets go. The other hand takes the load while the free hand swings around and settles on the rim. The side view reveals **wrist angles, fingertip contact and inertia** beyond the camera frame.
+
+## The pipeline
+
+Build, light, animate and render each shot in **Blender**. Composite render passes, mask individual objects and grade the image in **EffectCraft**. Design and mix the sound in **SoundCraft**, then cut the sequence in **FilmCraft**.
+
+You approve the **brief, camera and final delivery**. Only the **Lead** edits the scene. Four specialists research assets and review the work independently.
+
+<p align="center"><a href="docs/images/flow-en.svg"><picture><source media="(max-width: 640px)" srcset="docs/images/compact-flow-en-mobile.svg"><img width="94%" src="docs/images/compact-flow-en.svg" alt="Full flowchart from brief to delivery. Diamonds mark decisions. Dashed arrows lead back to a correction."></picture></a></p>
+
+[Open the full-size flowchart](docs/images/flow-en.svg)
+
+<details>
+<summary><strong>Team and overview</strong></summary>
+
+<p align="center">
+<picture>
+  <source media="(max-width: 640px)" srcset="docs/images/stages-en-compact.svg">
+  <img src="docs/images/stages-en.svg" width="90%" alt="Brief, Layout and Models lead to Lookdev alongside Rig and Animation. Both branches feed Finish and Final review. Scout researches for the Lead. Reviewer and Anatomy Reviewer return findings to the Lead. Gatekeeper audits the record.">
+</picture>
+</p>
+
+</details>
+
+The **Reviewer** checks the whole shot before inspecting models, lighting and motion. The **Anatomy Reviewer** joins for human and animal rigs, poses and movement, including isolated limbs. The Reviewer checks mechanical rigs.
+
+A `FIX` sends the Lead back to the cause for a correction and a matched recheck. `NEEDS EVIDENCE` calls for the missing view. The **Gatekeeper** audits the files and decisions. A `BLOCK` keeps the stage open.
+
+<details>
+<summary><strong>Models and reasoning effort by role</strong></summary>
+
+| Role | Codex | Claude Code |
+| --- | --- | --- |
+| <sub>Lead</sub> | GPT-6.3 Astra<br><sub>persistent</sub> | Opus<br><sub>medium or high</sub> |
+| <sub>Scout</sub> | [Astra · medium](agents/cgpilot_scout.toml) | [Sonnet · medium](agents/cgpilot-scout.md) |
+| <sub>Reviewer</sub> | [Astra · medium](agents/cgpilot_reviewer.toml) | [Opus · medium](agents/cgpilot-reviewer.md) |
+| <sub>Anatomy Reviewer</sub> | [Astra · high](agents/cgpilot_anatomy_reviewer.toml) | [Opus · high](agents/cgpilot-anatomy-reviewer.md) |
+| <sub>Gatekeeper</sub> | [Astra · medium](agents/cgpilot_gatekeeper.toml) | [Sonnet · medium](agents/cgpilot-gatekeeper.md) |
+
+[Role names and commands](docs/install.md#roles) · [Model choices and fallbacks](skills/cgpilot/references/models.md)
+
+</details>
+
+### From source to close-up
+
+The Lead checks the project and shared library first. **Scout** researches missing models and PBR textures separately. Model searches start on Fab Free and can extend to **any permitted source**, from stock sites to an artist’s own catalog. Check commercial use and source redistribution separately.
+
+<p align="center">
+<picture>
+  <source media="(max-width: 640px)" srcset="docs/images/assets-en-compact.svg">
+  <img src="docs/images/assets-en.svg" width="90%" alt="Look for models and PBR textures locally, then have Scout search any permitted source. Check rights and fit, reuse or adapt a match, and model only missing geometry. A wheel illustrates research, clearance, shader inputs and texture resolution.">
+</picture>
+</p>
+
+**How much detail survives a 4K map?** Lettering that uses one eighth of a 4096-pixel texture has 512 pixels across it. If the camera shows it 800 pixels wide, the Lead checks UV coverage, the lettering mask and filtering at delivery size.
+
+<details>
+<summary><strong>Listing, model and shader checks</strong></summary>
+
+1. **Before download.** Scout compares the listing with photographs, drawings and demonstrations. Check proportions, moving parts, file formats, advertised maps and dimensions. Record the creator, terms, restrictions and a viable fallback.
+2. **On import.** The Lead inspects a copy of the native file. Check units, axes, dependencies, control mesh, modifiers, normals and UVs. Test clearances through the entire motion, including the extremes.
+3. **In the shader.** The Lead traces the active material output to each connected texture. Check color profiles, channel packing, normal orientation, gloss-to-roughness conversion and displacement scale.
+4. **In the final renderer.** Compare actual map dimensions with screen coverage. The Reviewer checks highlights, seams and fine detail in a beauty crop. After a fix, repeat the same crop and review the whole shot.
+
+[Source order and file inspection](skills/cgpilot/references/assets.md#source-order) · [Asset rights](skills/cgpilot/references/rights.md)
+
+</details>
+
+## Decision paths
+
+Follow the code at the end of each arrow. For example, a missing highlight at final review goes through **G1 → G3**. A shader issue returns to **D1**. A compositing issue returns to **H2**. Approved animation carries forward.
+
+<details>
+<summary><strong>A · Request, brief and camera</strong></summary>
+
+<p align="center">
+<picture>
+  <source media="(max-width: 640px)" srcset="docs/images/routes/a-en-compact.svg">
+  <img src="docs/images/routes/a-en.svg" width="100%" alt="A1 What do you need? A2 Where does the look come from? A3 Is the edit locked? A4 Approve the brief? A5 Camera and proxies at scale A6 Frame and element list ready?">
+</picture>
+</p>
+
+</details>
+
+<details>
+<summary><strong>B · Search, substitutes and rights</strong></summary>
+
+<p align="center">
+<picture>
+  <source media="(max-width: 640px)" srcset="docs/images/routes/b-en-compact.svg">
+  <img src="docs/images/routes/b-en.svg" width="100%" alt="B1 What must read in the shot? B2 Is there a local match? B3 Can we search the web? B4 Compatible source available? B5 Output and source rights? B6 Can we use a similar asset or part? B7 Can we acquire and open the file? B8 Terms and any cost approved? B9 Which stage needs these maps?">
+</picture>
+</p>
+
+</details>
+
+<details>
+<summary><strong>C · Model inspection and fit</strong></summary>
+
+<p align="center">
+<picture>
+  <source media="(max-width: 640px)" srcset="docs/images/routes/c-en-compact.svg">
+  <img src="docs/images/routes/c-en.svg" width="100%" alt="C1 Source inspected? C2 Does the mesh need work? C3 Does smoothing help the silhouette? C4 Correct contact and clearance? C5 Does the whole scene read? C6 Enough views of each hero?">
+</picture>
+</p>
+
+</details>
+
+<details>
+<summary><strong>D · Shaders, maps and light</strong></summary>
+
+<p align="center">
+<picture>
+  <source media="(max-width: 640px)" srcset="docs/images/routes/d-en-compact.svg">
+  <img src="docs/images/routes/d-en.svg" width="100%" alt="D1 What feeds the shader output? D2 Are channels interpreted correctly? D3 Enough detail in the closest view? D4 Current final-renderer beauty? D5 What does the beauty reveal? D6 What fraction covers the feature?">
+</picture>
+</p>
+
+</details>
+
+<details>
+<summary><strong>E · Rig, anatomy and motion</strong></summary>
+
+<p align="center">
+<picture>
+  <source media="(max-width: 640px)" srcset="docs/images/routes/e-en-compact.svg">
+  <img src="docs/images/routes/e-en.svg" width="100%" alt="E1 Does the shot need a rig? E2 What moves? E3 Full range clean? E4 Is animation in scope? E5 Usable motion reference? E6 What happens between keys? E7 Can we see the whole action?">
+</picture>
+</p>
+
+</details>
+
+<details>
+<summary><strong>F · Independent review and returns</strong></summary>
+
+<p align="center">
+<picture>
+  <source media="(max-width: 640px)" srcset="docs/images/routes/f-en-compact.svg">
+  <img src="docs/images/routes/f-en.svg" width="100%" alt="F1 All planned evidence ready? F2 Who reviews the evidence? F3 Decision for each check? F4 Process audit complete? F5 Another round available? F6 After three rounds, what next? F7 Does this need artist approval? F8 Independent substitute available?">
+</picture>
+</p>
+
+</details>
+
+<details>
+<summary><strong>G · Root cause and rechecks</strong></summary>
+
+<p align="center">
+<picture>
+  <source media="(max-width: 640px)" srcset="docs/images/routes/g-en-compact.svg">
+  <img src="docs/images/routes/g-en.svg" width="100%" alt="G1 What caused the finding? G2 Where does the shape error originate? G3 Is the defect in the beauty? G4 Where does motion break? G5 Did the shot itself change?">
+</picture>
+</p>
+
+</details>
+
+<details>
+<summary><strong>H · Rendering, comp and delivery</strong></summary>
+
+<p align="center">
+<picture>
+  <source media="(max-width: 640px)" srcset="docs/images/routes/h-en-compact.svg">
+  <img src="docs/images/routes/h-en.svg" width="100%" alt="H1 Which passes are needed? H2 Test frame round-trips correctly? H3 What does delivery require? H4 Files and metadata match? H5 Does every frame decode? H6 How does full-speed playback hold? H7 What may be delivered?">
+</picture>
+</p>
+
+</details>
+
+<details>
+<summary><strong>P · Stage routing</strong></summary>
+
+<p align="center">
+<picture>
+  <source media="(max-width: 640px)" srcset="docs/images/routes/p-en-compact.svg">
+  <img src="docs/images/routes/p-en.svg" width="100%" alt="P1 What does stage status show? P2 Models passed. What applies? P3 Are both branches settled? P4 Which stage just passed?">
+</picture>
+</p>
+
+</details>
+
+[Stages and roles](docs/stages.md) · [Return rules](skills/cgpilot/references/gates.md#returns)
 
 ## Quick start
 
-<details open>
-<summary><strong>Claude Code</strong> · one session, all roles</summary>
+**For production** · [Install all roles](docs/install.md#full-setup-with-all-roles) on macOS or Linux. Use Python 3.11+ and connect Blender through MCP for 3D work.
 
-Run on macOS or Linux.
+<details>
+<summary><strong>Codex</strong> · Planning and critique</summary>
+
+With the [skill installer](https://learn.chatgpt.com/docs/build-skills) available, paste this into Codex.
+
+```text
+$skill-installer install https://github.com/viamindev/cgPilot/tree/main/skills/cgpilot
+```
+
+Open a new session and type `$cgpilot` followed by your brief. For independent reviews and stage gates, use the [full setup](docs/install.md#full-setup-with-all-roles).
+
+</details>
+
+<details>
+<summary><strong>Claude Code</strong> · Try all roles in one session</summary>
+
+Skip the clone if you already have this checkout.
 
 ```sh
 git clone https://github.com/viamindev/cgPilot.git "$HOME/developer/cgPilot"
@@ -126,48 +247,24 @@ Type `/cgPilot:cgpilot` followed by your brief.
 
 </details>
 
-<details>
-<summary><strong>Codex</strong> · skill only, for planning and critique</summary>
+**Try a first shot**
 
-Paste into Codex with the [skill installer](https://learn.chatgpt.com/docs/build-skills) available, then open a new session and type `$cgpilot` with your brief.
+> A black sedan turns off the highway into a motel parking lot. Let us hear the rain before the car comes into view. As the engine fades, hold on the red reflections. One six-second shot, 16:9, graded in 4K.
 
-```text
-$skill-installer install https://github.com/viamindev/cgPilot/tree/main/skills/cgpilot
-```
-
-Stage gates need the reviewer roles. For production, use the [full setup](docs/install.md#full-setup-with-all-roles).
-
-</details>
-
-**Your first brief**
-
-```text
-$cgpilot A black sedan turns into a roadside motel at night in the rain.
-One six-second shot, 16:9, delivered as a graded 4K render.
-```
-
-**Bring references if you can.** A photo, a film frame or a sketch pins down camera, light and materials far better than words. cgPilot opens by asking how you want to start: from references, from text with references found for you, or from text alone.
-
-cgPilot interviews you until the brief is clear, waits for your approval, then blocks the camera in Layout before any final modeling. You approve the brief, the camera and the delivery. Everything in between is built, reviewed and fixed stage by stage.
-
-Write in any language. cgPilot keeps briefs, decisions and lessons in English.
-
-Requires Python 3.11+ and a [Blender MCP](docs/install.md) connection for 3D. [Full setup with all roles →](docs/install.md#full-setup-with-all-roles)
+Bring a reference, ask cgPilot to find one, or start with text alone. Write in any language. cgPilot keeps the production record in English so the next session can pick up where you left off.
 
 ## Documentation
 
-| | |
-| --- | --- |
-| [Install](docs/install.md) | Requirements, roles, full setup for both clients, updates |
-| [Stages and gates](docs/stages.md) | The eight stages, the gate loop, what each stage uses, a worked example |
-| [Production guide](docs/guide.md) | Project layout, privacy and journal sync, assets, tool licenses |
-| [A street at blue hour](docs/street-at-dusk.md) | A planning session from brief to recommended camera |
-| [Glossary](GLOSSARY.md) | Stage, gate, hero, KEEP, FIX and the rest |
-| [Contributing](CONTRIBUTING.md) | Reporting problems, changing the skill, running the checks |
+[Installation](docs/install.md) · [Stages and gates](docs/stages.md) · [Production guide](docs/guide.md) · [Glossary](GLOSSARY.md) · [Contributing](CONTRIBUTING.md)
 
 ---
 
 <p align="center">
-  <strong>Free and open-source toolchain</strong> &nbsp; Blender · EffectCraft · FilmCraft · SoundCraft · Python · FFmpeg<br>
-  <sub>cgPilot is MIT licensed. AI services may cost extra. Check <a href="docs/guide.md#tools-and-licenses">tool licenses</a> and <a href="docs/guide.md#assets">asset rights</a> before delivery.</sub>
+  <strong>Free and open-source production tools</strong><br>
+  Blender · EffectCraft · FilmCraft · SoundCraft · Python · FFmpeg
 </p>
+
+<p align="center"><sub>
+  <a href="LICENSE">MIT license</a> &nbsp; · &nbsp; <a href="https://github.com/viamindev/cgPilot/actions/workflows/check.yml">Tests</a> &nbsp; · &nbsp; <a href="docs/guide.md#tools-and-licenses">Tool licenses</a> &nbsp; · &nbsp; <a href="docs/guide.md#assets">Asset rights</a><br>
+  AI services may cost extra. Check commercial use and redistribution rights for each asset.
+</sub></p>

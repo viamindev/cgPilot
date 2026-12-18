@@ -38,7 +38,7 @@ Editing requires a working MCP connection to [Blender](../skills/cgpilot/referen
 
 | Stage | Skill references |
 | --- | --- |
-| Brief | Start from references or text, [look references from Scout](../skills/cgpilot/references/team.md#look-references), [interview](../skills/cgpilot/references/interview.md), [cuts](../skills/cgpilot/references/sequence.md). Try the [six-second street brief](street-at-dusk.md) in your own language. |
+| Brief | Start from references or text, [look references from Scout](../skills/cgpilot/references/team.md#look-references), [interview](../skills/cgpilot/references/interview.md), [cuts](../skills/cgpilot/references/sequence.md). |
 | Layout | [Camera and light](../skills/cgpilot/references/cinematography.md), [reference matching](../skills/cgpilot/references/direction.md#match-the-camera), [shot count](../skills/cgpilot/references/sequence.md) |
 | Models | [Modeling for the shot](../skills/cgpilot/references/modeling.md), [asset source order](../skills/cgpilot/references/assets.md#source-order), [Scout](../skills/cgpilot/references/team.md#sourcing-assignment), [rights](../skills/cgpilot/references/rights.md) |
 | Lookdev | [Render quality](../skills/cgpilot/references/rendering.md), [beauty frames](../skills/cgpilot/references/review.md#shot-previews), [asset stills](../skills/cgpilot/references/review.md#standalone-asset-stills) |
