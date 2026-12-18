@@ -1,8 +1,12 @@
 # A street at blue hour
 
-A worked planning example. All camera settings and timing below are proposals. No scene or preview is included.
+[Back to cgPilot](../README.md) · [Compare edits](#choosing-an-edit)
 
-> Plan a six-second street exterior at blue hour. A cyclist passes a closed bakery and a light comes on upstairs. I want a sense of being watched. My laptop has 8 GB of memory. Give me two camera options and recommend one. Stay in planning mode.
+![Two views of a cyclist passing a bakery, from the curb and through a gap between parked cars.](images/point-of-view.webp)
+
+These two concept frames are AI-generated. The camera settings and timing below are proposals for a 3D shoot.
+
+> Plan a six-second street exterior at blue hour. A cyclist passes a closed bakery and a light comes on upstairs. I want a sense of being watched. Give me two camera options and recommend one. Stay in planning mode.
 
 **First question** — Are we watching the cyclist from hiding, or do we feel watched alongside them?
 
@@ -22,7 +26,7 @@ Assume the viewer is with the cyclist. The person upstairs should remain unseen.
 - **Light** — Cool sky fill. Keep the bakery closed and dim. A warm patch behind a curtain suggests someone moved upstairs. Leave the figure unseen.
 - **Materials and models** — Look for physically scaled pavement maps and a bicycle with separate wheels, cranks and pedals. Check the rider's hands and feet at the closest view. Scope substitutions before downloading.
 - **First check after approval** — Compare frames 83 and 85 from the same camera. Can you spot the light without losing the rider? If a shop reflection competes with the window, dim the reflection first.
-- **Memory** — Use linked building elements and 1K maps for the first pass. Check timing in a short viewport clip. A shaded crop can test the window contrast if authorized.
+- **Preview** — Check the rider’s timing in a viewport clip. Render one frame with the final shaders to check the light against the wet street.
 
 ## Choosing an edit
 
