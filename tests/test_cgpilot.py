@@ -101,6 +101,83 @@ class Scratch(unittest.TestCase):
 
 
 class Assets(Scratch):
+    def cache_listing(self, filename, key):
+        catalog = assets.CACHE / "maps" / filename
+        catalog.parent.mkdir(parents=True, exist_ok=True)
+        catalog.write_text(json.dumps({key: {"name": key.title()}}))
+
+    def test_bad_bundle_metadata_does_not_hide_nested_models(self):
+        model = assets.POOL / "trees" / "mesh" / "fir.blend"
+        model.parent.mkdir(parents=True)
+        model.touch()
+        manifest = model.parent.parent / "source.json"
+        args = SimpleNamespace(query="fir", kind="model", folder=None, folder_only=None,
+                               online=False, limit=1)
+        for key, kind in [("bad id", "model"), ("fir", "unknown")]:
+            with self.subTest(key=key, kind=kind):
+                manifest.write_text(json.dumps({
+                    "provider": "Poly Haven", "source": "https://polyhaven.com/a/fir",
+                    "id": key, "kind": kind}))
+                self.assertEqual([x.get("file") for x in assets.find(args)], [str(model)])
+
+    def test_hdri_search_ignores_diffuse_images_in_library_and_cache(self):
+        assets.POOL.mkdir()
+        (assets.POOL / "sky_diffuse.jpg").touch()
+        self.cache_listing("hdris.json", "sky")
+        (assets.CACHE / "maps" / "sky_diffuse.jpg").touch()
+        args = SimpleNamespace(query="sky", kind="hdri", folder=None, folder_only=None,
+                               online=False, limit=1)
+        result = assets.find(args)[0]
+        self.assertEqual(result["id"], "sky")
+        self.assertNotIn("file", result)
+        for suffix in (".hdr", ".EXR"):
+            with self.subTest(suffix=suffix):
+                environment = assets.POOL / ("sky" + suffix)
+                environment.touch()
+                self.assertEqual(assets.find(args)[0].get("file"), str(environment))
+                environment.unlink()
+
+    def test_shared_library_model_precedes_exact_catalog_hit(self):
+        fir = assets.POOL / "woodland" / "canopy" / "mature_fir.blend"
+        fir.parent.mkdir(parents=True)
+        fir.touch()
+        self.cache_listing("models.json", "fir")
+        args = SimpleNamespace(query="fir", kind="model", folder=None, folder_only=None,
+                               online=False, limit=1)
+        self.assertEqual(assets.find(args)[0].get("file"), str(fir))
+        self.network.assert_not_called()
+
+    def test_project_and_shared_variants_remain_available_without_catalog_duplicates(self):
+        project = self.base / "scene-assets"
+        bundles = [project / "fir-2k", assets.POOL / "trees" / "fir-1k"]
+        for folder in bundles:
+            folder.mkdir(parents=True)
+            (folder / "source.json").write_text(json.dumps({
+                "provider": "Poly Haven", "source": "https://polyhaven.com/a/fir",
+                "id": "fir", "kind": "model"}))
+            (folder / "fir.gltf").touch()
+        self.cache_listing("models.json", "fir")
+        args = SimpleNamespace(query="fir", kind="model", folder=project, folder_only=None,
+                               online=False, limit=5)
+        self.assertEqual([x.get("file") for x in assets.find(args)], list(map(str, bundles)))
+        self.network.assert_not_called()
+
+    def test_restricted_folder_skips_shared_library_and_external_links(self):
+        elsewhere = assets.POOL / "fir.blend"
+        elsewhere.parent.mkdir()
+        elsewhere.touch()
+        folder = self.base / "approved"
+        folder.mkdir()
+        (folder / "fir.blend").symlink_to(elsewhere)
+        (folder / "linked").symlink_to(assets.POOL, target_is_directory=True)
+        (folder / ".partial-fir").mkdir()
+        (folder / ".partial-fir" / "fir.blend").touch()
+        args = SimpleNamespace(query="fir", kind="model", folder=None, folder_only=folder,
+                               online=False, limit=5)
+        self.cache_listing("models.json", "fir")
+        self.assertEqual(assets.find(args), [])
+        self.network.assert_not_called()
+
     def test_empty_install_and_local_search(self):
         args = SimpleNamespace(query="chair", kind="model", folder=None, folder_only=None,
                                online=False, limit=3)

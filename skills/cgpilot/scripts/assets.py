@@ -54,21 +54,41 @@ def catalog(kind, online):
         return json.loads(request(API + "assets?t=" + entity, 12*MIB))
     return read_json(f) if f.is_file() else {}
 
-def listing(source,kind):
-    row=read_json(source)
-    if row["kind"] == kind and row["provider"] == "Poly Haven" and ID.fullmatch(row["id"]):
-        key=row["id"]
-        return key, key.replace("_"," "), [], {"file": str(source.parent), "source":row["source"],
-               "author":row.get("author"),"license_label":"CC0","status":"previously staged, verify before use"}
+def library_entries(root, kind):
+    """Keep prepared bundles together and find standalone files at any depth."""
+    extensions = {
+        "model": EXT,
+        "texture": {".jpg", ".jpeg", ".exr", ".png", ".tif", ".tiff", ".webp"},
+        "hdri": {".hdr", ".exr"},
+    }[kind]
+    for base, dirs, files in os.walk(root, followlinks=False):
+        dirs[:] = sorted(d for d in dirs if not d.startswith("."))
+        manifest = Path(base) / "source.json"
+        if "source.json" in files and not manifest.is_symlink() and manifest.is_file():
+            try:
+                data = read_json(manifest)
+                if isinstance(data, dict) and data.get("provider") == "Poly Haven":
+                    key = data["id"]
+                    require(data["kind"] in KINDS and ID.fullmatch(key), "invalid bundle identity")
+                    require(isinstance(data["source"], str) and data["source"].strip(), "missing source")
+                    if data["kind"] == kind:
+                        yield key, key.replace("_", " "), [], {
+                            "file": str(manifest.parent), "source": data["source"],
+                            "author": data.get("author"), "license_label": "CC0",
+                            "status": "previously staged, verify before use"}
+                    dirs.clear()
+                    continue
+            except (ValueError, TypeError, KeyError, OSError):
+                pass
+        for filename in sorted(files):
+            f = Path(base) / filename
+            if filename.startswith(".") or f.suffix.lower() not in extensions:
+                continue
+            if not f.is_symlink() and f.is_file():
+                yield f.stem, filename, [f.parent.name], {
+                    "file": str(f), "status": "user folder, check rights and contents"}
 
 def entries(kind, online):
-    for source in sorted(POOL.glob("*/source.json")):
-        try:
-            row = listing(source,kind)
-            if row:
-                yield row
-        except (ValueError,TypeError,KeyError,OSError):
-            continue
     if kind == "model":
         for path in sorted((CACHE/"library").glob("*.glb")):
             key, _, num = path.stem.rpartition("_")
@@ -91,6 +111,11 @@ def entries(kind, online):
             key = path.name.split("_")[0]
             yield key, key, ["asphalt","road","pavement"], {"file": str(path), "source": "https://ambientcg.com/a/"+key,
                   "maps": sorted(p.stem.split("_")[-1] for p in path.parent.glob(key+"_*.jpg")), "status":"local maps"}
+    cached_path = {
+        "model": "props/{}/geometry.gltf",
+        "texture": "maps/{}_diffuse.jpg",
+        "hdri": "maps/{}.hdr",
+    }[kind]
     for key, row in catalog(kind, online).items():
         if not ID.fullmatch(key):
             continue
@@ -99,7 +124,7 @@ def entries(kind, online):
         for k in ("polycount", "dimensions"):
             if k in row:
                 meta[k] = row[k]
-        local = CACHE/"props"/key/"geometry.gltf" if kind=="model" else CACHE/"maps"/(key+"_diffuse.jpg")
+        local = CACHE / cached_path.format(key)
         if local.is_file():
             meta.update(file=str(local),status="cache, check bundle before import")
         yield key, row.get("name",key), (row.get("tags") or []) + (row.get("categories") or []), meta
@@ -108,7 +133,7 @@ def find(args):
     q = set(words(args.query))
     require(q, "empty query")
     matches = []
-    def add(key, title, tags, meta):
+    def add(key, title, tags, meta, *, library=False):
         names = set(words(key+" "+title))
         terms = names | set(words(" ".join(tags)))
         if "silverado" in names:
@@ -119,42 +144,35 @@ def find(args):
             terms.add("sedan")
         if not q <= terms:
             return
-        rank = (key.casefold() == args.query.casefold(), len(names & q), "file" in meta, -len(names))
+        rank = (library, "file" in meta, key.casefold() == args.query.casefold(), len(names & q), -len(names))
         matches.append((rank, {"id":key, "name":title, **meta}))
-    folder=args.folder_only or args.folder
+    folder = args.folder_only or args.folder
+    roots = []
     if folder:
         require(not (args.folder_only and (args.folder or args.online)), "folder-only excludes other sources")
         root = folder.expanduser().resolve(strict=True)
         require(root.is_dir(), "folder required")
-        extensions = EXT if args.kind == "model" else {".jpg",".exr",".hdr",".png",".tif",".tiff",".webp"}
-        for base, dirs, files in os.walk(root):
-            dirs[:] = [d for d in dirs if not d.startswith(".")]
-            manifest=Path(base)/"source.json"
-            if "source.json" in files and not manifest.is_symlink():
-                try:
-                    row=listing(manifest,args.kind)
-                    if row:
-                        add(*row)
-                    if row or read_json(manifest).get("provider")=="Poly Haven":
-                        dirs.clear()
-                        continue
-                except (ValueError,TypeError,KeyError,OSError):
-                    pass
-            for filename in sorted(files):
-                f = Path(base)/filename
-                if f.is_symlink() or f.name.startswith(".") or f.suffix.lower() not in extensions:
-                    continue
-                add(f.stem,filename,[f.parent.name],{"file":str(f),"status":"user folder, check rights and contents"})
+        roots.append(root)
+    if not args.folder_only and POOL.is_dir() and POOL.resolve() not in roots:
+        roots.append(POOL.resolve())
+    for root in roots:
+        for row in library_entries(root, args.kind):
+            add(*row, library=True)
     if not args.folder_only:
         for row in entries(args.kind,args.online):
             add(*row)
     matches.sort(key=lambda i:i[0],reverse=True)
     best = {}
+    local_sources = set()
     for _,entry in matches:
-        canonical = entry.get("source",entry.get("file"))
-        if canonical not in best or (entry["status"].startswith("previously staged") and
-                                     not best[canonical]["status"].startswith("previously staged")):
-            best[canonical]=entry
+        source = entry.get("source")
+        # Two on-disk resolutions can share a URL. Suppress only the extra listing.
+        if "file" in entry:
+            best.setdefault(entry["file"], entry)
+            if isinstance(source, str):
+                local_sources.add(source)
+        elif source not in local_sources:
+            best.setdefault(source, entry)
     return list(best.values())[:args.limit]
 
 def relative(name):
@@ -352,7 +370,7 @@ def check(folder):
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     commands=parser.add_subparsers(dest="action",required=True)
-    q=commands.add_parser("find",help="local files and cached listings, optionally live Poly Haven")
+    q=commands.add_parser("find",help="shared library first, then cache and optional live Poly Haven listings")
     q.add_argument("query")
     q.add_argument("--folder-only",type=Path,help="search only this folder, group prepared sets")
     q.add_argument("--folder",type=Path,help="additional asset folder to search by filename")

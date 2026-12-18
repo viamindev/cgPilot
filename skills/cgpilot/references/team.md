@@ -6,9 +6,11 @@ Helpers work read-only. No production apps, renders, asset acquisition, uploads,
 
 ## Sourcing assignment
 
-Use Codex `cgpilot_scout` or Claude Code `cgpilot-scout` for independent [sourcing](assets.md#source-order) alongside nonduplicating lead work. Supply scale, action, visible sides, required channels, budget, use and substitution limits. Request one candidate per need plus an optional fallback, source evidence, [rights](rights.md), fit, risks and the next check.
+After the [local search](assets.md#source-order), assign gaps to Codex `cgpilot_scout` or Claude Code `cgpilot-scout` when available and permitted. Supply scale, action, visible sides, required channels, budget, use and substitution limits. Request one candidate per need plus an optional fallback, source evidence, [rights](rights.md), fit, risks and the next check.
 
-For [motion references](production.md#motion-references), Scout finds footage. The lead checks the actual interval before blocking. If working alone, search directly. Keep observation and [media reuse](rights.md) separate.
+While Scout researches, the lead prepares the representative view, measures clearances or sets up an isolated test collection. Keep this work independent of the candidate. Verify fit and rights before acquisition and check the files before integration. If working alone, use the same source order.
+
+For [motion references](production.md#motion-references), Scout finds footage. The lead checks the actual interval before blocking. Keep observation and [media reuse](rights.md) separate.
 
 ## Independent review
 
