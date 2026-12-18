@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="500" viewBox="0 0 960 500" role="img" aria-label="cgPilot · gated CG pipeline">
+<title>cgPilot · gated CG pipeline</title>
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#6e7681"/></marker>
+<marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#f85149"/></marker>
+<filter id="s" x="-5%" y="-5%" width="110%" height="125%"><feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#000" flood-opacity="0.45"/></filter>
+</defs>
+<rect x="0.5" y="0.5" width="959" height="499" rx="18" fill="#161b22" stroke="#30363d"/>
+<circle cx="30" cy="28" r="5.5" fill="#4493f8"/>
+<text x="42" y="32.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#9198a1">Plan</text>
+<circle cx="103.12" cy="28" r="5.5" fill="#f0883e"/>
+<text x="115.12" y="32.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#9198a1">Build</text>
+<circle cx="183.52" cy="28" r="5.5" fill="#3fb950"/>
+<text x="195.52" y="32.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#9198a1">Deliver</text>
+<rect x="272.98" y="22.5" width="11.0" height="11.0" rx="2" transform="rotate(45 278.48 28)" fill="#ab7df8" stroke="#161b22" stroke-width="2.5"/>
+<text x="290.48" y="32.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#9198a1">Gate</text>
+<path d="M222,123.0 L259,123.0" stroke="#6e7681" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<path d="M460,123.0 L497,123.0" stroke="#6e7681" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<path d="M698,123.0 L735,123.0" stroke="#6e7681" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<path d="M222,337.0 L259,337.0" stroke="#6e7681" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<path d="M460,337.0 L497,337.0" stroke="#6e7681" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<path d="M698,337.0 L735,337.0" stroke="#6e7681" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<path d="M569.0,190 L569.0,204 Q569.0,216 557.0,216 L135.0,216 Q123.0,216 123.0,228 L123.0,267" stroke="#6e7681" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<path d="M837.0,190 L837.0,230 Q837.0,242 825.0,242 L641.0,242 Q629.0,242 629.0,254 L629.0,267" stroke="#6e7681" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<text x="322.0" y="208" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12" font-style="italic" fill="#9198a1">Lookdev and Rig run in parallel</text>
+<rect x="24" y="56" width="198" height="134" rx="14" fill="#0d1117" stroke="#30363d" filter="url(#s)"/>
+<rect x="24" y="74" width="4" height="34" rx="2" fill="#4493f8"/>
+<text x="42" y="86" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="600" fill="#4493f8">00</text>
+<text x="42" y="108" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="19" font-weight="700" fill="#e6edf3">Brief</text>
+<text x="42" y="130" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="13" fill="#9198a1">intent · references</text>
+<text x="42" y="147" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="13" fill="#9198a1">scope</text>
+<rect x="38" y="160" width="70" height="20" rx="10" fill="#4493f8" fill-opacity="0.13"/>
+<circle cx="49" cy="170" r="3.5" fill="#4493f8"/>
+<text x="58" y="174.3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#4493f8">Artist</text>
+<rect x="262" y="56" width="198" height="134" rx="14" fill="#0d1117" stroke="#30363d" filter="url(#s)"/>
+<rect x="262" y="74" width="4" height="34" rx="2" fill="#4493f8"/>
+<text x="280" y="86" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="600" fill="#4493f8">01</text>
+<text x="280" y="108" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="19" font-weight="700" fill="#e6edf3">Layout</text>
+<text x="280" y="130" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="13" fill="#9198a1">camera · proxies</text>
+<text x="280" y="147" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="13" fill="#9198a1">beats</text>
+<rect x="276" y="160" width="144" height="20" rx="10" fill="#4493f8" fill-opacity="0.13"/>
+<circle cx="287" cy="170" r="3.5" fill="#4493f8"/>
+<text x="296" y="174.3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#4493f8">Reviewer + artist</text>
+<rect x="500" y="56" width="198" height="134" rx="14" fill="#0d1117" stroke="#30363d" filter="url(#s)"/>
+<rect x="500" y="74" width="4" height="34" rx="2" fill="#f0883e"/>
+<text x="518" y="86" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="600" fill="#f0883e">02</text>
+<text x="518" y="108" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="19" font-weight="700" fill="#e6edf3">Models</text>
+<text x="518" y="130" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="13" fill="#9198a1">sourcing · modeling</text>
+<text x="518" y="147" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="13" fill="#9198a1">locked topology</text>
+<rect x="514" y="160" width="84" height="20" rx="10" fill="#f0883e" fill-opacity="0.13"/>
+<circle cx="525" cy="170" r="3.5" fill="#f0883e"/>
+<text x="534" y="174.3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#f0883e">Reviewer</text>
+<rect x="738" y="56" width="198" height="134" rx="14" fill="#0d1117" stroke="#30363d" filter="url(#s)"/>
+<rect x="738" y="74" width="4" height="34" rx="2" fill="#f0883e"/>
+<text x="756" y="86" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="600" fill="#f0883e">03</text>
+<text x="756" y="108" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="19" font-weight="700" fill="#e6edf3">Lookdev</text>
+<text x="756" y="130" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="13" fill="#9198a1">materials · final light</text>
+<text x="756" y="147" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="13" fill="#9198a1">beauty frames</text>
+<rect x="752" y="160" width="84" height="20" rx="10" fill="#f0883e" fill-opacity="0.13"/>
+<circle cx="763" cy="170" r="3.5" fill="#f0883e"/>
+<text x="772" y="174.3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#f0883e">Reviewer</text>
+<rect x="24" y="270" width="198" height="134" rx="14" fill="#0d1117" stroke="#30363d" filter="url(#s)"/>
+<rect x="24" y="288" width="4" height="34" rx="2" fill="#f0883e"/>
+<text x="42" y="300" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="600" fill="#f0883e">04</text>
+<text x="42" y="322" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="19" font-weight="700" fill="#e6edf3">Rig</text>
+<text x="42" y="344" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="13" fill="#9198a1">joint limits</text>
+<text x="42" y="361" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="13" fill="#9198a1">skin weights · ROM</text>
+<rect x="38" y="374" width="138" height="20" rx="10" fill="#f0883e" fill-opacity="0.13"/>
+<circle cx="49" cy="384" r="3.5" fill="#f0883e"/>
+<text x="58" y="388.3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#f0883e">Anatomy Reviewer</text>
+<rect x="262" y="270" width="198" height="134" rx="14" fill="#0d1117" stroke="#30363d" filter="url(#s)"/>
+<rect x="262" y="288" width="4" height="34" rx="2" fill="#f0883e"/>
+<text x="280" y="300" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="600" fill="#f0883e">05</text>
+<text x="280" y="322" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="19" font-weight="700" fill="#e6edf3">Animation</text>
+<text x="280" y="344" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="13" fill="#9198a1">reference · weight</text>
+<text x="280" y="361" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="13" fill="#9198a1">contact</text>
+<rect x="276" y="374" width="151" height="20" rx="10" fill="#f0883e" fill-opacity="0.13"/>
+<circle cx="287" cy="384" r="3.5" fill="#f0883e"/>
+<text x="296" y="388.3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#f0883e">Anatomy + Reviewer</text>
+<rect x="500" y="270" width="198" height="134" rx="14" fill="#0d1117" stroke="#30363d" filter="url(#s)"/>
+<rect x="500" y="288" width="4" height="34" rx="2" fill="#3fb950"/>
+<text x="518" y="300" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="600" fill="#3fb950">06</text>
+<text x="518" y="322" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="19" font-weight="700" fill="#e6edf3">Finish</text>
+<text x="518" y="344" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="13" fill="#9198a1">render · comp · edit</text>
+<text x="518" y="361" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="13" fill="#9198a1">sound</text>
+<rect x="514" y="374" width="84" height="20" rx="10" fill="#3fb950" fill-opacity="0.13"/>
+<circle cx="525" cy="384" r="3.5" fill="#3fb950"/>
+<text x="534" y="388.3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#3fb950">Reviewer</text>
+<rect x="738" y="270" width="198" height="134" rx="14" fill="#0d1117" stroke="#30363d" filter="url(#s)"/>
+<rect x="738" y="288" width="4" height="34" rx="2" fill="#3fb950"/>
+<text x="756" y="300" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="600" fill="#3fb950">07</text>
+<text x="756" y="322" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="19" font-weight="700" fill="#e6edf3">Final review</text>
+<text x="756" y="344" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="13" fill="#9198a1">whole piece</text>
+<text x="756" y="361" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="13" fill="#9198a1">delivery speed</text>
+<rect x="752" y="374" width="151" height="20" rx="10" fill="#3fb950" fill-opacity="0.13"/>
+<circle cx="763" cy="384" r="3.5" fill="#3fb950"/>
+<text x="772" y="388.3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#3fb950">All roles + artist</text>
+<rect x="235.0" y="116.0" width="14" height="14" rx="2" transform="rotate(45 242.0 123.0)" fill="#ab7df8" stroke="#161b22" stroke-width="2.5"/>
+<rect x="473.0" y="116.0" width="14" height="14" rx="2" transform="rotate(45 480.0 123.0)" fill="#ab7df8" stroke="#161b22" stroke-width="2.5"/>
+<rect x="711.0" y="116.0" width="14" height="14" rx="2" transform="rotate(45 718.0 123.0)" fill="#ab7df8" stroke="#161b22" stroke-width="2.5"/>
+<rect x="235.0" y="330.0" width="14" height="14" rx="2" transform="rotate(45 242.0 337.0)" fill="#ab7df8" stroke="#161b22" stroke-width="2.5"/>
+<rect x="473.0" y="330.0" width="14" height="14" rx="2" transform="rotate(45 480.0 337.0)" fill="#ab7df8" stroke="#161b22" stroke-width="2.5"/>
+<rect x="711.0" y="330.0" width="14" height="14" rx="2" transform="rotate(45 718.0 337.0)" fill="#ab7df8" stroke="#161b22" stroke-width="2.5"/>
+<rect x="562.0" y="196" width="14" height="14" rx="2" transform="rotate(45 569.0 203)" fill="#ab7df8" stroke="#161b22" stroke-width="2.5"/>
+<rect x="830.0" y="196" width="14" height="14" rx="2" transform="rotate(45 837.0 203)" fill="#ab7df8" stroke="#161b22" stroke-width="2.5"/>
+<path d="M837.0,404 L837.0,434 L64,434 L64,408" stroke="#f85149" stroke-width="2" stroke-dasharray="6 5" fill="none" marker-end="url(#r)"/>
+<rect x="278" y="422" width="346" height="24" rx="12" fill="#161b22"/>
+<text x="290" y="438.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#f85149">↺ FIX goes back to the stage that owns the cause</text>
+<rect x="200.5" y="474.5" width="10" height="10" rx="2" transform="rotate(45 205.5 479.5)" fill="#ab7df8" stroke="#161b22" stroke-width="2.5"/>
+<text x="218" y="484" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" fill="#9198a1">each gate: fixed evidence → blind review → Gatekeeper audit → stage.py pass</text>
+</svg>
