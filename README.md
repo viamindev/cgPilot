@@ -12,28 +12,32 @@
   <a href="LICENSE">MIT</a>
 </p>
 
-## Alder Creek · Breakdown
+## Alder Creek Motel
 
-![Alder Creek Motel takes shape as a car pulls in. The shot shifts from wireframe to shading and color grading.](docs/images/alder-creek-breakdown.gif)
+<p align="center">
+  <a href="docs/images/alder-creek-breakdown.gif"><img src="docs/images/alder-creek-breakdown.gif" width="100%" alt="Alder Creek Motel takes shape as a car pulls in. The shot shifts from wireframe to shading and color grading."></a><br>
+  <sub><strong>Shot breakdown</strong> &nbsp; · &nbsp; Composition, modeling, rigging, animation, shading and color</sub>
+</p>
 
-**Final frame** · Blender Cycles + EffectCraft
+**Scene assets** · Cars, a pickup, firs, shrubs, grass, roadside props and PBR maps for asphalt, wood and roof tiles.
 
-[![A black Impala turns toward the motel. Red neon and warm window light reflect on the rain-soaked road.](docs/images/alder-creek-final.webp)](docs/images/alder-creek-final.webp)
+### Hand animation
 
-**Scene assets** · Cars and a pickup, fir trees, shrubs, grass, roadside props and PBR textures for asphalt, wood and roof tiles.
-
-## Hand animation
-
-**Driver’s POV**
-
-<p><img src="docs/images/alder-creek-steering.gif" width="100%" alt="From the driver’s seat, the hands cross over to turn the wheel, then change grips again as the car straightens."></p>
-
-**Side view** · The orange lines show the camera’s field of view. The arrow shows where it points.
-
-<p><img src="docs/images/alder-creek-framing.gif" width="100%" alt="A side view isolates the driver's hands, forearms and steering wheel. The moving camera frame shows when each hand leaves the shot."></p>
+<p align="center">
+  <a href="docs/images/alder-creek-steering.gif"><img src="docs/images/alder-creek-steering.gif" width="55.65%" alt="Driver’s POV. The hands cross to turn the wheel and change grips as the car straightens."></a>
+  <a href="docs/images/alder-creek-framing.gif"><img src="docs/images/alder-creek-framing.gif" width="42.4%" alt="Side view. The orange lines show the camera’s field of view and the arrow shows its direction."></a><br>
+  <sub><strong>Driver’s POV</strong> &nbsp; · &nbsp; <strong>Side view</strong> with camera framing</sub>
+</p>
 
 **Anatomy** · We checked wrist limits and fingertip contact with the rim throughout the turn.<br>
-**Weight and inertia** · Watch how one hand takes the load while the other releases, swings around and settles into a new grip.
+**Weight and inertia** · One hand takes the load while the other releases, swings around and settles back on the rim.
+
+### Final frame
+
+<p align="center">
+  <a href="docs/images/alder-creek-final.webp"><img src="docs/images/alder-creek-final.webp" width="100%" alt="A black Impala turns toward the motel. Red neon and warm window light reflect on the rain-soaked road."></a><br>
+  <sub><strong>Render</strong> &nbsp; Blender Cycles &nbsp; · &nbsp; <strong>Color</strong> &nbsp; EffectCraft</sub>
+</p>
 
 ## Install
 
