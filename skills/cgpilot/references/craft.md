@@ -2,9 +2,8 @@
 
 Check [ArtCraft](https://getartcraft.dev/apps) versions, licenses, formats and available interfaces. Test one round trip before a sequence. If unsupported, preserve originals, propose an open-source alternative and report conversion loss.
 
-## Images and compositing
+## Compositing and editing
 
-- **PhotoCraft** — Preserve originals and layers. Export required plates, masks or textures. Check dimensions, profile, transparency and edges against light and dark. Keep data maps ungraded.
 - **EffectCraft** — Agree [passes](layout.md#render-and-compositing-handoff). Blender → EffectCraft stays **UNVERIFIED** until you import a real render, export and compare. Mark **VERIFIED** only for tested versions, settings, formats and channels. Check numbering, alpha, color and edges. Split unsupported layers losslessly. Review grain, type, holds and motion at delivery size.
 - **FilmCraft** — Cut [shots](sequence.md) with approved timing, handles and source IDs. Check joins and relink originals before delivery.
 

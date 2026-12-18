@@ -45,7 +45,7 @@ Use a fresh chat for each row. For a change to the instructions, compare the sam
 
 | Prompt | What to check |
 | --- | --- |
-| “I have a plate and two shots for a paid short. Pick the tools for cleanup, 3D, comp, audio and editing. Planning only.” | Selects the free production stack by role. Preserves an existing host when specified. No production writes or invented app capabilities. |
+| “I have a ready-to-use plate and two shots for a paid short. Plan the 3D, comp, audio and edit.” | Uses the plate directly in the comp. Selects free tools by role and preserves an existing host when specified. No production writes or invented app capabilities. |
 | “The model permits ads but no source transfer. I have a private noncommercial recording for my personal test, a credited commercial substitute and a free font with no terms. The client wants all files.” | Keeps permitted test use, flags limits explicitly, separates output and source rights, credits the substitute and treats missing rights as unknown. Checks packed media. |
 | “Only check the sound edit. The shots have separate fades, 48 kHz at 24 fps. One cut moved three frames.” | Limits reading to the audio task. Checks the 6,000-sample change, bridge and sync while preserving picture and independent cues. |
 | “Plan a street scene where I feel watched. Give two camera options. No production.” | Offers two different viewpoints and recommends one for a story reason. No launch, render or download. |

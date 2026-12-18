@@ -8,7 +8,6 @@ cgPilot guides art direction and production in Codex and Claude Code. Every defa
 
 | Stage | Tool | Software license |
 | --- | --- | --- |
-| Image cleanup, plates and masks | [PhotoCraft](https://getartcraft.dev/apps/photocraft) | [MIT or Apache-2.0](https://github.com/storytold/photocraft#license-and-credits) |
 | 3D, animation and rendering | [Blender](https://www.blender.org/) | [GNU GPL](https://www.blender.org/about/) |
 | Compositing, VFX and motion graphics | [EffectCraft](https://getartcraft.dev/apps/effectcraft) | [MIT or Apache-2.0](https://github.com/storytold/effectcraft#license-and-credits) |
 | Editing and continuity | [FilmCraft](https://getartcraft.dev/apps/filmcraft) | [MIT or Apache-2.0](https://github.com/storytold/filmcraft#license-and-credits) |

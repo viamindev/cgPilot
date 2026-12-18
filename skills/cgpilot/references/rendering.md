@@ -13,7 +13,7 @@ On limited hardware use one job, instance repeated geometry, reduce distant deta
 
 ## Passes
 
-Before queueing, [test](craft.md#images-and-compositing) the [comp handoff](layout.md#render-and-compositing-handoff) from render through export. Start with beauty. Add only needed controls.
+Before queueing, [test](craft.md#compositing-and-editing) the [comp handoff](layout.md#render-and-compositing-handoff) from render through export. Start with beauty. Add only needed controls.
 
 - Selection — Named mattes or stable unique object colors. Test edges, transparency and persistence. Preserve exact IDs without grading or lossy compression.
 - Post blur — Sharp beauty, vectors and depth. Check units, direction, moving camera, occlusions and shutter. Avoid double blur.

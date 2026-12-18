@@ -18,7 +18,7 @@ For the [Codex lead](references/models.md), prefer GPT-6.3 Astra with `persisten
 
 ## Choose the tools
 
-Default to free, open-source tools. [Blender](references/blender.md) for 3D, [PhotoCraft](references/craft.md#images-and-compositing) for images, [EffectCraft](references/craft.md#images-and-compositing) for compositing, [SoundCraft](references/craft.md#soundcraft) for audio, FilmCraft for editing. Skip unused stages. Keep the chosen host and native files. Verify installed capabilities.
+Default to free, open-source tools. [Blender](references/blender.md) for 3D, [EffectCraft](references/craft.md#compositing-and-editing) for compositing, [SoundCraft](references/craft.md#soundcraft) for audio, FilmCraft for editing. Skip unused stages. Keep the chosen host and native files. Verify installed capabilities.
 
 Check [rights](references/rights.md) per asset. Prefer free, commercially cleared assets. Use restricted assets where permitted. Disclose restrictions and unknowns. Check source redistribution separately.
 
