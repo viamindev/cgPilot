@@ -42,7 +42,9 @@ Build, light, animate and render each shot in **Blender**. Composite render pass
 
 You approve the **brief, camera and final delivery**. Only the **Lead** edits the scene. Four specialists research assets and review the work independently.
 
-<p align="center"><a href="docs/images/flow-en.svg"><picture><source media="(max-width: 640px)" srcset="docs/images/compact-flow-en-mobile.svg"><img width="94%" src="docs/images/compact-flow-en.svg" alt="Full flowchart from brief to delivery. Diamonds mark decisions. Dashed arrows lead back to a correction."></picture></a></p>
+**Every stage starts from real references.** Before building, the Lead gathers what that stage needs: camera and staging frames, photos and dimensions of each hero, material and light photos, motion footage, a grade target and sound recordings. A reviewer confirms they hold before work begins, and the gate stays closed without that decision.
+
+<p align="center"><a href="docs/images/flow-en.svg"><picture><source media="(max-width: 640px)" srcset="docs/images/compact-flow-en-mobile.svg"><img width="94%" src="docs/images/compact-flow-en.svg" alt="Full flowchart from brief to delivery. Diamonds mark decisions. Dashed arrows lead back to a correction. A section shows that every stage starts from references a reviewer keeps, and fixes are captured again."></picture></a></p>
 
 [Open the full-size flowchart](docs/images/flow-en.svg)
 
@@ -52,13 +54,13 @@ You approve the **brief, camera and final delivery**. Only the **Lead** edits th
 <p align="center">
 <picture>
   <source media="(max-width: 640px)" srcset="docs/images/stages-en-compact.svg">
-  <img src="docs/images/stages-en.svg" width="90%" alt="Brief, Layout and Models lead to Lookdev alongside Rig and Animation. Both branches feed Finish and Final review. Scout researches for the Lead. Reviewer and Anatomy Reviewer return findings to the Lead. Gatekeeper audits the record.">
+  <img src="docs/images/stages-en.svg" width="90%" alt="Brief, Layout and Models lead to Lookdev alongside Rig and Animation. Both branches feed Finish and Final review. Scout researches for the Lead. Reviewer and Motion Reviewer return findings to the Lead. Gatekeeper audits the record. A bracket notes that every stage starts from references a reviewer keeps.">
 </picture>
 </p>
 
 </details>
 
-The **Reviewer** checks the whole shot before inspecting models, lighting and motion. The **Anatomy Reviewer** joins for human and animal rigs, poses and movement, including isolated limbs. The Reviewer checks mechanical rigs.
+The **Reviewer** judges how every stage looks: camera and staging, the whole shot before single models, light and materials in the final renderer, then render, comp and edit. The **Motion Reviewer** checks anything that bends, turns or moves. It covers people and animals down to an isolated hand, and mechanisms from a door hinge to steering and suspension. It always starts from **real reference**: footage of the same action, speed and load, or the real machine's specifications, checked against its own web research. Without reference that holds, motion stays open.
 
 A `FIX` sends the Lead back to the cause for a correction and a matched recheck. `NEEDS EVIDENCE` calls for the missing view. The **Gatekeeper** audits the files and decisions. A `BLOCK` keeps the stage open.
 
@@ -70,7 +72,7 @@ A `FIX` sends the Lead back to the cause for a correction and a matched recheck.
 | <sub>Lead</sub> | GPT-6.3 Astra<br><sub>persistent</sub> | Opus<br><sub>medium or high</sub> |
 | <sub>Scout</sub> | [Astra · medium](agents/cgpilot_scout.toml) | [Sonnet · medium](agents/cgpilot-scout.md) |
 | <sub>Reviewer</sub> | [Astra · medium](agents/cgpilot_reviewer.toml) | [Opus · medium](agents/cgpilot-reviewer.md) |
-| <sub>Anatomy Reviewer</sub> | [Astra · high](agents/cgpilot_anatomy_reviewer.toml) | [Opus · high](agents/cgpilot-anatomy-reviewer.md) |
+| <sub>Motion Reviewer</sub> | [Astra · high](agents/cgpilot_motion_reviewer.toml) | [Opus · high](agents/cgpilot-motion-reviewer.md) |
 | <sub>Gatekeeper</sub> | [Astra · medium](agents/cgpilot_gatekeeper.toml) | [Sonnet · medium](agents/cgpilot-gatekeeper.md) |
 
 [Role names and commands](docs/install.md#roles) · [Model choices and fallbacks](skills/cgpilot/references/models.md)
@@ -155,7 +157,7 @@ Follow the code at the end of each arrow. For example, a missing highlight at fi
 </details>
 
 <details>
-<summary><strong>E · Rig, anatomy and motion</strong></summary>
+<summary><strong>E · Rig and motion</strong></summary>
 
 <p align="center">
 <picture>
@@ -218,40 +220,28 @@ Follow the code at the end of each arrow. For example, a missing highlight at fi
 
 ## Quick start
 
-**For production** · [Install all roles](docs/install.md#full-setup-with-all-roles) on macOS or Linux. Use Python 3.11+ and connect Blender through MCP for 3D work.
+macOS or Linux, Python 3.11+, Blender connected through MCP.
 
-<details>
-<summary><strong>Codex</strong> · Planning and critique</summary>
-
-With the [skill installer](https://learn.chatgpt.com/docs/build-skills) available, paste this into Codex.
-
-```text
-$skill-installer install https://github.com/viamindev/cgPilot/tree/main/skills/cgpilot
-```
-
-Open a new session and type `$cgpilot` followed by your brief. For independent reviews and stage gates, use the [full setup](docs/install.md#full-setup-with-all-roles).
-
-</details>
-
-<details>
-<summary><strong>Claude Code</strong> · Try all roles in one session</summary>
-
-Skip the clone if you already have this checkout.
+**Claude Code** · all roles in one session
 
 ```sh
 git clone https://github.com/viamindev/cgPilot.git "$HOME/developer/cgPilot"
 claude --plugin-dir "$HOME/developer/cgPilot"
 ```
 
-Type `/cgPilot:cgpilot` followed by your brief.
+Type `/cgPilot:cgpilot` and your brief.
 
-</details>
+**Codex** · planning and critique
 
-**Try a first shot**
+```text
+$skill-installer install https://github.com/viamindev/cgPilot/tree/main/skills/cgpilot
+```
 
-> A black sedan turns off the highway into a motel parking lot. Let us hear the rain before the car comes into view. As the engine fades, hold on the red reflections. One six-second shot, 16:9, graded in 4K.
+Type `$cgpilot` and your brief. Stage gates need the [full setup](docs/install.md#full-setup-with-all-roles).
 
-Bring a reference, ask cgPilot to find one, or start with text alone. Write in any language. cgPilot keeps the production record in English so the next session can pick up where you left off.
+**Example brief**
+
+> A black sedan turns off the highway into a motel lot. Rain is heard before the car appears. Hold on the red reflections. One six-second shot, 16:9, 4K.
 
 ## Documentation
 

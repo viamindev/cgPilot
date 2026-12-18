@@ -25,7 +25,7 @@
 </defs>
 <rect width="100%" height="100%" fill="#f2ecdc"/>
 <g stroke-linejoin="round" stroke-linecap="round">
-<g aria-label="E  /  Риг, анатомия и движение" transform="translate(21.00 51) scale(0.034000)" fill="#24211d"><use xlink:href="#n45" x="0"/><use xlink:href="#n2f" x="905"/><use xlink:href="#n420" x="1559"/><use xlink:href="#n438" x="2087"/><use xlink:href="#n433" x="2585"/><use xlink:href="#n2c" x="2924"/><use xlink:href="#n430" x="3321"/><use xlink:href="#n43d" x="3786"/><use xlink:href="#n430" x="4296"/><use xlink:href="#n442" x="4761"/><use xlink:href="#n43e" x="5493"/><use xlink:href="#n43c" x="5902"/><use xlink:href="#n438" x="6514"/><use xlink:href="#n44f" x="7012"/><use xlink:href="#n438" x="7633"/><use xlink:href="#n434" x="8300"/><use xlink:href="#n432" x="8702"/><use xlink:href="#n438" x="9090"/><use xlink:href="#n436" x="9588"/><use xlink:href="#n435" x="10310"/><use xlink:href="#n43d" x="10672"/><use xlink:href="#n438" x="11182"/><use xlink:href="#n435" x="11680"/></g>
+<g aria-label="E  /  Риг и движение" transform="translate(21.00 51) scale(0.034000)" fill="#24211d"><use xlink:href="#n45" x="0"/><use xlink:href="#n2f" x="905"/><use xlink:href="#n420" x="1559"/><use xlink:href="#n438" x="2087"/><use xlink:href="#n433" x="2585"/><use xlink:href="#n438" x="3093"/><use xlink:href="#n434" x="3760"/><use xlink:href="#n432" x="4162"/><use xlink:href="#n438" x="4550"/><use xlink:href="#n436" x="5048"/><use xlink:href="#n435" x="5770"/><use xlink:href="#n43d" x="6132"/><use xlink:href="#n438" x="6642"/><use xlink:href="#n435" x="7140"/></g>
 <text x="22" y="96" text-anchor="start" font-family="Golos Text,Helvetica Neue,Arial,sans-serif" font-weight="400" font-style="normal" font-size="20" fill="#24211d" textLength="400.3" lengthAdjust="spacingAndGlyphs">Условие → кто действует → куда дальше</text>
 <path d="M21 120H499" fill="none" stroke="#24211d" stroke-width="1.6" />
 <g id="E1">
@@ -60,23 +60,23 @@
 <text x="86" y="496" text-anchor="start" font-family="Georgia,Times New Roman,serif" font-weight="400" font-style="italic" font-size="22" fill="#24211d" textLength="38.9" lengthAdjust="spacingAndGlyphs">Lead</text>
 <text x="86" y="528" text-anchor="start" font-family="Golos Text,Helvetica Neue,Arial,sans-serif" font-weight="600" font-style="normal" font-size="24" fill="#24211d" textLength="298.8" lengthAdjust="spacingAndGlyphs">Что будем анимировать?</text>
 <path d="M43 538V698" fill="none" stroke="#24211d" stroke-width="1.85" />
-<g aria-label="Человек, животное → Anatomy Reviewer → Проверить суставы, веса и опору → E3">
+<g aria-label="Человек, животное → Motion Reviewer → Проверить суставы, веса и опору → E3">
 <path d="M43 592H80" fill="none" stroke="#24211d" stroke-width="1.9" marker-end="url(#go)"/>
 <ellipse cx="43" cy="592" rx="3.8" ry="3.8" stroke="#24211d" stroke-width="0" fill="#24211d"/>
 <text x="94" y="587" text-anchor="start" font-family="Golos Text,Helvetica Neue,Arial,sans-serif" font-weight="600" font-style="normal" font-size="20" fill="#24211d" textLength="163.0" lengthAdjust="spacingAndGlyphs">Человек, животное</text>
 <path d="M265 580H290" fill="none" stroke="#24211d" stroke-width="1.9" marker-end="url(#go)"/>
-<text x="301" y="587" text-anchor="start" font-family="Georgia,Times New Roman,serif" font-weight="400" font-style="italic" font-size="22" fill="#24211d" textLength="137.0" lengthAdjust="spacingAndGlyphs">Anatomy Reviewer</text>
+<text x="301" y="587" text-anchor="start" font-family="Georgia,Times New Roman,serif" font-weight="400" font-style="italic" font-size="22" fill="#24211d" textLength="122.6" lengthAdjust="spacingAndGlyphs">Motion Reviewer</text>
 <text x="94" y="619" text-anchor="start" font-family="Golos Text,Helvetica Neue,Arial,sans-serif" font-weight="400" font-style="normal" font-size="21" fill="#24211d" textLength="281.3" lengthAdjust="spacingAndGlyphs">Проверить суставы, веса и</text>
 <text x="94" y="644" text-anchor="start" font-family="Golos Text,Helvetica Neue,Arial,sans-serif" font-weight="400" font-style="normal" font-size="21" fill="#24211d" textLength="62.9" lengthAdjust="spacingAndGlyphs">опору</text>
 <path d="M429 616H447" fill="none" stroke="#24211d" stroke-width="1.9" marker-end="url(#go)"/>
 <text x="477" y="623" text-anchor="middle" font-family="Golos Text,Helvetica Neue,Arial,sans-serif" font-weight="600" font-style="normal" font-size="21" fill="#24211d" textLength="25.7" lengthAdjust="spacingAndGlyphs">E3</text>
 </g>
-<g aria-label="Механизм → Reviewer → Проверить оси, упоры и зазоры → E3">
+<g aria-label="Механизм → Motion Reviewer → Проверить оси, упоры и зазоры → E3">
 <path d="M43 698H80" fill="none" stroke="#24211d" stroke-width="1.9" marker-end="url(#go)"/>
 <ellipse cx="43" cy="698" rx="3.8" ry="3.8" stroke="#24211d" stroke-width="0" fill="#24211d"/>
 <text x="94" y="693" text-anchor="start" font-family="Golos Text,Helvetica Neue,Arial,sans-serif" font-weight="600" font-style="normal" font-size="20" fill="#24211d" textLength="101.7" lengthAdjust="spacingAndGlyphs">Механизм</text>
 <path d="M265 686H290" fill="none" stroke="#24211d" stroke-width="1.9" marker-end="url(#go)"/>
-<text x="301" y="693" text-anchor="start" font-family="Georgia,Times New Roman,serif" font-weight="400" font-style="italic" font-size="22" fill="#24211d" textLength="73.4" lengthAdjust="spacingAndGlyphs">Reviewer</text>
+<text x="301" y="693" text-anchor="start" font-family="Georgia,Times New Roman,serif" font-weight="400" font-style="italic" font-size="22" fill="#24211d" textLength="134.0" lengthAdjust="spacingAndGlyphs">Motion Reviewer</text>
 <text x="94" y="725" text-anchor="start" font-family="Golos Text,Helvetica Neue,Arial,sans-serif" font-weight="400" font-style="normal" font-size="21" fill="#24211d" textLength="331.7" lengthAdjust="spacingAndGlyphs">Проверить оси, упоры и зазоры</text>
 <path d="M429 722H447" fill="none" stroke="#24211d" stroke-width="1.9" marker-end="url(#go)"/>
 <text x="477" y="729" text-anchor="middle" font-family="Golos Text,Helvetica Neue,Arial,sans-serif" font-weight="600" font-style="normal" font-size="21" fill="#24211d" textLength="25.7" lengthAdjust="spacingAndGlyphs">E3</text>
@@ -225,12 +225,12 @@
 <path d="M429 2432H447" fill="none" stroke="#b2301c" stroke-width="1.9" marker-end="url(#reject)" stroke-dasharray="6 6"/>
 <text x="477" y="2439" text-anchor="middle" font-family="Golos Text,Helvetica Neue,Arial,sans-serif" font-weight="600" font-style="normal" font-size="21" fill="#b2301c" textLength="25.6" lengthAdjust="spacingAndGlyphs">E5</text>
 </g>
-<g aria-label="Залом сустава → Anatomy Reviewer → Проверить риг и деформацию → G1">
+<g aria-label="Залом сустава → Motion Reviewer → Проверить риг и деформацию → G1">
 <path d="M43 2514H80" fill="none" stroke="#b2301c" stroke-width="1.9" marker-end="url(#reject)" stroke-dasharray="6 6"/>
 <ellipse cx="43" cy="2514" rx="3.8" ry="3.8" stroke="#b2301c" stroke-width="0" fill="#b2301c"/>
 <text x="94" y="2509" text-anchor="start" font-family="Golos Text,Helvetica Neue,Arial,sans-serif" font-weight="600" font-style="normal" font-size="20" fill="#b2301c" textLength="146.8" lengthAdjust="spacingAndGlyphs">Залом сустава</text>
 <path d="M265 2502H290" fill="none" stroke="#b2301c" stroke-width="1.9" marker-end="url(#reject)"/>
-<text x="301" y="2509" text-anchor="start" font-family="Georgia,Times New Roman,serif" font-weight="400" font-style="italic" font-size="22" fill="#24211d" textLength="137.0" lengthAdjust="spacingAndGlyphs">Anatomy Reviewer</text>
+<text x="301" y="2509" text-anchor="start" font-family="Georgia,Times New Roman,serif" font-weight="400" font-style="italic" font-size="22" fill="#24211d" textLength="122.6" lengthAdjust="spacingAndGlyphs">Motion Reviewer</text>
 <text x="94" y="2541" text-anchor="start" font-family="Golos Text,Helvetica Neue,Arial,sans-serif" font-weight="400" font-style="normal" font-size="21" fill="#24211d" textLength="312.6" lengthAdjust="spacingAndGlyphs">Проверить риг и деформацию</text>
 <path d="M429 2538H447" fill="none" stroke="#b2301c" stroke-width="1.9" marker-end="url(#reject)" stroke-dasharray="6 6"/>
 <text x="477" y="2545" text-anchor="middle" font-family="Golos Text,Helvetica Neue,Arial,sans-serif" font-weight="600" font-style="normal" font-size="21" fill="#b2301c" textLength="25.8" lengthAdjust="spacingAndGlyphs">G1</text>

@@ -9,9 +9,9 @@ Requires macOS or Linux, Python 3.11+ and a Blender MCP connection for 3D work. 
 | Role | Codex | Claude Code |
 | --- | --- | --- |
 | Lead | `$cgpilot` · GPT-6.3 Astra with `persistent` effort (recommended) | `/cgpilot` · Opus, medium or high |
-| Model review | `cgpilot_reviewer` · Astra, medium | `cgpilot-reviewer` · Opus, medium |
-| [Anatomy review](../skills/cgpilot/references/team.md#anatomy-review) | `cgpilot_anatomy_reviewer` · Astra, high | `cgpilot-anatomy-reviewer` · Opus, high |
-| Asset search | `cgpilot_scout` · Astra, medium | `cgpilot-scout` · Sonnet, medium |
+| [Look review](../skills/cgpilot/references/team.md#independent-review) | `cgpilot_reviewer` · Astra, medium | `cgpilot-reviewer` · Opus, medium |
+| [Motion review](../skills/cgpilot/references/team.md#motion-review) | `cgpilot_motion_reviewer` · Astra, high | `cgpilot-motion-reviewer` · Opus, high |
+| [Research and assets](../skills/cgpilot/references/team.md#sourcing-assignment) | `cgpilot_scout` · Astra, medium | `cgpilot-scout` · Sonnet, medium |
 | [Stage gate audit](../skills/cgpilot/references/team.md#gatekeeper) | `cgpilot_gatekeeper` · Astra, medium | `cgpilot-gatekeeper` · Sonnet, medium |
 
 The lead edits. The other roles read evidence and report. Choose one install method per client. See the [model guide](../skills/cgpilot/references/models.md) for session commands, task-specific settings and provider differences. No global model settings are changed.
@@ -32,7 +32,7 @@ Clone once on macOS or Linux. Review the files, then use the sections for your c
 git clone https://github.com/viamindev/cgPilot.git "$HOME/developer/cgPilot"
 ```
 
-**Codex** uses a [skill](https://learn.chatgpt.com/docs/build-skills) and three [custom agents](https://learn.chatgpt.com/docs/agent-configuration/subagents).
+**Codex** uses a [skill](https://learn.chatgpt.com/docs/build-skills) and four [custom agents](https://learn.chatgpt.com/docs/agent-configuration/subagents).
 
 ```sh
 (
@@ -41,11 +41,11 @@ git clone https://github.com/viamindev/cgPilot.git "$HOME/developer/cgPilot"
   skill="$HOME/.agents/skills/cgpilot"
   scout="$HOME/.codex/agents/cgpilot/cgpilot_scout.toml"
   reviewer="$HOME/.codex/agents/cgpilot/cgpilot_reviewer.toml"
-  anatomy="$HOME/.codex/agents/cgpilot/cgpilot_anatomy_reviewer.toml"
+  motion="$HOME/.codex/agents/cgpilot/cgpilot_motion_reviewer.toml"
   gatekeeper="$HOME/.codex/agents/cgpilot/cgpilot_gatekeeper.toml"
-  for path in "$skill" "$HOME/.codex/skills/cgpilot" "$scout" "$reviewer" "$anatomy" "$gatekeeper" \
+  for path in "$skill" "$HOME/.codex/skills/cgpilot" "$scout" "$reviewer" "$motion" "$gatekeeper" \
       "$HOME/.codex/agents/cgpilot_scout.toml" "$HOME/.codex/agents/cgpilot_reviewer.toml" \
-      "$HOME/.codex/agents/cgpilot_anatomy_reviewer.toml"
+      "$HOME/.codex/agents/cgpilot_motion_reviewer.toml"
   do
     if [ -e "$path" ] || [ -L "$path" ]; then
       echo "Already installed at $path. Review your existing installation first."
@@ -56,7 +56,7 @@ git clone https://github.com/viamindev/cgPilot.git "$HOME/developer/cgPilot"
   ln -s "$PWD/skills/cgpilot" "$skill"
   ln -s "$PWD/agents/cgpilot_scout.toml" "$scout"
   ln -s "$PWD/agents/cgpilot_reviewer.toml" "$reviewer"
-  ln -s "$PWD/agents/cgpilot_anatomy_reviewer.toml" "$anatomy"
+  ln -s "$PWD/agents/cgpilot_motion_reviewer.toml" "$motion"
   ln -s "$PWD/agents/cgpilot_gatekeeper.toml" "$gatekeeper"
 )
 ```
@@ -70,9 +70,9 @@ git clone https://github.com/viamindev/cgPilot.git "$HOME/developer/cgPilot"
   skill="$HOME/.claude/skills/cgpilot"
   scout="$HOME/.claude/agents/cgpilot-scout.md"
   reviewer="$HOME/.claude/agents/cgpilot-reviewer.md"
-  anatomy="$HOME/.claude/agents/cgpilot-anatomy-reviewer.md"
+  motion="$HOME/.claude/agents/cgpilot-motion-reviewer.md"
   gatekeeper="$HOME/.claude/agents/cgpilot-gatekeeper.md"
-  for path in "$skill" "$scout" "$reviewer" "$anatomy" "$gatekeeper"
+  for path in "$skill" "$scout" "$reviewer" "$motion" "$gatekeeper"
   do
     if [ -e "$path" ] || [ -L "$path" ]; then
       echo "Already installed at $path. Review your existing installation first."
@@ -83,15 +83,15 @@ git clone https://github.com/viamindev/cgPilot.git "$HOME/developer/cgPilot"
   ln -s "$PWD/skills/cgpilot" "$skill"
   ln -s "$PWD/agents/cgpilot-scout.md" "$scout"
   ln -s "$PWD/agents/cgpilot-reviewer.md" "$reviewer"
-  ln -s "$PWD/agents/cgpilot-anatomy-reviewer.md" "$anatomy"
+  ln -s "$PWD/agents/cgpilot-motion-reviewer.md" "$motion"
   ln -s "$PWD/agents/cgpilot-gatekeeper.md" "$gatekeeper"
 )
 ```
 
 For an existing checkout, add only missing role links using the paths above. Where the host requires regular files, copy the corresponding profile and refresh the copy after updates.
 
-To try cgPilot for one Claude Code session without personal links, use `claude --plugin-dir "$HOME/developer/cgPilot"`. The [plugin name](https://code.claude.com/docs/en/plugins/manifest-reference) comes from the folder. With this checkout, use `/cgPilot:cgpilot`, `cgPilot:cgpilot-reviewer`, `cgPilot:cgpilot-anatomy-reviewer`, `cgPilot:cgpilot-gatekeeper` and `cgPilot:cgpilot-scout`.
+To try cgPilot for one Claude Code session without personal links, use `claude --plugin-dir "$HOME/developer/cgPilot"`. The [plugin name](https://code.claude.com/docs/en/plugins/manifest-reference) comes from the folder. With this checkout, use `/cgPilot:cgpilot`, `cgPilot:cgpilot-reviewer`, `cgPilot:cgpilot-motion-reviewer`, `cgPilot:cgpilot-gatekeeper` and `cgPilot:cgpilot-scout`.
 
 ## Update
 
-Start a fresh session after installing. Both linked installations read from the same checkout. Review incoming changes and update with `git pull --ff-only`. To pin a reviewed revision in a clean checkout, use `git switch --detach <commit-sha>`. Switch back with `git switch main`.
+Start a fresh session after installing. The Anatomy Reviewer is now the Motion Reviewer and also covers mechanisms. If you linked `cgpilot_anatomy_reviewer.toml` or `cgpilot-anatomy-reviewer.md`, remove those links and add the Motion Reviewer links above. Both linked installations read from the same checkout. Review incoming changes and update with `git pull --ff-only`. To pin a reviewed revision in a clean checkout, use `git switch --detach <commit-sha>`. Switch back with `git switch main`.

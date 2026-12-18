@@ -6,7 +6,7 @@ Keep this record local. Use root-relative paths. Link existing registers and omi
 
 ## Brief and decisions
 
-Intent, delivery, fixed choices, exclusions, assumptions, resource limits and pending approvals.
+Intent, delivery, fixed choices, exclusions, assumptions, resource limits and pending approvals. List the approved references in `References/` and what each must match.
 
 ## Stages
 

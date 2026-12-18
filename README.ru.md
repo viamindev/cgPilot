@@ -8,7 +8,7 @@
 <p align="center">
   <a href="#пайплайн">Пайплайн</a> ·
   <a href="#маршруты">Маршруты</a> ·
-  <a href="#быстрый-старт"><strong>Установка</strong></a> ·
+  <a href="#быстрый-старт"><strong>Быстрый старт</strong></a> ·
   <a href="README.md" lang="en">English</a>
 </p>
 
@@ -42,7 +42,9 @@
 
 Вы утверждаете **бриф, ракурс и готовый шот**. Сцену собирает и правит только ведущий агент **Lead**. Остальные помогают с поиском ассетов и независимо оценивают результат.
 
-<p align="center"><a href="docs/images/flow-ru.svg"><picture><source media="(max-width: 640px)" srcset="docs/images/compact-flow-ru-mobile.svg"><img width="94%" src="docs/images/compact-flow-ru.svg" alt="Общая блок-схема от брифа до сдачи шота. Ромбы обозначают выбор, пунктир возвращает к исправлению."></picture></a></p>
+**Каждый этап начинается с реальных референсов.** Прежде чем строить, Lead собирает то, что нужно этому этапу: кадры для камеры и мизансцены, фото и размеры каждого ключевого объекта, фото материалов и света, видео движения, целевой грейд и записи звука. Ревьюер подтверждает, что референсы подходят, и только потом начинается работа. Без этого решения этап не закроется.
+
+<p align="center"><a href="docs/images/flow-ru.svg"><picture><source media="(max-width: 640px)" srcset="docs/images/compact-flow-ru-mobile.svg"><img width="94%" src="docs/images/compact-flow-ru.svg" alt="Общая блок-схема от брифа до сдачи шота. Ромбы обозначают выбор, пунктир возвращает к исправлению. Отдельный блок показывает: каждый этап начинается с референсов, принятых ревьюером, а после исправлений кадры снимаются заново."></picture></a></p>
 
 [Развернуть подробную схему](docs/images/flow-ru.svg)
 
@@ -52,15 +54,15 @@
 <p align="center">
 <picture>
   <source media="(max-width: 640px)" srcset="docs/images/stages-ru-compact.svg">
-  <img src="docs/images/stages-ru.svg" width="90%" alt="Бриф, компоновка и модели. Свет и материалы идут параллельно с ригом и анимацией. Обе ветки ведут к рендеру и финальной проверке. Scout помогает Lead искать материалы. Reviewer и Anatomy Reviewer возвращают замечания ведущему. Gatekeeper проверяет отчёты.">
+  <img src="docs/images/stages-ru.svg" width="90%" alt="Бриф, компоновка и модели. Свет и материалы идут параллельно с ригом и анимацией. Обе ветки ведут к рендеру и финальной проверке. Scout помогает Lead искать материалы. Reviewer и Motion Reviewer возвращают замечания ведущему. Gatekeeper проверяет отчёты. Скобка под этапами напоминает: каждый начинается с референсов, принятых ревьюером.">
 </picture>
 </p>
 
 </details>
 
-**Reviewer** сначала оценивает весь шот. Форму моделей и работу механизмов проверяет с разных ракурсов, движение — в реальном времени, а свет и материалы — по кадру из финального рендерера.
+**Reviewer** оценивает, как выглядит каждый этап: камеру и мизансцену, сначала весь шот, потом отдельные модели, свет и материалы по кадру из финального рендерера, затем рендер, композ и монтаж.
 
-**Anatomy Reviewer** проверяет позы людей и животных. Даже если в кадре одна кисть, важно, как сгибаются суставы, как распределены веса скиннинга и не отрываются ли пальцы от предмета.
+**Motion Reviewer** проверяет всё, что гнётся, вращается и движется. У людей и животных, даже если в кадре одна кисть, — как сгибаются суставы, как распределены веса скиннинга и не отрываются ли пальцы от предмета. У механизмов — где стоят оси, не расходятся ли сцепленные детали и хватает ли зазоров, от дверной петли до рулевого управления и подвески. Он всегда начинает с **реального референса**: видео того же действия с той же скоростью и нагрузкой или характеристик настоящего механизма — и сверяет его с собственным поиском в сети. Пока подходящего референса нет, движение не принимается.
 
 При `FIX` ведущий исправляет дефект и показывает тому же ревьюеру прежний ракурс. При `NEEDS EVIDENCE` добавляет недостающий вид или крупный план. **Gatekeeper** сверяет кадры и заключения с планом проверки. Если что-то пропустили, этап остаётся открытым (`BLOCK`).
 
@@ -72,7 +74,7 @@
 | <sub>Lead</sub> | GPT-6.3 Astra<br><sub>persistent</sub> | Opus<br><sub>medium или high</sub> |
 | <sub>Scout</sub> | [Astra · medium](agents/cgpilot_scout.toml) | [Sonnet · medium](agents/cgpilot-scout.md) |
 | <sub>Reviewer</sub> | [Astra · medium](agents/cgpilot_reviewer.toml) | [Opus · medium](agents/cgpilot-reviewer.md) |
-| <sub>Anatomy Reviewer</sub> | [Astra · high](agents/cgpilot_anatomy_reviewer.toml) | [Opus · high](agents/cgpilot-anatomy-reviewer.md) |
+| <sub>Motion Reviewer</sub> | [Astra · high](agents/cgpilot_motion_reviewer.toml) | [Opus · high](agents/cgpilot-motion-reviewer.md) |
 | <sub>Gatekeeper</sub> | [Astra · medium](agents/cgpilot_gatekeeper.toml) | [Sonnet · medium](agents/cgpilot-gatekeeper.md) |
 
 [Имена ролей и команды](docs/install.md#roles) · [Выбор и замена моделей](skills/cgpilot/references/models.md)
@@ -157,7 +159,7 @@
 </details>
 
 <details>
-<summary><strong>E · Риг, анатомия и движение</strong></summary>
+<summary><strong>E · Риг и движение</strong></summary>
 
 <p align="center">
 <picture>
@@ -220,40 +222,28 @@
 
 ## Быстрый старт
 
-Для работы со сценой [установите скилл и всех четырёх помощников](docs/install.md#full-setup-with-all-roles) и подключите Blender через MCP. Подойдут macOS и Linux. Нужен Python 3.11 или новее.
+macOS или Linux, Python 3.11+, Blender через MCP.
 
-<details>
-<summary><strong>Codex</strong> · Планирование и разбор</summary>
-
-Если в Codex доступен [установщик скиллов](https://learn.chatgpt.com/docs/build-skills), вставьте в чат эту команду.
-
-```text
-$skill-installer install https://github.com/viamindev/cgPilot/tree/main/skills/cgpilot
-```
-
-В новом чате напишите `$cgpilot` и опишите задачу. Для планирования этого достаточно. Для независимого ревью нужна [полная установка](docs/install.md#full-setup-with-all-roles).
-
-</details>
-
-<details>
-<summary><strong>Claude Code</strong> · Запуск со всеми ролями</summary>
-
-Если репозиторий уже есть по этому пути, пропустите первую команду.
+**Claude Code** · все роли в одной сессии
 
 ```sh
 git clone https://github.com/viamindev/cgPilot.git "$HOME/developer/cgPilot"
 claude --plugin-dir "$HOME/developer/cgPilot"
 ```
 
-Напишите `/cgPilot:cgpilot` и добавьте описание задачи.
+Напишите `/cgPilot:cgpilot` и задачу.
 
-</details>
+**Codex** · планирование и разбор
 
-**Пример первого запроса**
+```text
+$skill-installer install https://github.com/viamindev/cgPilot/tree/main/skills/cgpilot
+```
 
-> Чёрный седан сворачивает с трассы к мотелю. Пусть шум дождя будет слышен ещё до появления машины. Когда гул мотора стихнет, задержи камеру на отражении задних фонарей в мокром асфальте. Один шот на 6 секунд, 16:9. Финал в 4K с цветокоррекцией.
+Напишите `$cgpilot` и задачу. Для этапов с проверками нужна [полная установка](docs/install.md#full-setup-with-all-roles).
 
-Можно приложить референс, попросить подобрать его или описать сцену своими словами. Пишите на удобном языке. cgPilot записывает принятые решения по-английски, чтобы в следующей сессии можно было продолжить с того же места.
+**Пример задачи**
+
+> Чёрный седан сворачивает с трассы к мотелю. Дождь слышен до появления машины. Задержи камеру на красных отражениях. Один шот на 6 секунд, 16:9, 4K.
 
 ## Документация
 

@@ -69,22 +69,22 @@
 <text x="86" y="602" text-anchor="start" font-family="Georgia,Times New Roman,serif" font-weight="400" font-style="italic" font-size="22" fill="#24211d" textLength="38.9" lengthAdjust="spacingAndGlyphs">Lead</text>
 <text x="86" y="634" text-anchor="start" font-family="Golos Text,Helvetica Neue,Arial,sans-serif" font-weight="600" font-style="normal" font-size="24" fill="#24211d" textLength="316.9" lengthAdjust="spacingAndGlyphs">Who reviews the evidence?</text>
 <path d="M43 644V910" fill="none" stroke="#24211d" stroke-width="1.85" />
-<g aria-label="Scene or machinery → Reviewer → Check whole shot, then details → F3">
+<g aria-label="Scene or models → Reviewer → Check whole shot, then details → F3">
 <path d="M43 698H80" fill="none" stroke="#24211d" stroke-width="1.9" marker-end="url(#go)"/>
 <ellipse cx="43" cy="698" rx="3.8" ry="3.8" stroke="#24211d" stroke-width="0" fill="#24211d"/>
-<text x="94" y="693" text-anchor="start" font-family="Golos Text,Helvetica Neue,Arial,sans-serif" font-weight="600" font-style="normal" font-size="20" fill="#24211d" textLength="163.0" lengthAdjust="spacingAndGlyphs">Scene or machinery</text>
+<text x="94" y="693" text-anchor="start" font-family="Golos Text,Helvetica Neue,Arial,sans-serif" font-weight="600" font-style="normal" font-size="20" fill="#24211d" textLength="137.4" lengthAdjust="spacingAndGlyphs">Scene or models</text>
 <path d="M265 686H290" fill="none" stroke="#24211d" stroke-width="1.9" marker-end="url(#go)"/>
 <text x="301" y="693" text-anchor="start" font-family="Georgia,Times New Roman,serif" font-weight="400" font-style="italic" font-size="22" fill="#24211d" textLength="73.4" lengthAdjust="spacingAndGlyphs">Reviewer</text>
 <text x="94" y="725" text-anchor="start" font-family="Golos Text,Helvetica Neue,Arial,sans-serif" font-weight="400" font-style="normal" font-size="21" fill="#24211d" textLength="312.6" lengthAdjust="spacingAndGlyphs">Check whole shot, then details</text>
 <path d="M429 722H447" fill="none" stroke="#24211d" stroke-width="1.9" marker-end="url(#go)"/>
 <text x="477" y="729" text-anchor="middle" font-family="Golos Text,Helvetica Neue,Arial,sans-serif" font-weight="600" font-style="normal" font-size="21" fill="#24211d" textLength="25.2" lengthAdjust="spacingAndGlyphs">F3</text>
 </g>
-<g aria-label="Bodies or limbs → Anatomy Reviewer → Check pose, motion and weights → F3">
+<g aria-label="Rigs or motion → Motion Reviewer → Check pose, motion and weights → F3">
 <path d="M43 804H80" fill="none" stroke="#24211d" stroke-width="1.9" marker-end="url(#go)"/>
 <ellipse cx="43" cy="804" rx="3.8" ry="3.8" stroke="#24211d" stroke-width="0" fill="#24211d"/>
-<text x="94" y="799" text-anchor="start" font-family="Golos Text,Helvetica Neue,Arial,sans-serif" font-weight="600" font-style="normal" font-size="20" fill="#24211d" textLength="148.5" lengthAdjust="spacingAndGlyphs">Bodies or limbs</text>
+<text x="94" y="799" text-anchor="start" font-family="Golos Text,Helvetica Neue,Arial,sans-serif" font-weight="600" font-style="normal" font-size="20" fill="#24211d" textLength="139.1" lengthAdjust="spacingAndGlyphs">Rigs or motion</text>
 <path d="M265 792H290" fill="none" stroke="#24211d" stroke-width="1.9" marker-end="url(#go)"/>
-<text x="301" y="799" text-anchor="start" font-family="Georgia,Times New Roman,serif" font-weight="400" font-style="italic" font-size="22" fill="#24211d" textLength="137.0" lengthAdjust="spacingAndGlyphs">Anatomy Reviewer</text>
+<text x="301" y="799" text-anchor="start" font-family="Georgia,Times New Roman,serif" font-weight="400" font-style="italic" font-size="22" fill="#24211d" textLength="122.6" lengthAdjust="spacingAndGlyphs">Motion Reviewer</text>
 <text x="94" y="831" text-anchor="start" font-family="Golos Text,Helvetica Neue,Arial,sans-serif" font-weight="400" font-style="normal" font-size="21" fill="#24211d" textLength="328.1" lengthAdjust="spacingAndGlyphs">Check pose, motion and weights</text>
 <path d="M429 828H447" fill="none" stroke="#24211d" stroke-width="1.9" marker-end="url(#go)"/>
 <text x="477" y="835" text-anchor="middle" font-family="Golos Text,Helvetica Neue,Arial,sans-serif" font-weight="600" font-style="normal" font-size="21" fill="#24211d" textLength="25.2" lengthAdjust="spacingAndGlyphs">F3</text>

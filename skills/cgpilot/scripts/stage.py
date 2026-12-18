@@ -23,6 +23,10 @@ DOCS = Path(__file__).resolve().parents[1] / "stages"
 DECISION = re.compile(r"^\s*[-*]?\s*(KEEP|FIX|NEEDS[ _]EVIDENCE)\s*\|\s*(.+?)\s*$", re.M)
 VERDICT = re.compile(r"^\s*VERDICT\s*\|\s*(PASS|BLOCK)\b", re.M)
 VIEWS = ("front", "back", "left", "right", "top", "three_quarter")
+REFERENCE_STAGES = {"layout", "models", "lookdev", "rig", "animation", "finish"}
+COMPARED = {"models", "lookdev", "animation"}
+REFERENCE = re.compile(r"^references?\b", re.I)
+MEDIA = {".png", ".jpg", ".jpeg", ".exr", ".mp4", ".mov", ".webm", ".gif"}
 
 
 class Refused(Exception):
@@ -126,6 +130,7 @@ class Production:
         if info["status"] == "escalated":
             raise Refused(f"{stage} needs an artist decision. Run decide.")
         if info["status"] in ("pending", "stale"):
+            info["changed"] = info["status"] == "stale"
             info["base"] = info["round"]
             info["round"] += 1
             info["status"] = "active"
@@ -139,7 +144,7 @@ class Production:
     def plan(self, stage, heroes=(), frames=(), motion=False):
         state = self.load()
         info = self._active(state, stage)
-        files = []
+        files = ["reference.md"] if stage in REFERENCE_STAGES else []
         cam = [f"camera_f{int(f):04d}.png" for f in frames] or ["camera.png"]
         if stage == "layout":
             files += cam + ["elements.md"] + (["playblast_camera.mp4"] if motion else [])
@@ -156,14 +161,17 @@ class Production:
             for h in heroes:
                 files += [f"{h}_rom.mp4", f"{h}_extremes.png", f"{h}_weights.png"]
         elif stage == "animation":
-            files += ["playblast_camera.mp4", "playblast_alt.mp4", "worst_frames.png", "reference.md"]
+            files += ["playblast_camera.mp4", "playblast_alt.mp4", "worst_frames.png"]
         elif stage == "finish":
             files += ["delivery_check.md", "matched_frames.png"]
         elif stage == "final":
             files += ["delivery_check.md", "playback.md"]
+        files += [f[:-4] + "_sheet.png" for f in files if f.endswith(".mp4")]
+        if stage in COMPARED:
+            files.append("reference_compare.png")
         folder = self.round_dir(stage, info["round"]) / "evidence"
         folder.mkdir(parents=True, exist_ok=True)
-        (folder / "plan.json").write_text(json.dumps({"stage": stage, "files": files}, indent=2) + "\n")
+        (folder / "plan.json").write_text(json.dumps({"stage": stage, "heroes": list(heroes), "files": files}, indent=2) + "\n")
         self.log(state, stage, "plan", round=info["round"], files=len(files))
         self.save(state)
         return "Capture into {}:\n{}".format(folder, "\n".join("  " + f for f in files))
@@ -189,6 +197,10 @@ class Production:
                 decisions.append((verdict.replace("_", " "), check, report.name))
         if stage not in NO_REVIEW and not decisions:
             problems.append("No reviewer decisions in reviews/*.md.")
+        if stage in REFERENCE_STAGES and decisions and not any(REFERENCE.match(c) for _, c, _ in decisions):
+            problems.append("No reference decision. The stage's reviewer judges the reference first: "
+                            "KEEP | reference: <subject>.")
+        problems += self.reused_evidence(stage, info)
         waived = {w["check"] for w in info["waivers"] if w["round"] == info["round"]}
         for verdict, check, report in decisions:
             if verdict != "KEEP" and check not in waived:
@@ -201,6 +213,41 @@ class Production:
             elif found[-1] != "PASS":
                 problems.append("Gatekeeper verdict is BLOCK.")
         return problems, decisions
+
+    def reused_evidence(self, stage, info):
+        """A recheck needs new captures: flag media copied unchanged from the previous round
+        for anything that round left open."""
+        if info["round"] <= 1:
+            return []
+        now_dir = self.round_dir(stage, info["round"])
+        old_dir = self.round_dir(stage, info["round"] - 1)
+        plan = now_dir / "evidence" / "plan.json"
+        if not plan.is_file():
+            return []
+        plan = json.loads(plan.read_text())
+        heroes = [h.lower() for h in plan.get("heroes", [])]
+        waived = {w["check"] for w in info["waivers"] if w["round"] == info["round"] - 1}
+        open_subjects = []
+        for report in (old_dir / "reviews").glob("*.md"):
+            for verdict, check in DECISION.findall(report.read_text()):
+                if verdict != "KEEP" and check not in waived:
+                    open_subjects.append(check.split(":")[0].strip().lower().replace(" ", "_"))
+        if info.get("changed") and info["round"] - 1 == info.get("base"):
+            open_subjects.append("<reopened>")  # the shot changed since the last pass
+        if not open_subjects:
+            return []
+        shot_level_open = any(s not in heroes for s in open_subjects)
+        problems = []
+        for name in plan["files"]:
+            new, old = now_dir / "evidence" / name, old_dir / "evidence" / name
+            if Path(name).suffix.lower() not in MEDIA or not (new.is_file() and old.is_file()):
+                continue
+            owner = next((h for h in heroes if name.lower().startswith(h + "_")), None)
+            touched = (owner in open_subjects) if owner else shot_level_open
+            if touched and new.read_bytes() == old.read_bytes():
+                problems.append(f"Evidence copied unchanged from round {info['round'] - 1}: {name}. "
+                                "Capture it again after the fix.")
+        return problems
 
     def passed(self, stage, artist=""):
         problems, _ = self.check(stage)

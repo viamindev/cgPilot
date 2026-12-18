@@ -12,21 +12,22 @@ Brief → Layout → Models ─┬→ Lookdev ───────────�
 | Stage | Lead builds | Reviewed by |
 | --- | --- | --- |
 | Brief | Interview, references, which stages apply | Artist |
-| Layout | Camera, proxies, beats, element list | Reviewer, then artist |
-| Models | Sourced and modeled geometry, rough light, locked topology | Reviewer: completeness blind, then each hero model |
-| Lookdev | Materials and final light | Reviewer: light and materials separately |
-| Rig | Controls, joint limits, skin weights, range of motion | Anatomy Reviewer, or Reviewer for mechanical rigs |
-| Animation | Blocking to final motion against timed reference | Anatomy Reviewer and Reviewer |
-| Finish | Render, comp, edit, sound | Reviewer on matched frames |
-| Final review | The whole piece at delivery speed | Reviewer, Anatomy Reviewer, artist |
+| Layout | References, then camera, proxies, beats, element list | Reviewer: the reference, then the frame. Then artist |
+| Models | References per hero, then sourced and modeled geometry, rough light, locked topology | Reviewer: the reference, completeness blind, then each hero against its reference |
+| Lookdev | Material and light references, then materials and final light | Reviewer: the reference, then light and materials separately |
+| Rig | Sourced ranges and travel, then controls, joint limits, pivots, skin weights, range of motion | Motion Reviewer: the reference, then bodies and mechanisms |
+| Animation | Motion reference, then blocking to final motion | Motion Reviewer: the reference, then motion. Reviewer: framing |
+| Finish | Grade target and sound references, then render, comp, edit, sound | Reviewer: the reference, then matched frames |
+| Final review | The whole piece at delivery speed against the brief references | Reviewer, Motion Reviewer, artist |
 
 ## Every gate runs the same loop
 
-1. `stage.py plan` fixes the evidence list. Heroes get the same six angles and a wireframe whether they flatter the work or not, so the lead cannot pick only good views.
-2. Reviewers see the brief and evidence first and the build list only afterwards. They end with `KEEP`, `FIX` or `NEEDS EVIDENCE` lines that the script reads.
-3. The lead fixes up to three findings per round. After three rounds the artist decides: continue, accept waivers or reopen an earlier stage.
-4. The Gatekeeper audits the process: every planned file present, the right roles, a decision per hero, earlier findings rechecked, no work from a later stage. It returns `VERDICT | PASS` or `BLOCK`.
-5. `stage.py pass` refuses until evidence, decisions and the PASS verdict are all on disk. Brief, Layout and Final review also need the artist.
+1. [References come first](../skills/cgpilot/references/gates.md#references-first). The lead gathers real references for the stage and builds only after the reviewer keeps them. Every gate needs that `KEEP | reference` line.
+2. `stage.py plan` fixes the evidence list. Heroes get the same six angles and a wireframe whether they flatter the work or not, so the lead cannot pick only good views.
+3. Reviewers see the brief and evidence first and the build list only afterwards. They end with `KEEP`, `FIX` or `NEEDS EVIDENCE` lines that the script reads.
+4. The lead fixes up to three findings per round and recaptures. A file copied unchanged from the last round does not count as a recheck. After three rounds the artist decides: continue, accept waivers or reopen an earlier stage.
+5. The Gatekeeper audits the process: every planned file present, the right roles, a decision per hero, earlier findings rechecked, no work from a later stage. It returns `VERDICT | PASS` or `BLOCK`.
+6. `stage.py pass` refuses until evidence, decisions and the PASS verdict are all on disk. Brief, Layout and Final review also need the artist.
 
 A failed check in a later stage goes back to the stage that owns its cause. `stage.py reopen` marks every dependent stage stale, so a topology fix reopens Lookdev and Rig while a material fix leaves Rig and Animation valid. The skill's [gate reference](../skills/cgpilot/references/gates.md) lists every command.
 
@@ -42,7 +43,7 @@ Editing requires a working MCP connection to [Blender](../skills/cgpilot/referen
 | Layout | [Camera and light](../skills/cgpilot/references/cinematography.md), [reference matching](../skills/cgpilot/references/direction.md#match-the-camera), [shot count](../skills/cgpilot/references/sequence.md) |
 | Models | [Modeling for the shot](../skills/cgpilot/references/modeling.md), [asset source order](../skills/cgpilot/references/assets.md#source-order), [Scout](../skills/cgpilot/references/team.md#sourcing-assignment), [rights](../skills/cgpilot/references/rights.md) |
 | Lookdev | [Render quality](../skills/cgpilot/references/rendering.md), [beauty frames](../skills/cgpilot/references/review.md#shot-previews), [asset stills](../skills/cgpilot/references/review.md#standalone-asset-stills) |
-| Rig | [Joint limits](../skills/cgpilot/references/production.md#anatomy-and-joint-limits), [skin weights](../skills/cgpilot/references/production.md#skin-weights), [Anatomy Reviewer](../skills/cgpilot/references/team.md#anatomy-review) |
+| Rig | [Joint limits](../skills/cgpilot/references/production.md#anatomy-and-joint-limits), [mechanisms](../skills/cgpilot/references/production.md#mechanisms), [skin weights](../skills/cgpilot/references/production.md#skin-weights), [Motion Reviewer](../skills/cgpilot/references/team.md#motion-review) |
 | Animation | [Motion references](../skills/cgpilot/references/production.md#motion-references), [weight and inertia](../skills/cgpilot/references/production.md#weight-and-inertia), [contact](../skills/cgpilot/references/production.md#contact-that-survives-revisions) |
 | Finish | [Passes](../skills/cgpilot/references/rendering.md#passes), [EffectCraft](../skills/cgpilot/references/craft.md#effectcraft), [SoundCraft](../skills/cgpilot/references/craft.md#soundcraft), [shared review versions](../skills/cgpilot/references/review.md#one-version-per-shared-review) |
 
@@ -50,7 +51,7 @@ Blender saves and capture follow [its native workflow](../skills/cgpilot/referen
 
 ## Example: a Models gate
 
-A sedan turns into the Alder Creek Motel lot. Layout has passed. The lead enters Models, builds and plans the evidence:
+A sedan turns into the Alder Creek Motel lot. Layout has passed. The lead enters Models, gathers photos, drawings and dimensions of a 1967 sedan and the motel, has the Reviewer keep them, builds and plans the evidence:
 
 ```sh
 python3 scripts/stage.py enter "$ROOT" models
@@ -60,8 +61,8 @@ python3 scripts/stage.py plan "$ROOT" models --hero sedan motel --frames 1 48
 ```text
 Stages/models/
   r1/
-    evidence/   plan.json, camera_f0001.png, camera_f0048.png, manifest.json, elements.md,
-                sedan_front.png … sedan_three_quarter.png, sedan_wire.png, motel_*.png
+    evidence/   plan.json, reference.md, camera_f0001.png, camera_f0048.png, manifest.json, elements.md,
+                sedan_front.png … sedan_three_quarter.png, sedan_wire.png, motel_*.png, reference_compare.png
     reviews/    reviewer.md
   r2/
     evidence/   the same list, recaptured
@@ -72,6 +73,7 @@ Stages/models/
 The Reviewer sees the brief and the frames first, then the build list. Round 1 ends with:
 
 ```text
+KEEP | reference: 1967 sedan photos from four sides and motel facade
 KEEP | scene: every element from elements.md reads at delivery size
 KEEP | motel: silhouette, scale and roof overhang
 FIX | sedan: rear wheel floats 4 cm above the asphalt at f48
@@ -79,4 +81,4 @@ FIX | sedan: rear wheel floats 4 cm above the asphalt at f48
 
 `stage.py pass` refuses while the FIX is open. The lead lowers the wheel, runs `stage.py next-round`, recaptures and returns the same views to the same Reviewer. Round 2 ends with `KEEP | sedan: wheel contact at f1 and f48`.
 
-The Gatekeeper then reads the plan, the evidence, both rounds and `state.json`. It confirms that all 18 planned files exist, that both heroes have decisions, that the round 1 FIX was rechecked by the same role and that no final materials appear yet. It ends with `VERDICT | PASS`, and `stage.py pass "$ROOT" models` opens Lookdev and Rig.
+The Gatekeeper then reads the plan, the evidence, both rounds and `state.json`. It confirms that all 20 planned files exist, that both heroes have decisions, that the round 1 FIX was rechecked by the same role and that no final materials appear yet. It ends with `VERDICT | PASS`, and `stage.py pass "$ROOT" models` opens Lookdev and Rig.

@@ -7,9 +7,9 @@ Turn an idea or reference into an approved brief. Production stays closed until 
    - **Text, then references**: interview from the prompt, then [Scout finds look references](../references/team.md#look-references) for the artist to pick before Layout.
    - **Text only**: continue from the interview. Record in the brief that look and scale rest on assumptions.
 2. [Interview](../references/interview.md) from intent to detail. Skip known answers.
-3. For each reference, separate what must match from mood. Note landmarks, light, materials and motion worth matching.
+3. For each reference, separate what must match from mood. Note landmarks, light, materials and motion worth matching. Save the approved references in `References/`. Every later stage starts from them.
 4. Write the brief in the [project record](../assets/PROJECT.md#brief-and-decisions): intent, delivery, fixed choices, assumptions and open decisions.
-5. Decide which stages apply. Skip Rig when nothing deforms and Animation for stills with `stage.py skip "$ROOT" rig --reason "..."`.
+5. Decide which stages apply. Skip Rig when nothing deforms or articulates and Animation for stills with `stage.py skip "$ROOT" rig --reason "..."`.
 
 ## Gate · artist
 

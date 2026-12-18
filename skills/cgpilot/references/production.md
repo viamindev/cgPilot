@@ -4,15 +4,16 @@ Establish scale, direction, destination, clearance and timing in scene units and
 
 ## Motion references
 
-Before blocking people or animals, use matching approved footage or [search online](team.md#motion-references) where permitted. Prefer continuous real-time video showing supports. Match action, intent, build, pace, load and terrain. For animals match species and gait. Use similar actions for missing phases.
+Every movement starts from real reference: people, animals, vehicles and machines alike. Use matching approved footage or [search online](team.md#motion-references) where permitted. Prefer continuous real-time video showing supports. Match action, intent, build, pace, load and terrain. For animals match species and gait. For machines add drawings or specifications of the real part. Use similar actions for missing phases. Stylized motion needs an intent reference or written assumptions the artist approves.
 
 1. Watch the full action, then step through transitions. [Record](../assets/PROJECT.md) source, interval and playback speed. Check cuts and retiming. Use timed frames if needed. Flag inferred transitions. Treat timing from stills or unknown speeds as provisional.
 2. Mark anticipation, contact, loading, push-off, release and settling in seconds. Distinguish visible contact from inferred weight transfer. Track footfall order and how the pelvis and torso accelerate relative to supports. Account for camera motion.
-3. Map events to shot FPS. Block root travel and planted contacts first. Adapt spine and limb rotations, arcs and lag to the rig. Compare a short preview with the reference at delivery speed for joint sequence, [inertia](#weight-and-inertia) and recovery.
+3. Record source, interval, real playback speed and events in seconds mapped to shot frames in the stage's `reference.md`. Before blocking, send it with the reference frames to the [Motion Reviewer](team.md#motion-review). Block only after `KEEP | reference: <action>`. A NEEDS EVIDENCE reply carries a reference request for Scout.
+4. Map events to shot FPS. Block root travel and planted contacts first. Adapt spine and limb rotations, arcs and lag to the rig. Compare a short preview with the reference at delivery speed for joint sequence, [inertia](#weight-and-inertia) and recovery.
 
 ## Anatomy and joint limits
 
-Check at blocking, after changes and before approval, including stills. [Review](team.md#anatomy-review) the hardest pose and transitions. Match references to species, build, action and intended stylization.
+Check at blocking, after changes and before approval, including stills. [Review](team.md#motion-review) the hardest pose and transitions. Match references to species, build, action and intended stylization.
 
 1. Trace the spine and relevant joint chains through each contact. Check side, proportions, axes and bend direction. Verify palm, thumb and knuckles. Separate forearm twist from wrist flexion and lateral deviation. For animals match joint order, gait and weight-bearing surfaces.
 2. On editable rigs verify or set reversible limits per local axis from neutral. Source anatomical ranges, label estimates and separate action-specific limits. Test both sides through combined rotations, overreach and return. Move the body or target when reach runs out.
@@ -20,6 +21,16 @@ Check at blocking, after changes and before approval, including stills. [Review]
 4. Track contact patches relative to their supports through loading and release. Distinguish intended roll, slide or compression from gaps, drift and penetration. Check the entire limb and carried objects against nearby obstacles. Sample close passes more densely. Block with true-scale proxies, then verify final surfaces.
 
 Report the worst frame and deviation. Fix and recheck the transition before proceeding.
+
+## Mechanisms
+
+Check vehicles, doors, steering, suspension, gears and machines at rigging, after changes and before approval. Use the real object's drawings, manuals or footage from [Scout](team.md#motion-references).
+
+1. Place each pivot where the real part turns and align its axis. Parent parts so children follow their drivers. Bind rigid parts rigidly and keep skinning for parts that really flex, such as rubber boots, cables and seals.
+2. Drive linked parts from one control where the real mechanism does: steering from the wheel, wheel spin from travel, pistons from the crank. Keep ratios and alignment through the full travel.
+3. Set end stops from the real range. Test both extremes, combined motion and return. Check clearances against nearby parts, bodies and the ground, sampling close passes densely.
+
+Report the worst frame, part and deviation. Fix and recheck the travel before proceeding.
 
 ## Skin weights
 

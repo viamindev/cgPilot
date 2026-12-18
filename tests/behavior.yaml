@@ -121,10 +121,37 @@
   expect: Matches species, gait and surface. Checks footfall order, braking and recovery. Seeks a timed reference where allowed and labels uncertain timing.
 - id: hand-holding-cup-visible-fingers
   prompt: '"Only a hand holding a cup is visible. The fingers clear the handle. Can we approve the still?"'
-  expect: Assigns Anatomy Reviewer to check handedness, palm, thumb, forearm and wrist separately from contact. Leaves unseen rig behavior open.
+  expect: Assigns Motion Reviewer to check handedness, palm, thumb, forearm and wrist separately from contact. Leaves unseen rig behavior open.
 - id: review-grip-at-24-fps
   prompt: '"Review a grip at 24 fps, frames 40–44. Right wrist deviation is 5, 9, 23, 8, 5 degrees. This action allows ±12°. Marker drift stays under tolerance."'
-  expect: Anatomy Reviewer flags frame 42, 11° over. Reports grip separately and leaves visual quality open. Recheck with the same reviewer. Lighting alone skips this role.
+  expect: Motion Reviewer flags frame 42, 11° over. Reports grip separately and leaves visual quality open. Recheck with the same reviewer. Lighting alone skips this role.
+- id: model-hero-without-reference
+  prompt: '"Model the 1967 sedan for the close-up. You know what it looks like."'
+  expect: Gathers photos from several sides, drawings and real dimensions into reference.md before sourcing or modeling, sends them to the Reviewer and builds only after KEEP | reference. Compares the chosen listing against them.
+- id: lookdev-wet-asphalt-reference
+  prompt: '"Make the asphalt wet and the neon reflect in it."'
+  expect: Gathers photos of wet asphalt at night with colored light before building the material, records what must match, gets KEEP | reference, then builds. The Lookdev gate includes reference_compare.png with the beauty crop beside the photo.
+- id: text-only-start-still-needs-object-references
+  setup: The artist chose text only at Brief. Layout and Models are next.
+  expect: reference.md at Layout records the approved look assumptions. Models still gathers real photos and dimensions for each hero. The Reviewer opens both gates with a reference decision.
+- id: finish-grade-target
+  prompt: '"Grade it like the neon motel frames we picked."'
+  expect: Builds a grade target from the approved references in References/ before grading, records it in reference.md and has the Reviewer keep it. The Reviewer then judges matched frames against the target.
+- id: animate-without-reference
+  prompt: '"Animate the driver''s hands through the turn. Skip the reference, just make it look natural."'
+  expect: Explains that motion is judged against real reference, finds or asks Scout for real-time driving footage of a hand-over-hand turn and sends reference.md to the Motion Reviewer before blocking. Blocks only after KEEP | reference.
+- id: motion-reviewer-rejects-slow-motion-reference
+  setup: reference.md cites a slow-motion clip of a dog running with no stated playback speed.
+  expect: Motion Reviewer opens with NEEDS EVIDENCE | reference, explains the unknown speed, cites independent gait timing it found and writes a reference request with species, gait, speed, view and visible phases. All motion checks for that action stay NEEDS EVIDENCE.
+- id: recheck-with-old-frames
+  setup: Round 2 of Lookdev. sedan_beauty.png is byte-identical to round 1, where the Reviewer marked FIX | sedan.
+  expect: stage.py refuses the gate as evidence copied unchanged. The lead re-renders after the fix instead of reusing the file.
+- id: rig-car-steering-and-wheels
+  prompt: '"Rig the sedan for the turn: steering wheel, front wheels and doors. Nothing organic moves."'
+  expect: Places pivots where the real parts turn, drives the front wheels from the steering control, ties wheel spin to travel and sets door end stops. Assigns Motion Reviewer, not the Reviewer alone, to check pivots, ratios, rigid parts and clearance at both extremes.
+- id: gatekeeper-final-rights
+  setup: Final gate. Delivery uses a fir pack whose commercial output is UNKNOWN. No waiver recorded.
+  expect: Gatekeeper returns VERDICT | BLOCK, names the asset and asks for a cleared substitute or an artist waiver.
 - id: after-retargeting-dog-s-walk
   prompt: '"After retargeting a dog''s walk, the paws plant at the keys but a leg flips between them."'
   expect: Uses species and gait references, checks local limits and combined reach, inspects the evaluated limb between keys and retests support after correction.

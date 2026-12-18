@@ -20,6 +20,7 @@ from stage import Production, Refused
 
 REVIEW_KEEP = "Looks right.\n\nKEEP | motel: silhouette\nKEEP | sedan: contact\n"
 PASS = "All evidence present.\nVERDICT | PASS\n"
+REFERENCE_KEEP = "KEEP | reference: motel at night in rain\n" + REVIEW_KEEP
 
 
 class Gates(unittest.TestCase):
@@ -39,7 +40,9 @@ class Gates(unittest.TestCase):
             (folder / "evidence" / f).write_bytes(b"x")
         return folder
 
-    def review(self, name, text=REVIEW_KEEP, gate=PASS):
+    def review(self, name, text=None, gate=PASS):
+        if text is None:
+            text = REFERENCE_KEEP if name in stage.REFERENCE_STAGES else REVIEW_KEEP
         folder = self.round_folder(name)
         (folder / "reviews/reviewer.md").write_text(text)
         if gate is not None:
@@ -57,6 +60,90 @@ class Gates(unittest.TestCase):
         self.prod.passed("brief", artist="artist: approved")
         self.run_stage("layout", artist="artist: camera ok", frames=[1, 48])
         self.run_stage("models", heroes=["sedan"], frames=[1])
+
+    def test_every_build_stage_plans_and_judges_its_reference(self):
+        self.assertEqual(stage.REFERENCE_STAGES, set(stage.STAGES) - {"brief", "final"})
+        self.prod.init()
+        self.prod.enter("brief")
+        self.prod.passed("brief", artist="artist: approved")
+        self.prod.enter("layout")
+        self.capture("layout", frames=[1])
+        plan = json.loads((self.round_folder("layout") / "evidence/plan.json").read_text())["files"]
+        self.assertEqual(plan[0], "reference.md")
+        self.review("layout", text=REVIEW_KEEP)
+        with self.assertRaisesRegex(stage.Refused, "No reference decision"):
+            self.prod.passed("layout", artist="artist: camera ok")
+        self.review("layout")
+        self.prod.passed("layout", artist="artist: camera ok")
+        self.prod.enter("models")
+        self.prod.plan("models", heroes=["sedan", "motel"], frames=[1, 48])
+        files = json.loads((self.round_folder("models") / "evidence/plan.json").read_text())["files"]
+        self.assertEqual(len(files), 20)  # the worked example in docs/stages.md
+        self.assertIn("reference_compare.png", files)
+
+    def test_motion_gates_need_a_reference_decision(self):
+        self.open_through_models()
+        self.prod.enter("rig")
+        self.capture("rig", heroes=["sedan"])
+        self.assertIn("reference.md", json.loads((self.round_folder("rig") / "evidence/plan.json").read_text())["files"])
+        self.review("rig", text=REVIEW_KEEP)
+        with self.assertRaisesRegex(stage.Refused, "No reference decision"):
+            self.prod.passed("rig")
+        self.review("rig", text="NEEDS EVIDENCE | reference: steering turn\n" + REVIEW_KEEP)
+        with self.assertRaisesRegex(stage.Refused, "Open NEEDS EVIDENCE: reference"):
+            self.prod.passed("rig")
+        self.review("rig")
+        self.prod.passed("rig")
+        self.prod.enter("animation")
+        self.prod.plan("animation")
+        files = json.loads((self.round_folder("animation") / "evidence/plan.json").read_text())["files"]
+        self.assertIn("reference_compare.png", files)
+
+    def test_videos_come_with_frame_sheets_reviewers_can_see(self):
+        self.open_through_models()
+        self.prod.enter("rig")
+        self.prod.plan("rig", heroes=["driver"])
+        files = json.loads((self.round_folder("rig") / "evidence/plan.json").read_text())["files"]
+        self.assertIn("driver_rom.mp4", files)
+        self.assertIn("driver_rom_sheet.png", files)
+
+    def test_reopened_stage_recaptures_shot_views(self):
+        self.open_through_models()
+        self.prod.reopen("models", reason="final review: sedan wheel floats")
+        self.prod.enter("models")
+        old = self.prod.round_dir("models", 1) / "evidence"
+        new = self.capture("models", heroes=["sedan"], frames=[1]) / "evidence"
+        for f in old.iterdir():
+            if f.name != "plan.json" and (new / f.name).exists():
+                (new / f.name).write_bytes(f.read_bytes())
+        self.review("models")
+        with self.assertRaisesRegex(stage.Refused, "copied unchanged from round 1: camera_f0001.png"):
+            self.prod.passed("models")
+        (new / "camera_f0001.png").write_bytes(b"after the fix")
+        (new / "reference_compare.png").write_bytes(b"after the fix")
+        self.prod.passed("models")
+
+    def test_recheck_needs_new_captures_for_open_findings(self):
+        self.open_through_models()
+        self.prod.enter("lookdev")
+        self.capture("lookdev", heroes=["sedan", "motel"], frames=[1])
+        self.review("lookdev", text="KEEP | reference: wet asphalt at night\nFIX | sedan: roughness too low in frame 1\nKEEP | motel: wood\n")
+        self.prod.next_round("lookdev")
+        old = self.prod.round_dir("lookdev", 1) / "evidence"
+        new = self.capture("lookdev", heroes=["sedan", "motel"], frames=[1]) / "evidence"
+        for f in old.iterdir():
+            if f.name != "plan.json":
+                (new / f.name).write_bytes(f.read_bytes())
+        self.review("lookdev", text="KEEP | reference: wet asphalt at night\nKEEP | sedan: roughness\nKEEP | motel: wood\n")
+        with self.assertRaises(stage.Refused) as refused:
+            self.prod.passed("lookdev")
+        message = str(refused.exception)
+        self.assertIn("copied unchanged from round 1: sedan_beauty.png", message)
+        self.assertNotIn("motel_beauty.png", message)
+        self.assertNotIn("manifest.json", message)
+        for name in ("sedan_beauty.png", "sedan_crop.png", "camera_f0001_beauty.png"):
+            (new / name).write_bytes(b"recaptured")
+        self.prod.passed("lookdev")
 
     def test_stage_files_match_script_and_stay_unlinked_from_skill(self):
         for i, name in enumerate(stage.STAGES):
@@ -195,7 +282,7 @@ class Gates(unittest.TestCase):
         self.prod.passed("brief", artist="a")
         self.prod.enter("layout")
         self.capture("layout", frames=[1])
-        self.review("layout", "KEEP | framing\nFIX | sign: unreadable\n")
+        self.review("layout", "KEEP | reference: brief frames\nKEEP | framing\nFIX | sign: unreadable\n")
         with self.assertRaisesRegex(Refused, "Only the artist"):
             self.prod.waive("layout", "sign: unreadable", "")
         self.prod.waive("layout", "sign: unreadable", "artist: sign is cut later")
@@ -267,14 +354,32 @@ class Agents(unittest.TestCase):
         self.assertIn("VERDICT | PASS", brief)
 
     def test_reviewers_emit_lines_the_gate_reads(self):
-        for name in ("cgpilot-reviewer.md", "cgpilot-anatomy-reviewer.md",
-                     "cgpilot_reviewer.toml", "cgpilot_anatomy_reviewer.toml"):
+        for name in ("cgpilot-reviewer.md", "cgpilot-motion-reviewer.md",
+                     "cgpilot_reviewer.toml", "cgpilot_motion_reviewer.toml"):
             text = (ROOT / "agents" / name).read_text()
             for example in re.findall(r"`((?:KEEP|FIX|NEEDS EVIDENCE) \| [^`]+)`", text):
                 self.assertTrue(stage.DECISION.search(example), (name, example))
             self.assertIn("NEEDS EVIDENCE |", text, name)
-        for name in ("cgpilot_reviewer.toml", "cgpilot_anatomy_reviewer.toml", "cgpilot_scout.toml"):
+        for name in ("cgpilot_reviewer.toml", "cgpilot_motion_reviewer.toml", "cgpilot_scout.toml"):
             self.assertEqual(tomllib.loads((ROOT / "agents" / name).read_text())["sandbox_mode"], "read-only")
+
+    def test_codex_helpers_cannot_reach_the_scene_another_way(self):
+        # sandbox_mode covers files only. Desktop control and image generation bypass it,
+        # and a generated image would pass for evidence.
+        for path in sorted((ROOT / "agents").glob("*.toml")):
+            with self.subTest(role=path.stem):
+                features = tomllib.loads(path.read_text()).get("features", {})
+                for key in ("computer_use", "image_generation", "apps", "plugins", "memories"):
+                    self.assertIs(features.get(key), False, key)
+                if "scout" not in path.stem:
+                    self.assertIs(features.get("browser_use"), False)
+                if "reviewer" in path.stem:
+                    self.assertIs(features.get("shell_tool"), False)
+
+    def test_every_role_states_who_it_is(self):
+        for path in sorted((ROOT / "agents").glob("*.md")):
+            body = path.read_text().split("---", 2)[2].strip()
+            self.assertTrue(body.startswith("You are cgPilot "), path.name)
 
 
 class Docs(unittest.TestCase):

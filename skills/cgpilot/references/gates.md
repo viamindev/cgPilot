@@ -12,11 +12,31 @@ python3 scripts/stage.py enter "$ROOT" models      # prints the stage steps and 
 
 Read stage steps only from `enter`. It refuses while an earlier gate is open, which keeps later stages out of the current one.
 
+## References first
+
+Every build stage starts from real references and builds only after they hold. Keep reference files in `References/` and their [media rights](rights.md) separate from observation.
+
+1. **Gather** what the stage needs, starting from the approved brief references. Assign [Scout](team.md#sourcing-assignment) for gaps.
+2. **Record** `reference.md` in the round's evidence folder: each source, what it shows, what must match and what is only mood. For movement add the interval, real playback speed and events mapped to shot frames.
+3. **Check** before building. Send `reference.md` and the reference images to the stage's reviewer. Save the reply as `reviews/<role>-reference.md` and replace it on each recheck. Build only after `KEEP | reference: <subject>`. A NEEDS EVIDENCE reply names what to find.
+4. **Compare** at the gate. Models, Lookdev and Animation show the work beside its reference in `reference_compare.png`.
+
+| Stage | References before building | Checked by |
+| --- | --- | --- |
+| Layout | Approved look references, film frames or photos for camera height, lens, horizon and staging, real sizes of key elements | Reviewer |
+| Models | Per hero: photos from several sides, drawings and real dimensions, the evidence listings are compared with | Reviewer |
+| Lookdev | Photos of each hero material in similar light, light for the time of day, weather and practical sources | Reviewer |
+| Rig | Ranges, pivots and travel from anatomy sources, drawings, specifications or footage | Motion Reviewer |
+| Animation | Continuous real-time footage of each action, machines working | Motion Reviewer |
+| Finish | Grade target from the approved look references, atmosphere and glow references, recordings of the real sound sources | Reviewer |
+
+When the artist chose to start from text only, `reference.md` records the approved look assumptions instead of look references. Real objects, materials and motion still need real references.
+
 ## Run a gate
 
-1. **Evidence.** `stage.py plan "$ROOT" <stage> --hero ... --frames ...` writes the required file list to `Stages/<stage>/r<N>/evidence/plan.json`. Capture every listed file with the shot camera at delivery size. The list is fixed per stage, so every hero gets the same six angles whether it looks good from them or not.
+1. **Evidence.** `stage.py plan "$ROOT" <stage> --hero ... --frames ...` writes the required file list to `Stages/<stage>/r<N>/evidence/plan.json`. Capture every listed file with the shot camera at delivery size. The list is fixed per stage, so every hero gets the same six angles whether it looks good from them or not. Reviewers see stills, not video, so every video comes with `<name>_sheet.png`: frames at a fixed step with frame numbers burned in, denser around contacts. For example, `ffmpeg -i playblast_camera.mp4 -vf "select='not(mod(n,2))',scale=320:-1,tile=8x6" -frames:v 1 playblast_camera_sheet.png` from a playblast with the frame number in its metadata stamp.
 2. **Blind review.** Give each reviewer the brief, intent and the evidence folder before the build list or your conclusions. Share the list afterwards for per-item decisions. Send evidence, never your reasoning about it. Save each reply verbatim as `reviews/<role>.md` in the round folder.
-3. **Fix.** Each FIX or NEEDS EVIDENCE line stays open. Fix up to three per round, run `stage.py next-round "$ROOT" <stage>`, recapture and return the same views to the same reviewer.
+3. **Fix.** Each FIX or NEEDS EVIDENCE line stays open. Fix up to three per round, run `stage.py next-round "$ROOT" <stage>`, recapture and return the same views to the same reviewer. `stage.py` refuses media copied unchanged from the previous round for anything that round left open, and shot views copied unchanged into the first round after a reopen.
 4. **Audit.** When `stage.py check` shows no open decisions, give the Gatekeeper the stage name, round folder, stage steps and `Stages/state.json`. Save the reply verbatim as `gatekeeper.md`. A BLOCK lists what is missing. Fix it and audit again.
 5. **Pass.** `stage.py pass "$ROOT" <stage>` checks the evidence files, the decisions and the PASS verdict, then opens the next stages.
 
@@ -27,6 +47,8 @@ KEEP | motel facade: silhouette and scale
 FIX | sedan: rear wheel floats 4 cm above asphalt at f48
 NEEDS EVIDENCE | roof tiles: surface response without a beauty
 ```
+
+Every build stage's reviewer opens with a decision on the [reference](#references-first), such as `KEEP | reference: left hand releases the wheel`. Without one, `stage.py` refuses the gate.
 
 The Gatekeeper ends with `VERDICT | PASS` or `VERDICT | BLOCK`.
 

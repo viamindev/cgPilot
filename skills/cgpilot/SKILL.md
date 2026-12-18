@@ -23,17 +23,17 @@ A new piece starts at Brief, before any project folder exists. Unless images are
 | # | Stage | Passes when |
 | --- | --- | --- |
 | 0 | Brief | The artist approves the brief |
-| 1 | Layout | Camera, proxies and beats KEEP, artist approves the camera |
-| 2 | Models | Completeness and every hero model KEEP, topology locked |
-| 3 | Lookdev | Light and materials KEEP in the final renderer |
-| 4 | Rig | Deformation KEEP through range of motion |
-| 5 | Animation | Motion KEEP at delivery speed |
-| 6 | Finish | Outputs verified, render quality KEEP |
+| 1 | Layout | Reference, camera, proxies and beats KEEP, artist approves the camera |
+| 2 | Models | Reference, completeness and every hero model KEEP, topology locked |
+| 3 | Lookdev | Reference, light and materials KEEP in the final renderer |
+| 4 | Rig | Reference, deformation and articulation KEEP through range of motion |
+| 5 | Animation | Reference and motion KEEP at delivery speed |
+| 6 | Finish | Reference KEEP, outputs verified, render quality KEEP |
 | 7 | Final review | No open FIX, artist approval |
 
 Lookdev and Rig run side by side after Models. The brief decides which stages apply.
 
-Work only inside the active stage. `stage.py enter` prints its steps; read them there, one stage at a time. Every stage closes through [the gate](references/gates.md): fixed evidence, independent reviewers, a Gatekeeper audit and `stage.py pass`. A failed check returns to the [stage that owns its cause](references/gates.md#returns).
+Work only inside the active stage. `stage.py enter` prints its steps; read them there, one stage at a time. Every build stage starts from [real references](references/gates.md#references-first) and builds only after the reviewer keeps them. Every stage closes through [the gate](references/gates.md): fixed evidence, independent reviewers, a Gatekeeper audit and `stage.py pass`. A failed check returns to the [stage that owns its cause](references/gates.md#returns).
 
 ## Production rules
 

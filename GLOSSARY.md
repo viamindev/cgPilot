@@ -5,10 +5,11 @@ Terms used across the skill, agents and docs. One definition each.
 | Term | Meaning |
 | --- | --- |
 | Lead | The one agent that edits scenes, captures evidence, runs `stage.py` and talks to the artist. |
-| Helper | Any read-only subagent: Reviewer, Anatomy Reviewer, Gatekeeper or Scout. Helpers never edit, render or download. |
+| Helper | Any read-only subagent: Reviewer, Motion Reviewer, Gatekeeper or Scout. Helpers never edit, render or download. |
 | Artist | The person directing the work. Only the artist approves a brief, a camera or a delivery, waives a check or decides after three rounds. |
 | Stage | One step of production: Brief, Layout, Models, Lookdev, Rig, Animation, Finish, Final review. |
 | Gate | The check that closes a stage: fixed evidence, reviewer decisions, a Gatekeeper verdict and `stage.py pass`. |
+| Reference | Real photos, film frames, drawings, measurements, footage or recordings a stage builds from. Recorded in `reference.md` and kept by the reviewer before work starts. |
 | Round | One attempt at a gate, stored in `Stages/<stage>/r<N>/`. Three rounds without a pass go to the artist. |
 | Evidence plan | The file list `stage.py plan` writes for a round. Every listed file must exist before the gate can pass. |
 | Hero | A model that carries the shot. Heroes get six fixed angles and a wireframe at Models. |

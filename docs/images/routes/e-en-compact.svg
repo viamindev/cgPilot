@@ -22,7 +22,7 @@
 </defs>
 <rect width="100%" height="100%" fill="#f2ecdc"/>
 <g stroke-linejoin="round" stroke-linecap="round">
-<g aria-label="E  /  Rig, anatomy and motion" transform="translate(21.00 51) scale(0.034000)" fill="#24211d"><use xlink:href="#n45" x="0"/><use xlink:href="#n2f" x="905"/><use xlink:href="#n52" x="1559"/><use xlink:href="#n69" x="2144"/><use xlink:href="#n67" x="2408"/><use xlink:href="#n2c" x="2852"/><use xlink:href="#n61" x="3249"/><use xlink:href="#n6e" x="3710"/><use xlink:href="#n61" x="4206"/><use xlink:href="#n74" x="4667"/><use xlink:href="#n6f" x="4952"/><use xlink:href="#n6d" x="5358"/><use xlink:href="#n79" x="6094"/><use xlink:href="#n61" x="6701"/><use xlink:href="#n6e" x="7162"/><use xlink:href="#n64" x="7658"/><use xlink:href="#n6d" x="8290"/><use xlink:href="#n6f" x="9026"/><use xlink:href="#n74" x="9432"/><use xlink:href="#n69" x="9717"/><use xlink:href="#n6f" x="9981"/><use xlink:href="#n6e" x="10387"/></g>
+<g aria-label="E  /  Rig and motion" transform="translate(21.00 51) scale(0.034000)" fill="#24211d"><use xlink:href="#n45" x="0"/><use xlink:href="#n2f" x="905"/><use xlink:href="#n52" x="1559"/><use xlink:href="#n69" x="2144"/><use xlink:href="#n67" x="2408"/><use xlink:href="#n61" x="3021"/><use xlink:href="#n6e" x="3482"/><use xlink:href="#n64" x="3978"/><use xlink:href="#n6d" x="4610"/><use xlink:href="#n6f" x="5346"/><use xlink:href="#n74" x="5752"/><use xlink:href="#n69" x="6037"/><use xlink:href="#n6f" x="6301"/><use xlink:href="#n6e" x="6707"/></g>
 <text x="22" y="96" text-anchor="start" font-family="Golos Text,Helvetica Neue,Arial,sans-serif" font-weight="400" font-style="normal" font-size="20" fill="#24211d" textLength="356.0" lengthAdjust="spacingAndGlyphs">Condition → who acts → next junction</text>
 <path d="M21 120H499" fill="none" stroke="#24211d" stroke-width="1.6" />
 <g id="E1">
@@ -57,22 +57,22 @@
 <text x="86" y="496" text-anchor="start" font-family="Georgia,Times New Roman,serif" font-weight="400" font-style="italic" font-size="22" fill="#24211d" textLength="38.9" lengthAdjust="spacingAndGlyphs">Lead</text>
 <text x="86" y="528" text-anchor="start" font-family="Golos Text,Helvetica Neue,Arial,sans-serif" font-weight="600" font-style="normal" font-size="24" fill="#24211d" textLength="156.5" lengthAdjust="spacingAndGlyphs">What moves?</text>
 <path d="M43 538V698" fill="none" stroke="#24211d" stroke-width="1.85" />
-<g aria-label="Body or limb → Anatomy Reviewer → Joints, weights and support → E3">
+<g aria-label="Body or limb → Motion Reviewer → Joints, weights and support → E3">
 <path d="M43 592H80" fill="none" stroke="#24211d" stroke-width="1.9" marker-end="url(#go)"/>
 <ellipse cx="43" cy="592" rx="3.8" ry="3.8" stroke="#24211d" stroke-width="0" fill="#24211d"/>
 <text x="94" y="587" text-anchor="start" font-family="Golos Text,Helvetica Neue,Arial,sans-serif" font-weight="600" font-style="normal" font-size="20" fill="#24211d" textLength="121.1" lengthAdjust="spacingAndGlyphs">Body or limb</text>
 <path d="M265 580H290" fill="none" stroke="#24211d" stroke-width="1.9" marker-end="url(#go)"/>
-<text x="301" y="587" text-anchor="start" font-family="Georgia,Times New Roman,serif" font-weight="400" font-style="italic" font-size="22" fill="#24211d" textLength="137.0" lengthAdjust="spacingAndGlyphs">Anatomy Reviewer</text>
+<text x="301" y="587" text-anchor="start" font-family="Georgia,Times New Roman,serif" font-weight="400" font-style="italic" font-size="22" fill="#24211d" textLength="122.6" lengthAdjust="spacingAndGlyphs">Motion Reviewer</text>
 <text x="94" y="619" text-anchor="start" font-family="Golos Text,Helvetica Neue,Arial,sans-serif" font-weight="400" font-style="normal" font-size="21" fill="#24211d" textLength="281.8" lengthAdjust="spacingAndGlyphs">Joints, weights and support</text>
 <path d="M429 616H447" fill="none" stroke="#24211d" stroke-width="1.9" marker-end="url(#go)"/>
 <text x="477" y="623" text-anchor="middle" font-family="Golos Text,Helvetica Neue,Arial,sans-serif" font-weight="600" font-style="normal" font-size="21" fill="#24211d" textLength="25.7" lengthAdjust="spacingAndGlyphs">E3</text>
 </g>
-<g aria-label="Mechanism → Reviewer → Axes, limits and clearance → E3">
+<g aria-label="Mechanism → Motion Reviewer → Axes, limits and clearance → E3">
 <path d="M43 698H80" fill="none" stroke="#24211d" stroke-width="1.9" marker-end="url(#go)"/>
 <ellipse cx="43" cy="698" rx="3.8" ry="3.8" stroke="#24211d" stroke-width="0" fill="#24211d"/>
 <text x="94" y="693" text-anchor="start" font-family="Golos Text,Helvetica Neue,Arial,sans-serif" font-weight="600" font-style="normal" font-size="20" fill="#24211d" textLength="110.1" lengthAdjust="spacingAndGlyphs">Mechanism</text>
 <path d="M265 686H290" fill="none" stroke="#24211d" stroke-width="1.9" marker-end="url(#go)"/>
-<text x="301" y="693" text-anchor="start" font-family="Georgia,Times New Roman,serif" font-weight="400" font-style="italic" font-size="22" fill="#24211d" textLength="73.4" lengthAdjust="spacingAndGlyphs">Reviewer</text>
+<text x="301" y="693" text-anchor="start" font-family="Georgia,Times New Roman,serif" font-weight="400" font-style="italic" font-size="22" fill="#24211d" textLength="134.0" lengthAdjust="spacingAndGlyphs">Motion Reviewer</text>
 <text x="94" y="725" text-anchor="start" font-family="Golos Text,Helvetica Neue,Arial,sans-serif" font-weight="400" font-style="normal" font-size="21" fill="#24211d" textLength="265.0" lengthAdjust="spacingAndGlyphs">Axes, limits and clearance</text>
 <path d="M429 722H447" fill="none" stroke="#24211d" stroke-width="1.9" marker-end="url(#go)"/>
 <text x="477" y="729" text-anchor="middle" font-family="Golos Text,Helvetica Neue,Arial,sans-serif" font-weight="600" font-style="normal" font-size="21" fill="#24211d" textLength="25.7" lengthAdjust="spacingAndGlyphs">E3</text>
@@ -216,12 +216,12 @@
 <path d="M429 2372H447" fill="none" stroke="#b2301c" stroke-width="1.9" marker-end="url(#reject)" stroke-dasharray="6 6"/>
 <text x="477" y="2379" text-anchor="middle" font-family="Golos Text,Helvetica Neue,Arial,sans-serif" font-weight="600" font-style="normal" font-size="21" fill="#b2301c" textLength="25.6" lengthAdjust="spacingAndGlyphs">E5</text>
 </g>
-<g aria-label="Joint collapse → Anatomy Reviewer → Trace rig and deformation → G1">
+<g aria-label="Joint collapse → Motion Reviewer → Trace rig and deformation → G1">
 <path d="M43 2454H80" fill="none" stroke="#b2301c" stroke-width="1.9" marker-end="url(#reject)" stroke-dasharray="6 6"/>
 <ellipse cx="43" cy="2454" rx="3.8" ry="3.8" stroke="#b2301c" stroke-width="0" fill="#b2301c"/>
 <text x="94" y="2449" text-anchor="start" font-family="Golos Text,Helvetica Neue,Arial,sans-serif" font-weight="600" font-style="normal" font-size="20" fill="#b2301c" textLength="136.9" lengthAdjust="spacingAndGlyphs">Joint collapse</text>
 <path d="M265 2442H290" fill="none" stroke="#b2301c" stroke-width="1.9" marker-end="url(#reject)"/>
-<text x="301" y="2449" text-anchor="start" font-family="Georgia,Times New Roman,serif" font-weight="400" font-style="italic" font-size="22" fill="#24211d" textLength="137.0" lengthAdjust="spacingAndGlyphs">Anatomy Reviewer</text>
+<text x="301" y="2449" text-anchor="start" font-family="Georgia,Times New Roman,serif" font-weight="400" font-style="italic" font-size="22" fill="#24211d" textLength="122.6" lengthAdjust="spacingAndGlyphs">Motion Reviewer</text>
 <text x="94" y="2481" text-anchor="start" font-family="Golos Text,Helvetica Neue,Arial,sans-serif" font-weight="400" font-style="normal" font-size="21" fill="#24211d" textLength="260.6" lengthAdjust="spacingAndGlyphs">Trace rig and deformation</text>
 <path d="M429 2478H447" fill="none" stroke="#b2301c" stroke-width="1.9" marker-end="url(#reject)" stroke-dasharray="6 6"/>
 <text x="477" y="2485" text-anchor="middle" font-family="Golos Text,Helvetica Neue,Arial,sans-serif" font-weight="600" font-style="normal" font-size="21" fill="#b2301c" textLength="25.8" lengthAdjust="spacingAndGlyphs">G1</text>
