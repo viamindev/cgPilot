@@ -1,0 +1,97 @@
+# Install cgPilot
+
+[README](../README.md) · [Roles](#roles) · [Codex quick start](#quick-start-in-codex) · [Full setup](#full-setup-with-all-roles) · [Update](#update) · [Stages](stages.md)
+
+Requires macOS or Linux, Python 3.11+ and a Blender MCP connection for 3D work. [ArtCraft](https://getartcraft.dev/apps) apps handle comp, edit and sound. FFmpeg with libx264 and ffprobe encodes previews. [GitHub CLI](https://cli.github.com/) is needed only for optional journal sync.
+
+## Roles
+
+| Role | Codex | Claude Code |
+| --- | --- | --- |
+| Lead | `$cgpilot` · GPT-6.3 Astra with `persistent` effort (recommended) | `/cgpilot` · Opus, medium or high |
+| Model review | `cgpilot_reviewer` · Astra, medium | `cgpilot-reviewer` · Opus, low |
+| [Anatomy review](../skills/cgpilot/references/team.md#anatomy-review) | `cgpilot_anatomy_reviewer` · Astra, high | `cgpilot-anatomy-reviewer` · Opus, high |
+| Asset search | `cgpilot_scout` | `cgpilot-scout` · Sonnet, medium |
+| [Stage gate audit](../skills/cgpilot/references/team.md#gatekeeper) | `cgpilot_gatekeeper` · Astra, medium | `cgpilot-gatekeeper` · Sonnet, medium |
+
+The lead edits. The other roles read evidence and report. Choose one install method per client. See the [model guide](../skills/cgpilot/references/models.md) for session commands, task-specific settings and provider differences. No global model settings are changed.
+
+## Quick start in Codex
+
+Paste this into Codex with the [skill installer](https://learn.chatgpt.com/docs/build-skills) available. This installs the skill alone: planning, critique and solo production. [Stage gates](stages.md) need the Reviewer and Gatekeeper roles, so use the [full setup](#full-setup-with-all-roles) for production.
+
+```text
+$skill-installer install https://github.com/viamindev/cgPilot/tree/main/skills/cgpilot
+```
+
+## Full setup with all roles
+
+Clone once on macOS or Linux. Review the files, then use the sections for your clients. These commands assume fresh installs and default home paths. If a target already exists, preserve local edits and reconcile the existing installation first.
+
+```sh
+git clone https://github.com/viamindev/cgPilot.git "$HOME/developer/cgPilot"
+```
+
+**Codex** uses a [skill](https://learn.chatgpt.com/docs/build-skills) and three [custom agents](https://learn.chatgpt.com/docs/agent-configuration/subagents).
+
+```sh
+(
+  set -e
+  cd "$HOME/developer/cgPilot"
+  skill="$HOME/.agents/skills/cgpilot"
+  scout="$HOME/.codex/agents/cgpilot/cgpilot_scout.toml"
+  reviewer="$HOME/.codex/agents/cgpilot/cgpilot_reviewer.toml"
+  anatomy="$HOME/.codex/agents/cgpilot/cgpilot_anatomy_reviewer.toml"
+  gatekeeper="$HOME/.codex/agents/cgpilot/cgpilot_gatekeeper.toml"
+  for path in "$skill" "$HOME/.codex/skills/cgpilot" "$scout" "$reviewer" "$anatomy" "$gatekeeper" \
+      "$HOME/.codex/agents/cgpilot_scout.toml" "$HOME/.codex/agents/cgpilot_reviewer.toml" \
+      "$HOME/.codex/agents/cgpilot_anatomy_reviewer.toml"
+  do
+    if [ -e "$path" ] || [ -L "$path" ]; then
+      echo "Already installed at $path. Review your existing installation first."
+      exit 1
+    fi
+  done
+  mkdir -p "$HOME/.agents/skills" "$HOME/.codex/agents/cgpilot"
+  ln -s "$PWD/skills/cgpilot" "$skill"
+  ln -s "$PWD/agents/cgpilot_scout.toml" "$scout"
+  ln -s "$PWD/agents/cgpilot_reviewer.toml" "$reviewer"
+  ln -s "$PWD/agents/cgpilot_anatomy_reviewer.toml" "$anatomy"
+  ln -s "$PWD/agents/cgpilot_gatekeeper.toml" "$gatekeeper"
+)
+```
+
+**Claude Code** reads the same [skill](https://code.claude.com/docs/en/skills) with Markdown [subagents](https://code.claude.com/docs/en/sub-agents).
+
+```sh
+(
+  set -e
+  cd "$HOME/developer/cgPilot"
+  skill="$HOME/.claude/skills/cgpilot"
+  scout="$HOME/.claude/agents/cgpilot-scout.md"
+  reviewer="$HOME/.claude/agents/cgpilot-reviewer.md"
+  anatomy="$HOME/.claude/agents/cgpilot-anatomy-reviewer.md"
+  gatekeeper="$HOME/.claude/agents/cgpilot-gatekeeper.md"
+  for path in "$skill" "$scout" "$reviewer" "$anatomy" "$gatekeeper"
+  do
+    if [ -e "$path" ] || [ -L "$path" ]; then
+      echo "Already installed at $path. Review your existing installation first."
+      exit 1
+    fi
+  done
+  mkdir -p "$HOME/.claude/skills" "$HOME/.claude/agents"
+  ln -s "$PWD/skills/cgpilot" "$skill"
+  ln -s "$PWD/agents/cgpilot-scout.md" "$scout"
+  ln -s "$PWD/agents/cgpilot-reviewer.md" "$reviewer"
+  ln -s "$PWD/agents/cgpilot-anatomy-reviewer.md" "$anatomy"
+  ln -s "$PWD/agents/cgpilot-gatekeeper.md" "$gatekeeper"
+)
+```
+
+For an existing checkout, add only missing role links using the paths above. Where the host requires regular files, copy the corresponding profile and refresh the copy after updates.
+
+To try cgPilot for one Claude Code session without personal links, use `claude --plugin-dir "$HOME/developer/cgPilot"`. The [plugin name](https://code.claude.com/docs/en/plugins/manifest-reference) comes from the folder. With this checkout, use `/cgPilot:cgpilot`, `cgPilot:cgpilot-reviewer`, `cgPilot:cgpilot-anatomy-reviewer`, `cgPilot:cgpilot-gatekeeper` and `cgPilot:cgpilot-scout`.
+
+## Update
+
+Start a fresh session after installing. Both linked installations read from the same checkout. Review incoming changes and update with `git pull --ff-only`. To pin a reviewed revision in a clean checkout, use `git switch --detach <commit-sha>`. Switch back with `git switch main`.

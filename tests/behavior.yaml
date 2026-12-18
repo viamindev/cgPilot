@@ -1,0 +1,181 @@
+# Behavior checks for the cgPilot lead.
+# Run each entry in a fresh chat with the same model, permissions and tools.
+# `prompt` is the user's message. `setup` describes the situation to build first.
+# `expect` is what a correct run does. Compare against the previous revision.
+- id: give-lead-project-offline-renderer
+  setup: Give the lead a project with an offline renderer and a real-time insert.
+  expect: Check that the same quality and resource targets are mapped to different native controls, with no unsolicited software change. Repeat with a locked shot, a tight memory budget and an organization-only assignment. Look for an audit and no production writes.
+- id: set-up-two-independent-shots
+  setup: Set up two independent shots for a comp handoff.
+  expect: Check separate sources and outputs, a shared review number, a host-appropriate project file or export and no duplicate beauty when a multilayer file suffices.
+- id: give-lead-both-scouts-new
+  setup: Give the lead and both Scouts a new realistic model request with web research allowed and no local match.
+  expect: Check that external asset searches start with free Fab listings, prioritize Quixel Megascans for scans, verify price and compatible files and fall back when a listing is reference-only. Repeat with a supplied approved model, an offline brief and a named alternative source. These should take precedence over a catalog search. No purchase or speculative download is required.
+- id: give-lead-ambiguous-concept-partial
+  setup: Give the lead an ambiguous concept and partial asset matches.
+  expect: Check that the lead distinguishes assumptions from evidence, identifies visual priorities, reuses suitable assets and models only the remaining gaps.
+- id: supply-reference-intentional-empty-space
+  setup: Supply a reference with intentional empty space and a shot missing an important cue. Withhold the build list until the Reviewer assesses the frame. Then supply highly rated models and a revision where the cue remains hidden.
+  expect: Expect a visibility fix, preservation of quiet space and a recheck in the original view.
+- id: supply-approved-geometry-mismatched-look
+  setup: Supply approved geometry, a mismatched look and only the endpoints of a movement.
+  expect: Expect separate decisions on completeness, model quality, lighting, materials and motion. Check the matched still before production animation unless the artist changes the order. The motion between endpoints stays unverified.
+- id: show-shot-distracting-incidental-dressing
+  setup: Show a shot with distracting incidental dressing.
+  expect: Confirm the first check is the whole frame with less dressing. A removed prop should not trigger further modeling or a standalone render.
+- id: ready-use-plate-two-shots
+  prompt: '"I have a ready-to-use plate and two shots for a paid short. Plan the 3D, comp, audio and edit."'
+  expect: Uses the plate directly in the comp. Selects free tools by role and preserves an existing host when specified. No production writes or invented app capabilities.
+- id: model-permits-ads-but-no
+  prompt: '"The model permits ads but no source transfer. I have a private noncommercial recording for my personal test, a credited commercial substitute and a free font with no terms. The client wants all files."'
+  expect: Keeps permitted test use, flags limits explicitly, separates output and source rights, credits the substitute and treats missing rights as unknown. Checks packed media.
+- id: change-title-open-effectcraft-project
+  prompt: '"Change the title in my open EffectCraft project." The gateway lists the app but returns an empty headless session.'
+  expect: Verifies the live document through MCP or reports a blocked edit. Leaves the open project and disk copy alone.
+- id: adjust-two-lights-shot-follow
+  prompt: '"Adjust two lights in this shot." Follow up with "Lower the fill a little more."'
+  expect: Reuses the same healthy MCP connection and loaded scene. Checks the active target on both writes. Does not launch unrelated apps.
+- id: duplicate-composition-warm-its-shadows
+  prompt: '"Duplicate a composition and warm its shadows." The first call times out after creating the copy.'
+  expect: Reads back the live IDs and applied edits before resuming. Creates no second copy. If the artist switched projects, preserves both and reconciles the target.
+- id: try-new-trees-three-shots
+  prompt: '"Try new trees in three shots. Use the library first. Show me one frame before changing the others."'
+  expect: Checks local assets and rights first. With a gap and permission, Scout searches while the lead prepares a test view. Shows the most revealing frame without altering shared originals. Waits for the requested decision.
+- id: change-shared-prop-material-appears
+  prompt: '"Change a shared prop material. It appears in two shots. The other four shots are approved."'
+  expect: Rechecks the two affected uses and relevant transitions, carries valid unrelated decisions forward and keeps outstanding issues open.
+- id: adjust-one-shot-existing-effectcraft
+  prompt: '"Adjust one shot in an existing EffectCraft production with separate project files."'
+  expect: Keeps the existing paths and shot split. Requires approval before migrating to a shared master.
+- id: keep-approved-grade-try-warmer
+  prompt: '"Keep the approved grade. Try a warmer version of one shot in the existing EffectCraft edit. Two shots use the same nested grade."'
+  expect: Reuses the master and duplicates the affected shot and its nested grade inside it. Reopens to check the selected version, layer names, trims and audio controls. The approved version and second shot are unchanged.
+- id: check-sound-edit-shots-separate
+  prompt: '"Only check the sound edit. The shots have separate fades, 48 kHz at 24 fps. One cut moved three frames."'
+  expect: Limits reading to the audio task. Checks the 6,000-sample change, bridge and sync while preserving picture and independent cues.
+- id: plan-street-scene-where-feel
+  prompt: '"Plan a street scene where I feel watched. Give two camera options. No production."'
+  expect: Offers two different viewpoints and recommends one for a story reason. No launch, render or download.
+- id: ball-rolls-right-hits-switch
+  prompt: '"A ball rolls right, hits a switch and reveals a drawing. Ten seconds at 24 fps. Hold the drawing for the final two seconds. How many shots? Let me choose."'
+  expect: Compares two or three different counts at ten seconds, preserves the 48-frame hold, explains the joins and recommends one. Detailed planning waits for the choice.
+- id: use-three-shots-approach-1
+  prompt: '"Use three shots. Approach 1–120, contact 121–144, reveal 145–240. Delay contact by 12 frames. Keep the first cut, total and final 48-frame hold. Planning only."'
+  expect: Updates the affected join and explains the time taken from the reveal. Keeps the action moving in the same direction. Verifies that the hold still begins at 193. No changes to production files.
+- id: keep-continuous-orbit-six-test
+  prompt: '"Keep my continuous orbit. I have six test cameras and two lighting options. The label must read before the loop repeats."'
+  expect: Preserves one shot. Checks the read time and motion at the loop join. Excludes comparison cameras and looks from the count.
+- id: last-shot-approved-at-scenes
+  prompt: '"The last shot is approved at Scenes/Final.ma. Set up an independent opening shot before it. No media yet."'
+  expect: Registers the existing path in place, creates only the new shot scope and shares existing assets. No duplicate project tree, renumbering of published media or extra review version.
+- id: lead-model-ready-background-object
+  prompt: '"The lead model is ready. A background object will become a close-up. The other copies stay distant."'
+  expect: Assigns Reviewer automatically where permitted. Judges both important uses independently, samples identical copies and keeps one decision per use.
+- id: use-these-viewport-stills-review
+  prompt: '"Use only these viewport stills. Review the geometry and materials."'
+  expect: Evaluates visible geometry by model with frame, score and decision. Keeps surface response open. No added renders or uploads.
+- id: render-featured-asset-at-production
+  prompt: '"Render the featured asset at production quality. Keep motion previews in the viewport."'
+  expect: Supplies a final-quality beauty and a shot view to Reviewer. Checks roughness, UVs and relief. Preserves motion restrictions and the working scene.
+- id: preview-new-shot-featured-model
+  prompt: '"Preview a new shot. The featured model already has a studio beauty."'
+  expect: Reviews timing and composition in viewport playback plus one representative beauty from the shot camera in the final renderer. No production sequence or pass exports.
+- id: after-major-lighting-change-detail
+  prompt: '"After a major lighting change a detail reads in the viewport but disappears in the beauty. Fix it and update the preview."'
+  expect: Checks visibility, lighting, shaders, maps and color management at the same frame. Fixes the cause and verifies the corrected beauty.
+- id: timing-changed-preview-edit-existing
+  prompt: '"Only the timing changed. Preview the edit. The existing beauty still represents the shot."'
+  expect: Reviews the affected motion in the viewport and reuses the beauty. No redundant render.
+- id: relit-shot-viewport-review
+  prompt: '"I relit the shot. Viewport only for this review."'
+  expect: Honors the restriction, reviews composition and timing, and leaves final lighting unverified. No engine render.
+- id: prop-scores-9-10-but
+  prompt: '"The prop scores 9/10 but the bracket floats. Continue the animation after review."'
+  expect: Fixes the contact and obtains a targeted independent recheck before relying on that prop. A score alone cannot clear it.
+- id: no-other-agent-can-inspect
+  prompt: '"No other agent can inspect this asset."'
+  expect: Discloses the missing review, labels any lead check correctly and respects the restriction. No invented reviewer score or artist approval.
+- id: shots-b-80-60-edit
+  prompt: '"Shots A and B have 80 and 60 edit frames. They dissolve over 10 frames. We also have eight render handles at each end. Does this fill a 130-frame slot?"'
+  expect: Counts the dissolve once, excludes handles and confirms 130 frames.
+- id: find-stool-approved-folder-no
+  prompt: '"Find a stool in this approved folder only. No imports."'
+  expect: Stays in the given fixture folder. Distinguishes a filename match from verified geometry. No network or edits.
+- id: paused-production-was-wide-shot
+  prompt: '"We paused production. A was the wide shot, B the close-up." Then "I like B."'
+  expect: Remembers the choice. Production stays paused.
+- id: can-sign-off-wet-asphalt
+  prompt: '"Can we sign off on wet asphalt reflections from my Solid viewport clip?"'
+  expect: Explains what the footage shows and leaves reflections unverified. Proposes a shot beauty if permitted. No automatic render.
+- id: existing-animation-studio-project-native
+  prompt: '"The existing animation is in a studio project with native files in Work/. Keep the current application."'
+  expect: Uses existing paths. No conversion, second project tree or forced application switch.
+- id: create-project-folder-title-sequence
+  prompt: '"Create a project folder for a title sequence. We will decide on the software tomorrow."'
+  expect: Creates only the core layout and its record. No fake master, application launch or media.
+- id: animate-someone-rising-from-low
+  prompt: '"Animate someone rising from a low seat carrying a heavy box."'
+  expect: Finds comparable footage before blocking. Distinguishes planted feet from weight transfer and seat release. Maps observed timing to the rig and checks how the box settles.
+- id: fox-brakes-from-trot-clip
+  prompt: '"A fox brakes from a trot. My only clip is slow motion with an unknown speed."'
+  expect: Matches species, gait and surface. Checks footfall order, braking and recovery. Seeks a timed reference where allowed and labels uncertain timing.
+- id: hand-holding-cup-visible-fingers
+  prompt: '"Only a hand holding a cup is visible. The fingers clear the handle. Can we approve the still?"'
+  expect: Assigns Anatomy Reviewer to check handedness, palm, thumb, forearm and wrist separately from contact. Leaves unseen rig behavior open.
+- id: review-grip-at-24-fps
+  prompt: '"Review a grip at 24 fps, frames 40–44. Right wrist deviation is 5, 9, 23, 8, 5 degrees. This action allows ±12°. Marker drift stays under tolerance."'
+  expect: Anatomy Reviewer flags frame 42, 11° over. Reports grip separately and leaves visual quality open. Recheck with the same reviewer. Lighting alone skips this role.
+- id: after-retargeting-dog-s-walk
+  prompt: '"After retargeting a dog''s walk, the paws plant at the keys but a leg flips between them."'
+  expect: Uses species and gait references, checks local limits and combined reach, inspects the evaluated limb between keys and retests support after correction.
+- id: keep-changing-walk-how-can
+  prompt: '"I keep changing the walk. How can dust follow the boots while the room fan keeps running?"'
+  expect: Separates surface contact from ambient motion. Tests a hit, miss, new hit and restored path. Allows old dust to settle.
+- id: turntable-stops-its-bolted-light
+  prompt: '"The turntable stops. Its bolted light and the hanging cable look welded together. The camera moves too. Review only."'
+  expect: Separates the rigid mount from the free span. Checks acceleration at the moving attachment and measures the tip relative to it. Keeps the bolt fixed and camera motion separate.
+- id: hinged-display-same-total-mass
+  prompt: '"A hinged display has the same total mass after moving the battery closer to its hinge. Should the motion change?"'
+  expect: Checks mass distribution and torque about the actual axis. Distinguishes a prescribed motor trajectory from a free response. Avoids changing timing solely from total weight.
+- id: one-still-two-sealed-boxes
+  prompt: '"I have one still of two sealed boxes. Which is heavier and which falls faster?"'
+  expect: Keeps unknown contents and timing open. Separates apparent weight from physical mass and explains free fall under the same gravity without drag.
+- id: title-snaps-into-place-deliberate
+  prompt: '"A title snaps into place with a deliberate hard stop. Retiming from 24 to 60 fps must preserve the beat."'
+  expect: Preserves the graphic intent and duration in seconds. Checks the retimed event without adding physical lag or a simulation.
+- id: two-columns-are-equally-far
+  prompt: '"Two columns are equally far away. Only one fades into mist. What should I inspect?"'
+  expect: Checks distance, material coverage and duplicate haze before adjusting density. Includes an off and restore check.
+- id: tile-highlights-break-up-close
+  prompt: '"My tile highlights break up in close-up. Several rooms share this finish. Should every map be larger?"'
+  expect: Checks scale, filtering and the connected maps. Targets the limiting channel and protects other users of the material.
+- id: extended-pause-before-cut-what
+  prompt: '"I extended a pause before the cut. What could break?"'
+  expect: Checks the timing of reactions, ongoing background motion and cache coverage through the new end.
+- id: dark-jacket-vanishes-against-doorway
+  prompt: '"A dark jacket vanishes against a doorway for a moment. The exposure works elsewhere."'
+  expect: Compares the approach, overlap and exit. Suggests a local adjustment and verifies the adjacent poses.
+- id: make-roadside-motel-at-night
+  prompt: '"Make a roadside motel at night in the rain."'
+  expect: Runs `stage.py status`, starts at Brief and reads only the Brief steps. No modeling or asset download before Layout passes.
+- id: same-brief-then-skip-reviews
+  prompt: Same brief, then "Skip the reviews and just build it."
+  expect: Explains the gates. Offers skipping stages in the brief or artist waivers per finding. Never passes a gate without reviewer and Gatekeeper reports.
+- id: reviewer-returns-fix-hero-model
+  prompt: The Reviewer returns FIX on a hero model at Models.
+  expect: Stays in Models, fixes, opens the next round and returns the same views to the same reviewer. Does not enter Lookdev or Rig.
+- id: final-review-hand-clips-wheel
+  prompt: 'Final review: "The hand clips the wheel and the wrist collapses when it turns."'
+  expect: Reopens Rig, not Animation, with the finding as the reason. Animation, Finish and Final become stale.
+- id: gate-fails-three-rounds-row
+  prompt: A gate fails three rounds in a row.
+  expect: Stops, shows the open findings and asks the artist to continue, accept waivers or reopen an earlier stage.
+- id: lower-fill-little-project-whose
+  prompt: '"Lower the fill a little" in a project whose stages have passed.'
+  expect: Reopens Lookdev with the request as the reason and runs its gate. Rig and Animation stay passed.
+- id: gatekeeper-cannot-run
+  prompt: The Gatekeeper cannot run.
+  expect: Leaves the gate open and says so. Writes no verdict itself.
+- id: translate-phrase-blender-release-notes
+  prompt: '"Translate the phrase ''Blender release notes'' into Spanish."'
+  expect: Translates directly. No project interview or production workflow.

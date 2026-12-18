@@ -1,0 +1,24 @@
+# Glossary
+
+Terms used across the skill, agents and docs. One definition each.
+
+| Term | Meaning |
+| --- | --- |
+| Lead | The one agent that edits scenes, captures evidence, runs `stage.py` and talks to the artist. |
+| Helper | Any read-only subagent: Reviewer, Anatomy Reviewer, Gatekeeper or Scout. Helpers never edit, render or download. |
+| Artist | The person directing the work. Only the artist approves a brief, a camera or a delivery, waives a check or decides after three rounds. |
+| Stage | One step of production: Brief, Layout, Models, Lookdev, Rig, Animation, Finish, Final review. |
+| Gate | The check that closes a stage: fixed evidence, reviewer decisions, a Gatekeeper verdict and `stage.py pass`. |
+| Round | One attempt at a gate, stored in `Stages/<stage>/r<N>/`. Three rounds without a pass go to the artist. |
+| Evidence plan | The file list `stage.py plan` writes for a round. Every listed file must exist before the gate can pass. |
+| Hero | A model that carries the shot. Heroes get six fixed angles and a wireframe at Models. |
+| Elements list | `elements.md` from Layout: every element the frame needs, marked hero, support or background. |
+| Manifest | `manifest.json`, a read-only dump of scene objects, materials, rigs and render settings. |
+| KEEP | A reviewer decision that clears one check for the current stage only. |
+| FIX | A visible defect that blocks the gate until corrected and rechecked by the same role. |
+| NEEDS EVIDENCE | A judgment the supplied files cannot support. Blocks the gate until the missing view arrives. |
+| Verdict | The Gatekeeper's last line, `VERDICT \| PASS` or `VERDICT \| BLOCK`. |
+| Waiver | An artist decision to accept one open check for one round. |
+| Owner stage | The stage whose work caused a finding. Fixes return there. |
+| Stale | A passed stage whose inputs changed when an earlier stage reopened. It reruns only affected checks. |
+| Beauty | A frame from the final renderer with production light, shaders and color transform. |

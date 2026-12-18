@@ -239,6 +239,20 @@ class Manifest(unittest.TestCase):
 
 
 class Agents(unittest.TestCase):
+    def test_every_role_matches_across_clients(self):
+        agents = ROOT / "agents"
+        tomls = sorted(agents.glob("*.toml"))
+        self.assertEqual(len(tomls), len(list(agents.glob("*.md"))))
+        for toml in tomls:
+            with self.subTest(role=toml.stem):
+                codex = tomllib.loads(toml.read_text())
+                _, header, brief = (agents / (toml.stem.replace("_", "-") + ".md")).read_text().split("---", 2)
+                claude = yaml.safe_load(header)
+                self.assertEqual(codex["name"], toml.stem)
+                self.assertEqual(claude["name"], toml.stem.replace("_", "-"))
+                self.assertEqual(codex["description"], claude["description"])
+                self.assertEqual(codex["developer_instructions"].strip(), brief.strip())
+
     def test_gatekeeper_profiles_match_and_stay_read_only(self):
         agents = ROOT / "agents"
         codex = tomllib.loads((agents / "cgpilot_gatekeeper.toml").read_text())
@@ -259,6 +273,37 @@ class Agents(unittest.TestCase):
             self.assertIn("NEEDS EVIDENCE |", text, name)
         for name in ("cgpilot_reviewer.toml", "cgpilot_anatomy_reviewer.toml", "cgpilot_scout.toml"):
             self.assertEqual(tomllib.loads((ROOT / "agents" / name).read_text())["sandbox_mode"], "read-only")
+
+
+class Docs(unittest.TestCase):
+    def test_behavior_checks_are_well_formed(self):
+        entries = yaml.safe_load((ROOT / "tests/behavior.yaml").read_text())
+        ids = [e["id"] for e in entries]
+        self.assertEqual(len(ids), len(set(ids)))
+        for e in entries:
+            with self.subTest(id=e["id"]):
+                self.assertTrue(e.get("prompt") or e.get("setup"))
+                self.assertTrue(e["expect"].strip())
+
+    def test_relative_anchors_exist(self):
+        def slugs(doc):
+            found = set()
+            for title in re.findall(r"^#+ (.+)$", doc.read_text(), re.M):
+                found.add(re.sub(r"[^\w\- ]", "", title.strip().lower()).replace(" ", "-"))
+            return found
+        for doc in ROOT.rglob("*.md"):
+            if ".git" in doc.parts:
+                continue
+            text = doc.read_text()
+            links = re.findall(r"\]\(([^ )]*)#([^ )]+)\)", text) + re.findall(r'href="([^"#]*)#([^"]+)"', text)
+            for target, anchor in links:
+                if target.startswith("http"):
+                    continue
+                path = (doc.parent / target).resolve() if target else doc
+                if path.suffix != ".md":
+                    continue
+                with self.subTest(doc=str(doc.relative_to(ROOT)), link=f"{target}#{anchor}"):
+                    self.assertIn(anchor, slugs(path))
 
 
 if __name__ == "__main__":
