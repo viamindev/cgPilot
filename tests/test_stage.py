@@ -252,6 +252,8 @@ class Agents(unittest.TestCase):
                 self.assertEqual(claude["name"], toml.stem.replace("_", "-"))
                 self.assertEqual(codex["description"], claude["description"])
                 self.assertEqual(codex["developer_instructions"].strip(), brief.strip())
+                self.assertTrue(codex["model"] and codex["model_reasoning_effort"])
+                self.assertTrue(claude["model"] and claude["effort"])
 
     def test_gatekeeper_profiles_match_and_stay_read_only(self):
         agents = ROOT / "agents"

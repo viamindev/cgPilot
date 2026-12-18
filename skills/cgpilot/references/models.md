@@ -6,9 +6,9 @@ Use available models and keep the user's selection. These are starting points. C
 | --- | --- | --- |
 | Lead | GPT-6.3 Astra, `persistent` if available, otherwise `high` | Opus, medium or high |
 | Difficult unresolved comparison | Keep `persistent` if available. Otherwise try `xhigh` or `max`. | Opus, high or xhigh if available |
-| Independent Reviewer | Astra, medium | Opus, low |
+| Independent Reviewer | Astra, medium | Opus, medium |
 | [Anatomy Reviewer](team.md#anatomy-review) | GPT-6.3 Astra, high | Opus, high |
-| Scout | Inherit, or Sol medium if authorized | Sonnet, medium |
+| Scout | Astra, medium | Sonnet, medium |
 | [Gatekeeper](team.md#gatekeeper) | GPT-6.3 Astra, medium | Sonnet, medium |
 
 ## Reviewer settings

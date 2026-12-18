@@ -9,9 +9,9 @@ Requires macOS or Linux, Python 3.11+ and a Blender MCP connection for 3D work. 
 | Role | Codex | Claude Code |
 | --- | --- | --- |
 | Lead | `$cgpilot` · GPT-6.3 Astra with `persistent` effort (recommended) | `/cgpilot` · Opus, medium or high |
-| Model review | `cgpilot_reviewer` · Astra, medium | `cgpilot-reviewer` · Opus, low |
+| Model review | `cgpilot_reviewer` · Astra, medium | `cgpilot-reviewer` · Opus, medium |
 | [Anatomy review](../skills/cgpilot/references/team.md#anatomy-review) | `cgpilot_anatomy_reviewer` · Astra, high | `cgpilot-anatomy-reviewer` · Opus, high |
-| Asset search | `cgpilot_scout` | `cgpilot-scout` · Sonnet, medium |
+| Asset search | `cgpilot_scout` · Astra, medium | `cgpilot-scout` · Sonnet, medium |
 | [Stage gate audit](../skills/cgpilot/references/team.md#gatekeeper) | `cgpilot_gatekeeper` · Astra, medium | `cgpilot-gatekeeper` · Sonnet, medium |
 
 The lead edits. The other roles read evidence and report. Choose one install method per client. See the [model guide](../skills/cgpilot/references/models.md) for session commands, task-specific settings and provider differences. No global model settings are changed.
