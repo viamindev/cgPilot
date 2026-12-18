@@ -16,9 +16,9 @@ Use Codex `cgpilot_reviewer` or Claude Code `cgpilot-reviewer` with the [reviewe
 
 ## Anatomy review
 
-Assign Codex `cgpilot_anatomy_reviewer` or Claude Code `cgpilot-anatomy-reviewer` for significant human or animal [poses and motion](production.md#anatomy-and-joint-limits), including isolated limbs. Recheck affected actions after rig, contact, timing or pose changes. Skip this role when only lighting or materials change. For pose-only work this is the independent review.
+Assign Codex `cgpilot_anatomy_reviewer` or Claude Code `cgpilot-anatomy-reviewer` for human or animal [skinning](production.md#skin-weights) and significant [poses and motion](production.md#anatomy-and-joint-limits), including isolated limbs. Recheck affected actions after rig, contact, timing or pose changes. Skip this role when only lighting or materials change. For pose-only work this is the independent review.
 
-Batch by action. Supply observed reference events and timestamps, shot and alternate views, critical frames with FPS, evaluated local angles, limits and contacts when available. Report pose, motion and measured limits separately. Use [review decisions](review.md#independent-model-review). The lead fixes defects and returns the interval to the same specialist before dependent work.
+Batch by action. Supply observed reference events and timestamps, shot and alternate views, critical frames with FPS, evaluated local angles, limits and contacts when available. For skinning, pair close-ups with weight maps or vertex samples for the affected bones and corrective masks. Report deformation separately from pose, motion and measured limits. Use [review decisions](review.md#independent-model-review). The lead fixes defects and returns the interval to the same specialist before dependent work.
 
 ## Missing reviewers
 
