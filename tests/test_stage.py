@@ -1,0 +1,265 @@
+"""Stage gates run offline on temporary project roots."""
+import json
+import re
+import sys
+import tempfile
+import tomllib
+import unittest
+from pathlib import Path
+from types import SimpleNamespace
+
+import yaml
+
+ROOT = Path(__file__).resolve().parents[1]
+SKILL = ROOT / "skills" / "cgpilot"
+sys.path.insert(0, str(SKILL / "scripts"))
+
+import manifest
+import stage
+from stage import Production, Refused
+
+REVIEW_KEEP = "Looks right.\n\nKEEP | motel: silhouette\nKEEP | sedan: contact\n"
+PASS = "All evidence present.\nVERDICT | PASS\n"
+
+
+class Gates(unittest.TestCase):
+    def setUp(self):
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.prod = Production(folder.name)
+
+    def round_folder(self, name):
+        info = self.prod.load()["stages"][name]
+        return self.prod.round_dir(name, info["round"])
+
+    def capture(self, name, **plan):
+        self.prod.plan(name, **plan)
+        folder = self.round_folder(name)
+        for f in json.loads((folder / "evidence/plan.json").read_text())["files"]:
+            (folder / "evidence" / f).write_bytes(b"x")
+        return folder
+
+    def review(self, name, text=REVIEW_KEEP, gate=PASS):
+        folder = self.round_folder(name)
+        (folder / "reviews/reviewer.md").write_text(text)
+        if gate is not None:
+            (folder / "gatekeeper.md").write_text(gate)
+
+    def run_stage(self, name, artist="", **plan):
+        self.prod.enter(name)
+        self.capture(name, **plan)
+        self.review(name)
+        return self.prod.passed(name, artist=artist)
+
+    def open_through_models(self):
+        self.prod.init()
+        self.prod.enter("brief")
+        self.prod.passed("brief", artist="artist: approved")
+        self.run_stage("layout", artist="artist: camera ok", frames=[1, 48])
+        self.run_stage("models", heroes=["sedan"], frames=[1])
+
+    def test_stage_files_match_script_and_stay_unlinked_from_skill(self):
+        for i, name in enumerate(stage.STAGES):
+            self.assertTrue((SKILL / "stages" / f"{i}-{name}.md").is_file(), name)
+        self.assertNotIn("stages/", (SKILL / "SKILL.md").read_text())
+
+    def test_enter_refuses_before_earlier_gates(self):
+        self.prod.init()
+        with self.assertRaisesRegex(Refused, "Pass brief"):
+            self.prod.enter("layout")
+        self.prod.enter("brief")
+        with self.assertRaisesRegex(Refused, "Pass models"):
+            self.prod.enter("lookdev")
+
+    def test_enter_prints_only_its_own_stage(self):
+        self.prod.init()
+        text = self.prod.enter("brief")
+        self.assertIn("Stage 0", text)
+        self.assertNotIn("Stage 1", text)
+
+    def test_artist_gates_need_the_artist(self):
+        self.prod.init()
+        self.prod.enter("brief")
+        with self.assertRaisesRegex(Refused, "artist"):
+            self.prod.passed("brief")
+        self.prod.passed("brief", artist="artist: yes")
+        self.prod.enter("layout")
+        self.capture("layout", frames=[1])
+        self.review("layout")
+        with self.assertRaisesRegex(Refused, "artist"):
+            self.prod.passed("layout")
+
+    def test_pass_needs_evidence_decisions_and_gatekeeper(self):
+        self.prod.init()
+        self.prod.enter("brief")
+        self.prod.passed("brief", artist="a")
+        self.prod.enter("layout")
+        with self.assertRaisesRegex(Refused, "No evidence plan"):
+            self.prod.passed("layout", artist="a")
+        self.prod.plan("layout", frames=[1, 48])
+        problems, _ = self.prod.check("layout")
+        self.assertIn("Missing evidence: camera_f0048.png", problems)
+        self.assertIn("No reviewer decisions in reviews/*.md.", problems)
+        self.assertIn("No gatekeeper verdict in gatekeeper.md.", problems)
+
+    def test_open_findings_and_block_refuse(self):
+        self.prod.init()
+        self.prod.enter("brief")
+        self.prod.passed("brief", artist="a")
+        self.prod.enter("layout")
+        self.capture("layout", frames=[1])
+        self.review("layout", "FIX | sedan: floats at f48\nNEEDS EVIDENCE | roof: no beauty\n",
+                    "VERDICT | PASS\nlater\nVERDICT | BLOCK\n")
+        problems, decisions = self.prod.check("layout")
+        self.assertEqual([d[0] for d in decisions], ["FIX", "NEEDS EVIDENCE"])
+        self.assertIn("Gatekeeper verdict is BLOCK.", problems)
+        self.assertTrue(any("Open FIX: sedan" in p for p in problems))
+
+    def test_models_plan_fixes_six_angles_and_wire_per_hero(self):
+        self.prod.init()
+        self.prod.enter("brief")
+        self.prod.passed("brief", artist="a")
+        self.run_stage("layout", artist="a", frames=[1])
+        self.prod.enter("models")
+        self.prod.plan("models", heroes=["sedan", "motel"], frames=[12])
+        files = json.loads((self.round_folder("models") / "evidence/plan.json").read_text())["files"]
+        for hero in ("sedan", "motel"):
+            for view in stage.VIEWS + ("wire",):
+                self.assertIn(f"{hero}_{view}.png", files)
+        self.assertIn("manifest.json", files)
+
+    def test_lookdev_and_rig_open_together_and_animation_waits_for_rig(self):
+        self.open_through_models()
+        status = self.prod.status()
+        self.assertIn("can enter: lookdev, rig", status)
+        with self.assertRaisesRegex(Refused, "Pass rig"):
+            self.prod.enter("animation")
+
+    def test_skipped_rig_lets_animation_follow_models(self):
+        self.prod.init(skip=["rig"], reason="rigid props only")
+        self.prod.enter("brief")
+        self.prod.passed("brief", artist="a")
+        self.run_stage("layout", artist="a", frames=[1])
+        with self.assertRaisesRegex(Refused, "Pass models"):
+            self.prod.enter("animation")
+        self.run_stage("models", frames=[1])
+        self.prod.enter("animation")
+
+    def test_required_stages_cannot_be_skipped(self):
+        with self.assertRaisesRegex(Refused, "Cannot skip"):
+            self.prod.init(skip=["layout"], reason="x")
+        with self.assertRaisesRegex(Refused, "reason"):
+            self.prod.init(skip=["rig"])
+
+    def test_reopen_marks_dependents_stale(self):
+        self.open_through_models()
+        self.run_stage("lookdev", frames=[1])
+        self.run_stage("rig", heroes=["driver"])
+        out = self.prod.reopen("models", "wheel arch topology owned by Models")
+        self.assertIn("Stale: lookdev, rig", out)
+        state = self.prod.load()["stages"]
+        self.assertEqual(state["layout"]["status"], "passed")
+        self.assertEqual(state["models"]["status"], "stale")
+        with self.assertRaisesRegex(Refused, "Pass models"):
+            self.prod.enter("rig")
+        self.prod.enter("models")
+        self.assertEqual(self.prod.load()["stages"]["models"]["round"], 2)
+
+    def test_lookdev_reopen_leaves_rig_valid(self):
+        self.open_through_models()
+        self.run_stage("lookdev", frames=[1])
+        self.run_stage("rig", heroes=["driver"])
+        self.prod.reopen("lookdev", "roughness too low")
+        self.assertEqual(self.prod.load()["stages"]["rig"]["status"], "passed")
+
+    def test_three_rounds_escalate_to_artist(self):
+        self.prod.init()
+        self.prod.enter("brief")
+        self.prod.passed("brief", artist="a")
+        self.prod.enter("layout")
+        self.prod.next_round("layout")
+        self.prod.next_round("layout")
+        with self.assertRaisesRegex(Refused, "Ask the artist"):
+            self.prod.next_round("layout")
+        self.assertEqual(self.prod.load()["stages"]["layout"]["status"], "escalated")
+        with self.assertRaisesRegex(Refused, "artist decision"):
+            self.prod.enter("layout")
+        with self.assertRaisesRegex(Refused, "artist"):
+            self.prod.decide("layout", "", "continue")
+        self.prod.decide("layout", "artist: one more try", "continue")
+        self.prod.next_round("layout")
+
+    def test_only_the_artist_waives_and_waivers_clear_the_named_check(self):
+        self.prod.init()
+        self.prod.enter("brief")
+        self.prod.passed("brief", artist="a")
+        self.prod.enter("layout")
+        self.capture("layout", frames=[1])
+        self.review("layout", "KEEP | framing\nFIX | sign: unreadable\n")
+        with self.assertRaisesRegex(Refused, "Only the artist"):
+            self.prod.waive("layout", "sign: unreadable", "")
+        self.prod.waive("layout", "sign: unreadable", "artist: sign is cut later")
+        self.prod.passed("layout", artist="a")
+
+    def test_cli_exit_codes(self):
+        with tempfile.TemporaryDirectory() as root:
+            self.assertEqual(stage.main(["init", root]), 0)
+            self.assertEqual(stage.main(["enter", root, "models"]), 1)
+            self.assertEqual(stage.main(["status", root]), 0)
+
+
+class Manifest(unittest.TestCase):
+    def test_reads_scene_without_writes(self):
+        mat = SimpleNamespace(name="Paint")
+        mesh = SimpleNamespace(vertices=[0] * 8, polygons=[0] * 6, uv_layers=[0])
+        cube = SimpleNamespace(
+            name="Sedan", type="MESH", hide_render=False, users_collection=[SimpleNamespace(name="Cars")],
+            dimensions=(4.5, 1.8, 1.4), material_slots=[SimpleNamespace(material=mat), SimpleNamespace(material=None)],
+            modifiers=[SimpleNamespace(type="SUBSURF", name="Smooth")], parent=None, animation_data=None,
+            data=mesh, vertex_groups=[])
+        bone = SimpleNamespace(constraints=[SimpleNamespace(type="LIMIT_ROTATION")])
+        rig = SimpleNamespace(
+            name="Driver_rig", type="ARMATURE", hide_render=True, users_collection=[], dimensions=(1, 1, 2),
+            material_slots=[], modifiers=[], parent=None,
+            animation_data=SimpleNamespace(action=SimpleNamespace(name="Steer")),
+            data=SimpleNamespace(bones=[0, 0]), pose=SimpleNamespace(bones=[bone, SimpleNamespace(constraints=[])]))
+        scene = SimpleNamespace(
+            name="SH010", objects=[cube, rig], camera=SimpleNamespace(name="CAM"), frame_start=1, frame_end=96,
+            render=SimpleNamespace(engine="CYCLES", resolution_x=1920, resolution_y=1080,
+                                   resolution_percentage=100, fps=24, fps_base=1.0),
+            view_settings=SimpleNamespace(view_transform="AgX"))
+        data = manifest.scene_manifest(scene)
+        self.assertEqual(data["fps"], 24)
+        sedan, driver = data["objects"]
+        self.assertEqual(sedan["materials"], ["Paint"])
+        self.assertEqual(sedan["mesh"], {"vertices": 8, "faces": 6, "uv_layers": 1})
+        self.assertEqual(driver["limited_bones"], 1)
+        self.assertEqual(driver["action"], "Steer")
+        json.dumps(data)
+
+
+class Agents(unittest.TestCase):
+    def test_gatekeeper_profiles_match_and_stay_read_only(self):
+        agents = ROOT / "agents"
+        codex = tomllib.loads((agents / "cgpilot_gatekeeper.toml").read_text())
+        _, header, brief = (agents / "cgpilot-gatekeeper.md").read_text().split("---", 2)
+        claude = yaml.safe_load(header)
+        self.assertEqual(codex["sandbox_mode"], "read-only")
+        self.assertEqual(codex["description"], claude["description"])
+        self.assertEqual(codex["developer_instructions"].strip(), brief.strip())
+        self.assertLessEqual({t.strip() for t in claude["tools"].split(",")}, {"Read", "Glob", "Grep"})
+        self.assertIn("VERDICT | PASS", brief)
+
+    def test_reviewers_emit_lines_the_gate_reads(self):
+        for name in ("cgpilot-reviewer.md", "cgpilot-anatomy-reviewer.md",
+                     "cgpilot_reviewer.toml", "cgpilot_anatomy_reviewer.toml"):
+            text = (ROOT / "agents" / name).read_text()
+            for example in re.findall(r"`((?:KEEP|FIX|NEEDS EVIDENCE) \| [^`]+)`", text):
+                self.assertTrue(stage.DECISION.search(example), (name, example))
+            self.assertIn("NEEDS EVIDENCE |", text, name)
+        for name in ("cgpilot_reviewer.toml", "cgpilot_anatomy_reviewer.toml", "cgpilot_scout.toml"):
+            self.assertEqual(tomllib.loads((ROOT / "agents" / name).read_text())["sandbox_mode"], "read-only")
+
+
+if __name__ == "__main__":
+    unittest.main()

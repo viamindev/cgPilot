@@ -8,6 +8,10 @@ Keep this record local. Use root-relative paths. Link existing registers and omi
 
 Intent, delivery, fixed choices, exclusions, assumptions, resource limits and pending approvals.
 
+## Stages
+
+`Stages/state.json` holds stage status, rounds, waivers and history. Run `scripts/stage.py status` instead of copying it here. Record artist decisions behind waivers and escalations below.
+
 ## Sequence and working paths
 
 Record FPS, units, color, frame convention, total duration, locks and the final hold or loop. Keep stable IDs in edit order. For EffectCraft, record the active edit and each shot’s project path and composition version.

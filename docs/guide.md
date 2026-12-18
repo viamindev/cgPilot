@@ -1,6 +1,6 @@
 # cgPilot production guide
 
-[README](../README.md) · [Install](#install) · [Workflow](#workflow) · [Projects](#new-projects) · [Privacy](#memory-and-privacy) · [Assets](#assets) · [Licenses](#tools-and-licenses)
+[README](../README.md) · [Install](#install) · [Stages](#stages-and-subagents) · [Workflow](#workflow) · [Projects](#new-projects) · [Privacy](#memory-and-privacy) · [Assets](#assets) · [Licenses](#tools-and-licenses)
 
 ## Agents
 
@@ -10,6 +10,7 @@
 | Model review | `cgpilot_reviewer` · Astra, medium | `cgpilot-reviewer` · Opus, low |
 | [Anatomy review](../skills/cgpilot/references/team.md#anatomy-review) | `cgpilot_anatomy_reviewer` · Astra, high | `cgpilot-anatomy-reviewer` · Opus, high |
 | Asset search | `cgpilot_scout` | `cgpilot-scout` · Sonnet, medium |
+| [Stage gate audit](../skills/cgpilot/references/team.md#gatekeeper) | `cgpilot_gatekeeper` · Astra, medium | `cgpilot-gatekeeper` · Sonnet, medium |
 
 Choose one install method per client. See the [model guide](../skills/cgpilot/references/models.md) for session commands, task-specific settings and provider differences. No global model settings are changed.
 
@@ -23,7 +24,7 @@ Paste this into Codex with the [skill installer](https://learn.chatgpt.com/docs/
 $skill-installer install https://github.com/viamindev/cgPilot/tree/main/skills/cgpilot
 ```
 
-### From a checkout with all three roles
+### From a checkout with all four roles
 
 Clone once on macOS or Linux. Review the files, then use the sections for your clients. These commands assume fresh installs and default home paths. If a target already exists, preserve local edits and reconcile the existing installation first.
 
@@ -41,7 +42,8 @@ git clone https://github.com/viamindev/cgPilot.git "$HOME/developer/cgPilot"
   scout="$HOME/.codex/agents/cgpilot/cgpilot_scout.toml"
   reviewer="$HOME/.codex/agents/cgpilot/cgpilot_reviewer.toml"
   anatomy="$HOME/.codex/agents/cgpilot/cgpilot_anatomy_reviewer.toml"
-  for path in "$skill" "$HOME/.codex/skills/cgpilot" "$scout" "$reviewer" "$anatomy" \
+  gatekeeper="$HOME/.codex/agents/cgpilot/cgpilot_gatekeeper.toml"
+  for path in "$skill" "$HOME/.codex/skills/cgpilot" "$scout" "$reviewer" "$anatomy" "$gatekeeper" \
       "$HOME/.codex/agents/cgpilot_scout.toml" "$HOME/.codex/agents/cgpilot_reviewer.toml" \
       "$HOME/.codex/agents/cgpilot_anatomy_reviewer.toml"
   do
@@ -55,6 +57,7 @@ git clone https://github.com/viamindev/cgPilot.git "$HOME/developer/cgPilot"
   ln -s "$PWD/agents/cgpilot_scout.toml" "$scout"
   ln -s "$PWD/agents/cgpilot_reviewer.toml" "$reviewer"
   ln -s "$PWD/agents/cgpilot_anatomy_reviewer.toml" "$anatomy"
+  ln -s "$PWD/agents/cgpilot_gatekeeper.toml" "$gatekeeper"
 )
 ```
 
@@ -68,7 +71,8 @@ git clone https://github.com/viamindev/cgPilot.git "$HOME/developer/cgPilot"
   scout="$HOME/.claude/agents/cgpilot-scout.md"
   reviewer="$HOME/.claude/agents/cgpilot-reviewer.md"
   anatomy="$HOME/.claude/agents/cgpilot-anatomy-reviewer.md"
-  for path in "$skill" "$scout" "$reviewer" "$anatomy"
+  gatekeeper="$HOME/.claude/agents/cgpilot-gatekeeper.md"
+  for path in "$skill" "$scout" "$reviewer" "$anatomy" "$gatekeeper"
   do
     if [ -e "$path" ] || [ -L "$path" ]; then
       echo "Already installed at $path. Review your existing installation first."
@@ -80,14 +84,47 @@ git clone https://github.com/viamindev/cgPilot.git "$HOME/developer/cgPilot"
   ln -s "$PWD/agents/cgpilot-scout.md" "$scout"
   ln -s "$PWD/agents/cgpilot-reviewer.md" "$reviewer"
   ln -s "$PWD/agents/cgpilot-anatomy-reviewer.md" "$anatomy"
+  ln -s "$PWD/agents/cgpilot-gatekeeper.md" "$gatekeeper"
 )
 ```
 
 For an existing checkout, add only missing role links using the paths above. Where the host requires regular files, copy the corresponding profile and refresh the copy after updates.
 
-To try cgPilot for one Claude Code session without personal links, use `claude --plugin-dir "$HOME/developer/cgPilot"`. The [plugin name](https://code.claude.com/docs/en/plugins/manifest-reference) comes from the folder. With this checkout, use `/cgPilot:cgpilot`, `cgPilot:cgpilot-reviewer`, `cgPilot:cgpilot-anatomy-reviewer` and `cgPilot:cgpilot-scout`.
+To try cgPilot for one Claude Code session without personal links, use `claude --plugin-dir "$HOME/developer/cgPilot"`. The [plugin name](https://code.claude.com/docs/en/plugins/manifest-reference) comes from the folder. With this checkout, use `/cgPilot:cgpilot`, `cgPilot:cgpilot-reviewer`, `cgPilot:cgpilot-anatomy-reviewer`, `cgPilot:cgpilot-gatekeeper` and `cgPilot:cgpilot-scout`.
 
 Start a fresh session. Both linked installations read from the same checkout. Review incoming changes and update with `git pull --ff-only`. To pin a reviewed revision in a clean checkout, use `git switch --detach <commit-sha>`. Switch back with `git switch main`.
+
+## Stages and subagents
+
+The lead runs production as eight gated stages and edits alone. Helpers never touch the scene. Each stage closes only when independent helpers have judged the evidence and [stage.py](../skills/cgpilot/scripts/stage.py) accepts the gate.
+
+```text
+Brief → Layout → Models ─┬→ Lookdev ──────────────┐
+                         └→ Rig → Animation → Finish → Final review
+```
+
+| Stage | Lead builds | Reviewed by |
+| --- | --- | --- |
+| Brief | Interview, references, which stages apply | Artist |
+| Layout | Camera, proxies, beats, element list | Reviewer, then artist |
+| Models | Sourced and modeled geometry, rough light, locked topology | Reviewer: completeness blind, then each hero model |
+| Lookdev | Materials and final light | Reviewer: light and materials separately |
+| Rig | Controls, joint limits, skin weights, range of motion | Anatomy Reviewer, or Reviewer for mechanical rigs |
+| Animation | Blocking to final motion against timed reference | Anatomy Reviewer and Reviewer |
+| Finish | Render, comp, edit, sound | Reviewer on matched frames |
+| Final review | The whole piece at delivery speed | Reviewer, Anatomy Reviewer, artist |
+
+Every gate runs the same loop:
+
+1. `stage.py plan` fixes the evidence list. Heroes get the same six angles and a wireframe whether they flatter the work or not, so the lead cannot pick only good views.
+2. Reviewers see the brief and evidence first and the build list only afterwards. They end with `KEEP`, `FIX` or `NEEDS EVIDENCE` lines that the script reads.
+3. The lead fixes up to three findings per round. After three rounds the artist decides: continue, accept waivers or reopen an earlier stage.
+4. The Gatekeeper audits the process: every planned file present, the right roles, a decision per hero, earlier findings rechecked, no work from a later stage. It returns `VERDICT | PASS` or `BLOCK`.
+5. `stage.py pass` refuses until evidence, decisions and the PASS verdict are all on disk. Brief, Layout and Final review also need the artist.
+
+A failed check in a later stage goes back to the stage that owns its cause. `stage.py reopen` marks every dependent stage stale, so a topology fix reopens Lookdev and Rig while a material fix leaves Rig and Animation valid. See [stage gates](../skills/cgpilot/references/gates.md) for the commands.
+
+Codex and Claude Code run the same stages. Codex uses the `.toml` roles with a read-only sandbox. Claude Code uses the `.md` roles limited to reading files. In both, the lead captures evidence through Blender MCP and helpers read the saved files. The helpers judge only what the files show, so a missing view becomes `NEEDS EVIDENCE` rather than a guess.
 
 ## Workflow
 

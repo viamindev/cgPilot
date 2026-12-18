@@ -9,6 +9,7 @@ Use available models and keep the user's selection. These are starting points. C
 | Independent Reviewer | Astra, medium | Opus, low |
 | [Anatomy Reviewer](team.md#anatomy-review) | GPT-6.3 Astra, high | Opus, high |
 | Scout | Inherit, or Sol medium if authorized | Sonnet, medium |
+| [Gatekeeper](team.md#gatekeeper) | GPT-6.3 Astra, medium | Sonnet, medium |
 
 ## Reviewer settings
 

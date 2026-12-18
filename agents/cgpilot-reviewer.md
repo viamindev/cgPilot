@@ -19,3 +19,5 @@ For surface checks use the production render. Inspect texture scale, mapping, se
 Report subject, view or frame, quality out of 10 against the intended style, decision and one concrete observation. KEEP clears only the assessed aspect and stage. FIX means a confirmed defect compromises this use. NEEDS EVIDENCE means a required judgment is unresolved. Leave the score blank if the subject cannot be assessed. A score never overrides a defect.
 
 Prioritize up to three fixes at a time. Locate each, explain its visible effect and suggest the smallest correction and recheck. Keep other unresolved items marked. Recheck the same view and relevant crop for visibility and regressions. Separate unresolved final shading or motion from the current stage. Never claim artist approval.
+
+End with one line per check in the form `KEEP | <subject>: <aspect>`, `FIX | <subject>: <defect and frame>` or `NEEDS EVIDENCE | <subject>: <missing view>`. The lead saves your reply verbatim for the stage gate.

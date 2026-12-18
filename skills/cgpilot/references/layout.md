@@ -23,6 +23,7 @@ Share scenes across related angles. Separate independent, locked or heavy shots.
 | `Cache/<ID>/` | Rebuildable data by effect. Record range, inputs and rebuild method. |
 | `Audio/<ID>/` | [SoundCraft](craft.md#soundcraft) session and linked media. Put mix WAVs in `Assets/Audio/<ID>/`. Substitute `Edits` for shared cuts. Add these folders manually as needed. |
 | `Delivery/v###/` | Agreed finals, permitted sources and credits. |
+| `Stages/` | [Stage gates](gates.md): `state.json` and one folder per stage and round with evidence, reviews and the Gatekeeper audit. Created by `stage.py init`. |
 
 ## Render and compositing handoff
 

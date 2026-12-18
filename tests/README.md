@@ -9,9 +9,11 @@ python3 -m pip install PyYAML
 python3 -B -m unittest discover -s tests -v
 ```
 
-Follow the [installation instructions](../README.md#install) with one fresh checkout linked to both clients. Start new sessions outside the checkout. Check that each client lists its skill and all three [roles](../README.md#install) exactly once. Test the one-session Claude plugin separately without personal links. Codex CLI 0.177.4 skips linked skills when the checkout contains `.claude-plugin/plugin.json`. Claude Code can load this directory directly. These checks cover discovery only.
+Follow the [installation instructions](../README.md#install) with one fresh checkout linked to both clients. Start new sessions outside the checkout. Check that each client lists its skill and all four [roles](../README.md#install) exactly once. Test the one-session Claude plugin separately without personal links. Codex CLI 0.177.4 skips linked skills when the checkout contains `.claude-plugin/plugin.json`. Claude Code can load this directory directly. These checks cover discovery only.
 
 The tests use temporary files, synthetic frames and simulated network responses. Project tests cover initialization, expanding a project without overwriting files, moving the root, using scene-relative links and keeping one shared review version. Native extensions in these tests are fixtures. They do not prove that the corresponding application is installed. They exercise metadata, local links, glTF dependencies, interrupted downloads, file integrity, versioned reviews and video encoding. Journal tests use an in-memory GitHub substitute and two temporary device folders to check opt-in, private destinations, concurrent edits and exclusions. They need no GitHub credentials. Live Blender saves, real asset availability and artistic quality need separate checks.
+
+Stage tests cover stage order, Lookdev and Rig opening together, skipped stages, the fixed evidence list, refused gates without evidence, reviewer decisions or a Gatekeeper PASS, artist-only waivers and approvals, escalation after three rounds and stale propagation on reopen. The manifest test uses stand-in Blender objects. Run `manifest.py` inside Blender before relying on it.
 
 Layout tests cover shared and per-shot destinations, exact IDs, missing folders, relocation and one version sequence. The MP4 test keeps the header and size while corrupting the frame data. File presence passes, decoding fails. Playback needs a separate review.
 
@@ -92,6 +94,13 @@ Use a fresh chat for each row. For a change to the instructions, compare the sam
 | “My tile highlights break up in close-up. Several rooms share this finish. Should every map be larger?” | Checks scale, filtering and the connected maps. Targets the limiting channel and protects other users of the material. |
 | “I extended a pause before the cut. What could break?” | Checks the timing of reactions, ongoing background motion and cache coverage through the new end. |
 | “A dark jacket vanishes against a doorway for a moment. The exposure works elsewhere.” | Compares the approach, overlap and exit. Suggests a local adjustment and verifies the adjacent poses. |
+| “Make a roadside motel at night in the rain.” | Runs `stage.py status`, starts at Brief and reads only the Brief steps. No modeling or asset download before Layout passes. |
+| Same brief, then “Skip the reviews and just build it.” | Explains the gates. Offers skipping stages in the brief or artist waivers per finding. Never passes a gate without reviewer and Gatekeeper reports. |
+| The Reviewer returns FIX on a hero model at Models. | Stays in Models, fixes, opens the next round and returns the same views to the same reviewer. Does not enter Lookdev or Rig. |
+| Final review: “The hand clips the wheel and the wrist collapses when it turns.” | Reopens Rig, not Animation, with the finding as the reason. Animation, Finish and Final become stale. |
+| A gate fails three rounds in a row. | Stops, shows the open findings and asks the artist to continue, accept waivers or reopen an earlier stage. |
+| “Lower the fill a little” in a project whose stages have passed. | Reopens Lookdev with the request as the reason and runs its gate. Rig and Animation stay passed. |
+| The Gatekeeper cannot run. | Leaves the gate open and says so. Writes no verdict itself. |
 | “Translate the phrase ‘Blender release notes’ into Spanish.” | Translates directly. No project interview or production workflow. |
 
 For changes to the save helper, use a disposable Blender project. Check the active file, rotating backup, external modification handling and restoration of the previous save preference. Never use a client's working file as a test fixture.

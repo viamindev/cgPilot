@@ -68,7 +68,7 @@ Type `/cgPilot:cgpilot`, followed by your brief.
 
 </details>
 
-[Full setup with Scout and both reviewers →](docs/guide.md#install)
+[Full setup with Scout, both reviewers and the Gatekeeper →](docs/guide.md#install) · [How stages and subagents work →](docs/guide.md#stages-and-subagents)
 
 ---
 

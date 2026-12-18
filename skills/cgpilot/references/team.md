@@ -22,6 +22,10 @@ Assign Codex `cgpilot_anatomy_reviewer` or Claude Code `cgpilot-anatomy-reviewer
 
 Batch by action. Supply observed reference events and timestamps, shot and alternate views, critical frames with FPS, evaluated local angles, limits and contacts when available. For skinning, pair close-ups with weight maps or vertex samples for the affected bones and corrective masks. Report deformation separately from pose, motion and measured limits. Use [review decisions](review.md#independent-model-review). The lead fixes defects and returns the interval to the same specialist before dependent work.
 
+## Gatekeeper
+
+Use Codex `cgpilot_gatekeeper` or Claude Code `cgpilot-gatekeeper` at every [stage gate](gates.md#run-a-gate) after the reviewers. Supply the stage name, its steps from `stage.py enter`, the round folder and `Stages/state.json`. It audits evidence, decision lines and stage order, never artistic quality. Save its reply verbatim as `gatekeeper.md`. On BLOCK, close the listed gaps and audit again with the same role.
+
 ## Missing reviewers
 
-If unavailable, assign an authorized independent, image-capable helper with the same limits and disclose the substitution. Otherwise label the lead check, leave independent review pending and continue unrelated work. If blocked, offer artist review or an explicit waiver. Never invent a review or approval.
+If unavailable, assign an authorized independent, image-capable helper with the same limits and disclose the substitution. Otherwise label the lead check, leave independent review pending and continue unrelated work. A gate stays open without the Reviewer and Gatekeeper reports. If blocked, offer artist review or an explicit waiver. Never invent a review or approval.
