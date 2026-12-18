@@ -2,7 +2,7 @@
 name: cgpilot
 license: MIT
 metadata:
-  version: "0.3.2"
+  version: "0.3.3"
 description: "Plan, build or review CG shots and sequences in Blender and ArtCraft through gated stages: brief, layout, models, lookdev, rig, animation, finish. Use for 3D scenes, PBR sourcing, camera and lighting, skin weights, rendering, compositing, motion graphics, picture-led sound design and asset clearance."
 ---
 
@@ -43,4 +43,4 @@ Preserve chosen hosts and files. Free, open-source defaults — [Blender](refere
 
 One lead edits via MCP. [Reuse sessions and batch commands](references/method.md#mcp-sessions-and-batches). Verify project and target before writing. Reconnect [Craft](references/craft.md#mcp-connection) or Blender on failure. Report blocked edits.
 
-Helpers stay read-only within their [roles](references/team.md). Prefer free, commercially cleared assets and [check rights](references/rights.md) per asset. [Try one representative frame](references/method.md#first-check) before wider changes. [Deliver](references/handoff.md#delivery) verified outputs, paths, assumptions and unresolved issues.
+Helpers stay read-only within their [roles](references/team.md). Download free, commercially cleared assets yourself and [check rights](references/rights.md) per asset. Ask before purchases, sign-ins and paid generation. [Try one representative frame](references/method.md#first-check) before wider changes. [Deliver](references/handoff.md#delivery) verified outputs, paths, assumptions and unresolved issues.

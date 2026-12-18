@@ -3,7 +3,7 @@
 Fill the layout with real geometry. Light only enough to read form.
 
 1. [References first](../references/gates.md#references-first): for each hero, photos from several sides, drawings and real dimensions. Compare every listing and model against them.
-2. Follow [modeling for the shot](../references/modeling.md). Source models and PBR before modeling gaps. Clear [rights](../references/rights.md) per asset.
+2. [Source](../references/assets.md#source-order) models and PBR, clear [rights](../references/rights.md) per asset and download the free choices yourself. Model only the gaps, following [modeling for the shot](../references/modeling.md).
 3. Spend detail by importance from `elements.md` and the closest view.
 4. Use a neutral rough light rig that reveals silhouette and contact. Final light belongs to Lookdev.
 5. For anything that deforms, finish clean deforming topology. Topology locks at this gate.

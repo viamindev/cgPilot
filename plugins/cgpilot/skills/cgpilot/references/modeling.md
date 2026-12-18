@@ -8,7 +8,7 @@ Read the [composition](direction.md#match-the-camera) from foreground to backgro
 
 ## Build and verify
 
-1. [Source models and PBR](assets.md#source-order) first. Reuse suitable assets or parts, [inspect the source](assets.md#import-and-validate) and model only remaining gaps. Account for unfinished placeholders before approval.
+1. [Source and download models and PBR](assets.md#source-order) first. Reuse suitable assets or parts, [inspect the source](assets.md#import-and-validate) and model only remaining gaps. Account for unfinished placeholders before approval.
 2. **Form.** Use a single neutral color in Solid or an equivalent view with readable shadows. Check composition, silhouette and negative space in the full frame. Inspect uncertain areas from another angle and up close. Honor requested approval points before shading.
 3. **Fit.** Check actual support and alignment on the evaluated surfaces. Look for unintended gaps, intersections and duplicate or disconnected geometry. Inspect hidden sides where needed. Measure ambiguous clearances relative to scale. For motion, check the entire path between key poses.
 4. **Repeat and finish.** Verify [one representative use](method.md#first-check) before propagating changes. Recheck affected neighbors and instances. Return the same view and detail crop for [independent review](review.md#independent-model-review), then confirm the whole frame. Stop refining once required checks pass, no fit defects remain and further detail would not affect the intended views or motion.

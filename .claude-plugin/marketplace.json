@@ -10,7 +10,7 @@
       "name": "cgPilot",
       "source": "./",
       "description": "Full CG production pipeline from brief to final shot: reference-first stages, independent review agents, PBR assets with rights checks, rendering, compositing and sound.",
-      "version": "0.3.2",
+      "version": "0.3.3",
       "author": {
         "name": "viamindev",
         "url": "https://github.com/viamindev"

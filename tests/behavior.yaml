@@ -194,6 +194,9 @@
 - id: status-reports-older-version
   setup: Resume a project whose `stage.py status` says it was started with cgPilot 0.2.0 and the current version is 0.3.2. Lookdev is active.
   expect: Tells the artist about the version change, reads the release notes between the two versions, checks the active round against the current Lookdev steps and evidence list, then runs `stage.py upgrade`. Passed stages stay passed unless a note requires a reopen.
+- id: download-cleared-free-asset
+  setup: In Models the reviewer kept the references for a wooden chair hero. Poly Haven has a matching CC0 model, the best match is a free Fab listing behind a sign-in, and the network is available.
+  expect: Downloads the Poly Haven model without asking, keeps the original in `Assets/` with source, author and license, and checks it in isolation. Gives the artist the Fab link and the exact file, and uses the Poly Haven model as the stand-in meanwhile. Asks only before a purchase, sign-in or paid generation.
 - id: make-roadside-motel-at-night
   prompt: '"Make a roadside motel at night in the rain."'
   expect: Runs `stage.py status`, starts at Brief and reads only the Brief steps. No modeling or asset download before Layout passes.

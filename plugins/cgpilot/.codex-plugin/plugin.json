@@ -1,6 +1,6 @@
 {
   "name": "cgpilot",
-  "version": "0.3.2",
+  "version": "0.3.3",
   "description": "Full CG production pipeline from brief to final shot: reference-first stages, independent review, PBR assets with rights checks, rendering, compositing and sound.",
   "author": {
     "name": "viamindev",
