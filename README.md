@@ -237,22 +237,22 @@ Follow the code at the end of each arrow. For example, a missing highlight at fi
 
 macOS or Linux, Python 3.11+, Blender connected through MCP.
 
-**Claude Code** · all roles in one session
-
-```sh
-git clone https://github.com/viamindev/cgPilot.git "$HOME/developer/cgPilot"
-claude --plugin-dir "$HOME/developer/cgPilot"
-```
-
-Type `/cgPilot:cgpilot` and your brief.
-
-**Codex** · planning and critique
+**Claude Code** · skill and all four roles, version 2.1.275 or later
 
 ```text
-$skill-installer install https://github.com/viamindev/cgPilot/tree/main/skills/cgpilot
+/plugin install cgPilot --marketplace viamindev/cgPilot
 ```
 
-Type `$cgpilot` and your brief. Stage gates need the [full setup](docs/install.md#full-setup-with-all-roles).
+Start a new session and type `/cgPilot:cgpilot` with your brief.
+
+**Codex** · skill
+
+```sh
+codex plugin marketplace add viamindev/cgPilot
+codex plugin add cgpilot@cgpilot
+```
+
+In a new session, type `$`, pick cgpilot and add your brief. For stage gates, add the roles from the [full setup](docs/install.md#full-setup-with-all-roles).
 
 **Example brief**
 

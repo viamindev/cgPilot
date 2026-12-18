@@ -239,22 +239,22 @@
 
 macOS или Linux, Python 3.11+, Blender через MCP.
 
-**Claude Code** · все роли в одной сессии
-
-```sh
-git clone https://github.com/viamindev/cgPilot.git "$HOME/developer/cgPilot"
-claude --plugin-dir "$HOME/developer/cgPilot"
-```
-
-Напишите `/cgPilot:cgpilot` и задачу.
-
-**Codex** · планирование и разбор
+**Claude Code** · скилл и все четыре роли, версия 2.1.275 или новее
 
 ```text
-$skill-installer install https://github.com/viamindev/cgPilot/tree/main/skills/cgpilot
+/plugin install cgPilot --marketplace viamindev/cgPilot
 ```
 
-Напишите `$cgpilot` и задачу. Для этапов с проверками нужна [полная установка](docs/install.md#full-setup-with-all-roles).
+Начните новую сессию и напишите `/cgPilot:cgpilot` и задачу.
+
+**Codex** · скилл
+
+```sh
+codex plugin marketplace add viamindev/cgPilot
+codex plugin add cgpilot@cgpilot
+```
+
+В новой сессии наберите `$`, выберите cgpilot и опишите задачу. Для этапов с проверками добавьте роли из [полной установки](docs/install.md#full-setup-with-all-roles).
 
 **Пример задачи**
 
