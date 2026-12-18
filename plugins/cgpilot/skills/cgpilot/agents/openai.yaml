@@ -1,0 +1,4 @@
+interface:
+  display_name: "cgPilot"
+  short_description: "Direct CG shots from Blender to ArtCraft picture and sound"
+  default_prompt: "Use $cgpilot to plan a CG shot with free tools, choose assets and flag licensing limits before production."

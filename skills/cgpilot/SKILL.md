@@ -2,7 +2,7 @@
 name: cgpilot
 license: MIT
 metadata:
-  version: "0.3.1"
+  version: "0.3.2"
 description: "Plan, build or review CG shots and sequences in Blender and ArtCraft through gated stages: brief, layout, models, lookdev, rig, animation, finish. Use for 3D scenes, PBR sourcing, camera and lighting, skin weights, rendering, compositing, motion graphics, picture-led sound design and asset clearance."
 ---
 

@@ -29,6 +29,27 @@ class Distribution(unittest.TestCase):
         # Claude Code can discover the same checkout without a manifest.
         self.assertFalse((ROOT / ".claude-plugin/plugin.json").exists())
 
+    def test_codex_plugin_carries_the_current_skill(self):
+        # Codex renames linked skills under a plugin root, so the manifest stays out of the repo root.
+        self.assertFalse((ROOT / ".codex-plugin").exists())
+        market = json.loads((ROOT / ".agents/plugins/marketplace.json").read_text())
+        entry = market["plugins"][0]
+        plugin = ROOT / entry["source"]["path"]
+        manifest = json.loads((plugin / ".codex-plugin/plugin.json").read_text())
+        version = yaml.safe_load((SKILL / "SKILL.md").read_text().split("---", 2)[1])["metadata"]["version"]
+        self.assertEqual((entry["name"], manifest["name"], manifest["version"]), ("cgpilot", "cgpilot", version))
+        self.assertTrue(manifest["description"] and manifest["author"]["name"] and manifest["interface"]["displayName"])
+        # Codex copies plugins without following links, so the plugin holds a real copy.
+        copy = plugin / manifest["skills"] / SKILL.name
+        files = lambda root: {f.relative_to(root): f.read_bytes() for f in root.rglob("*")
+                              if f.is_file() and "__pycache__" not in f.parts and f.name != ".DS_Store"}
+        self.assertFalse(copy.is_symlink())
+        self.assertEqual(files(copy), files(SKILL), "Run: python3 plugins/sync.py")
+        claude = json.loads((ROOT / ".claude-plugin/marketplace.json").read_text())["plugins"]
+        self.assertEqual([(p["source"], p["version"], p["strict"]) for p in claude], [("./", version, False)])
+        pins = set(re.findall(r"\bv(\d+\.\d+\.\d+)\b", (ROOT / "docs/install.md").read_text()))
+        self.assertEqual(pins, {version}, "Pin docs/install.md to the current release")
+
     def test_codex_metadata(self):
         front, header, body = (SKILL / "SKILL.md").read_text().split("---", 2)
         self.assertEqual(front, "")

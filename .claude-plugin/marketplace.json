@@ -1,0 +1,34 @@
+{
+  "name": "cgpilot",
+  "description": "cgPilot: a full CG production pipeline for Claude Code, from brief to final shot.",
+  "owner": {
+    "name": "viamindev",
+    "url": "https://github.com/viamindev"
+  },
+  "plugins": [
+    {
+      "name": "cgPilot",
+      "source": "./",
+      "description": "Full CG production pipeline from brief to final shot: reference-first stages, independent review agents, PBR assets with rights checks, rendering, compositing and sound.",
+      "version": "0.3.2",
+      "author": {
+        "name": "viamindev",
+        "url": "https://github.com/viamindev"
+      },
+      "homepage": "https://github.com/viamindev/cgPilot",
+      "repository": "https://github.com/viamindev/cgPilot",
+      "license": "MIT",
+      "keywords": [
+        "blender",
+        "cg",
+        "3d",
+        "animation",
+        "rendering",
+        "vfx",
+        "pbr",
+        "cinematics"
+      ],
+      "strict": false
+    }
+  ]
+}

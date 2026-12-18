@@ -15,7 +15,7 @@ The tests use temporary files, synthetic frames and simulated network responses.
 
 Stage tests cover stage order, Lookdev and Rig opening together, skipped stages, the fixed evidence list, refused gates without evidence, a reference decision, reviewer decisions or a Gatekeeper PASS, frame sheets for every video, refused media copied unchanged into a recheck or after a reopen, artist-only waivers and approvals, escalation after three rounds and stale propagation on reopen. The manifest test uses stand-in Blender objects. Run `manifest.py` inside Blender before relying on it.
 
-Repository tests compare every Codex and Claude Code role, validate `behavior.yaml` and check that every relative link and heading anchor resolves.
+Repository tests compare every Codex and Claude Code role, check that the Codex plugin copy and pinned install tags match the skill version, validate `behavior.yaml` and check that every relative link and heading anchor resolves.
 
 Layout tests cover shared and per-shot destinations, exact IDs, missing folders, relocation and one version sequence. The MP4 test keeps the header and size while corrupting the frame data. File presence passes, decoding fails. Playback needs a separate review.
 

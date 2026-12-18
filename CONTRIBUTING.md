@@ -6,6 +6,7 @@
 
 ## Change the skill
 
+- Edit the skill only in `skills/cgpilot/`, then run `python3 plugins/sync.py` to refresh the Codex plugin copy in `plugins/cgpilot/`. A test compares them.
 - Keep `skills/cgpilot/` installable on its own. Its links stay inside the skill folder. Docs and tests may link into it.
 - Write skill text, agent prompts and records in English. Prefer one rule in one place: stage steps live in `stages/`, gate mechanics in `references/gates.md`, review rules in `references/review.md`.
 - Each role has a Codex profile (`agents/*.toml`) and a Claude Code profile (`agents/*.md`) with the same description and instructions. Change both. A test compares them.
@@ -14,7 +15,7 @@
 
 ## Release
 
-Set `metadata.version` in `skills/cgpilot/SKILL.md`, then tag that commit `v<version>`. Raise the minor version for changes to stages, evidence files, role names or `state.json`, and the patch version for fixes. While the major version is 0, `stage.py status` warns on projects started with another minor version.
+Set `metadata.version` in `skills/cgpilot/SKILL.md`, run `python3 plugins/sync.py` to carry it into the plugin, update the pinned tags in `docs/install.md`, then tag that commit `v<version>`. Raise the minor version for changes to stages, evidence files, role names or `state.json`, and the patch version for fixes. While the major version is 0, `stage.py status` warns on projects started with another minor version.
 
 ## Check a change
 

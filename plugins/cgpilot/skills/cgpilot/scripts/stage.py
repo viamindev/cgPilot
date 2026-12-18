@@ -1,0 +1,467 @@
+"""Gate cgPilot production stages. State lives in <root>/Stages/state.json.
+
+Commands print what to do next and exit 1 when a gate refuses.
+"""
+import argparse
+import json
+import re
+import sys
+from datetime import datetime, timezone
+from pathlib import Path
+
+STAGES = ("brief", "layout", "models", "lookdev", "rig", "animation", "finish", "final")
+DEPS = {
+    "brief": (), "layout": ("brief",), "models": ("layout",), "lookdev": ("models",),
+    "rig": ("models",), "animation": ("rig",), "finish": ("lookdev", "animation"),
+    "final": ("finish",),
+}
+REQUIRED = {"brief", "layout", "final"}
+ARTIST_GATES = {"brief", "layout", "final"}
+NO_REVIEW = {"brief"}
+MAX_ROUNDS = 3
+DOCS = Path(__file__).resolve().parents[1] / "stages"
+SKILL_FILE = Path(__file__).resolve().parents[1] / "SKILL.md"
+DECISION = re.compile(r"^\s*[-*]?\s*(KEEP|FIX|NEEDS[ _]EVIDENCE)\s*\|\s*(.+?)\s*$", re.M)
+VERDICT = re.compile(r"^\s*VERDICT\s*\|\s*(PASS|BLOCK)\b", re.M)
+VIEWS = ("front", "back", "left", "right", "top", "three_quarter")
+REFERENCE_STAGES = {"layout", "models", "lookdev", "rig", "animation", "finish"}
+COMPARED = {"models", "lookdev", "animation"}
+REFERENCE = re.compile(r"^references?\b", re.I)
+MEDIA = {".png", ".jpg", ".jpeg", ".exr", ".mp4", ".mov", ".webm", ".gif"}
+
+
+class Refused(Exception):
+    pass
+
+
+def skill_version():
+    try:
+        header = SKILL_FILE.read_text().split("---", 2)[1]
+    except (OSError, IndexError):
+        return "unknown"
+    found = re.search(r'^\s+version:\s*"?([0-9][0-9A-Za-z.+-]*)"?\s*$', header, re.M)
+    return found.group(1) if found else "unknown"
+
+
+VERSION = skill_version()
+
+
+def compatible(started, current):
+    """Same major version, or the same minor while the major is 0."""
+    try:
+        a = tuple(int(x) for x in started.split(".")[:2])
+        b = tuple(int(x) for x in current.split(".")[:2])
+    except (AttributeError, ValueError):
+        return False
+    return a == b if a[0] == 0 else a[0] == b[0]
+
+
+def now():
+    return datetime.now(timezone.utc).isoformat(timespec="seconds")
+
+
+def dependents(stage):
+    found = []
+    for name in STAGES:
+        if name not in found and any(d == stage or d in found for d in DEPS[name]):
+            found.append(name)
+    return found
+
+
+class Production:
+    def __init__(self, root):
+        self.root = Path(root).resolve()
+        self.folder = self.root / "Stages"
+        self.file = self.folder / "state.json"
+
+    # state
+    def load(self):
+        if not self.file.is_file():
+            raise Refused(f"No stage state. Run: stage.py init {self.root}")
+        return json.loads(self.file.read_text())
+
+    def save(self, state):
+        tmp = self.file.with_suffix(".tmp")
+        tmp.write_text(json.dumps(state, indent=2) + "\n")
+        tmp.replace(self.file)
+
+    def log(self, state, stage, event, **extra):
+        state["history"].append({"time": now(), "stage": stage, "event": event, **extra})
+
+    def round_dir(self, stage, number):
+        return self.folder / stage / f"r{number}"
+
+    def blockers(self, state, stage):
+        """Earliest unfinished stages behind stage, looking through skipped ones."""
+        found = []
+        for dep in DEPS[stage]:
+            info = state["stages"][dep]
+            if info["status"] == "skipped":
+                found += [d for d in self.blockers(state, dep) if d not in found]
+            elif info["status"] != "passed" and dep not in found:
+                found.append(dep)
+        return found
+
+    def satisfied(self, state, stage):
+        info = state["stages"][stage]
+        if info["status"] == "passed":
+            return True
+        return info["status"] == "skipped" and all(self.satisfied(state, d) for d in DEPS[stage])
+
+    # commands
+    def init(self, skip=(), reason=""):
+        if self.file.exists():
+            raise Refused("Stage state already exists. Use status, reopen or skip.")
+        bad = set(skip) & REQUIRED
+        if bad:
+            raise Refused(f"Cannot skip {', '.join(sorted(bad))}.")
+        if skip and not reason:
+            raise Refused("Give --reason for skipped stages.")
+        self.folder.mkdir(parents=True, exist_ok=True)
+        state = {"version": 1, "cgpilot": VERSION, "stages": {}, "history": []}
+        for name in STAGES:
+            state["stages"][name] = {"status": "skipped" if name in skip else "pending",
+                                     "round": 0, "waivers": [], "reason": reason if name in skip else ""}
+        self.log(state, None, "init", skipped=list(skip), reason=reason)
+        self.save(state)
+        return self.status()
+
+    def status(self):
+        state = self.load()
+        lines = []
+        for name in STAGES:
+            info = state["stages"][name]
+            extra = f" round {info['round']}" if info["round"] else ""
+            lines.append(f"{name:<10} {info['status']}{extra}")
+        ready = [n for n in STAGES if state["stages"][n]["status"] in ("pending", "stale", "active", "escalated")
+                 and all(self.satisfied(state, d) for d in DEPS[n])]
+        active = [n for n in STAGES if state["stages"][n]["status"] in ("active", "escalated")]
+        lines.append("active: " + (", ".join(active) or "none"))
+        lines.append("can enter: " + (", ".join(ready) or "none"))
+        started = state.get("cgpilot")
+        if started is None:
+            lines.append(f"This project predates cgPilot version records. Current: {VERSION}. "
+                         "Check it against the current stages, then run upgrade.")
+        elif not compatible(started, VERSION):
+            lines.append(f"Project started with cgPilot {started}. Current: {VERSION}. "
+                         "Read the release notes, then run upgrade.")
+        return "\n".join(lines)
+
+    def upgrade(self):
+        state = self.load()
+        old = state.get("cgpilot", "none")
+        if old == VERSION:
+            return f"Project already records cgPilot {VERSION}."
+        state["cgpilot"] = VERSION
+        self.log(state, None, "upgrade", previous=old, current=VERSION)
+        self.save(state)
+        return f"Project moved from cgPilot {old} to {VERSION}."
+
+    def enter(self, stage):
+        state = self.load()
+        info = state["stages"][stage]
+        if info["status"] == "skipped":
+            raise Refused(f"{stage} is skipped for this project.")
+        if info["status"] == "passed":
+            raise Refused(f"{stage} already passed. Reopen it with a reason to change it.")
+        missing = self.blockers(state, stage)
+        if missing:
+            raise Refused(f"Pass {', '.join(missing)} before entering {stage}.")
+        if info["status"] == "escalated":
+            raise Refused(f"{stage} needs an artist decision. Run decide.")
+        if info["status"] in ("pending", "stale"):
+            info["changed"] = info["status"] == "stale"
+            info["base"] = info["round"]
+            info["round"] += 1
+            info["status"] = "active"
+            self.round_dir(stage, info["round"]).joinpath("reviews").mkdir(parents=True, exist_ok=True)
+            self.log(state, stage, "enter", round=info["round"])
+            self.save(state)
+        folder = self.round_dir(stage, info["round"])
+        guide = (DOCS / f"{STAGES.index(stage)}-{stage}.md").read_text()
+        return f"{guide}\nRound {info['round']} folder: {folder}"
+
+    def plan(self, stage, heroes=(), frames=(), motion=False):
+        state = self.load()
+        info = self._active(state, stage)
+        files = ["reference.md"] if stage in REFERENCE_STAGES else []
+        cam = [f"camera_f{int(f):04d}.png" for f in frames] or ["camera.png"]
+        if stage == "layout":
+            files += cam + ["elements.md"] + (["playblast_camera.mp4"] if motion else [])
+        elif stage == "models":
+            files += cam + ["manifest.json", "elements.md"]
+            for h in heroes:
+                files += [f"{h}_{v}.png" for v in VIEWS] + [f"{h}_wire.png"]
+        elif stage == "lookdev":
+            files += [c.replace(".png", "_beauty.png") for c in cam] + ["manifest.json"]
+            for h in heroes:
+                files += [f"{h}_beauty.png", f"{h}_crop.png"]
+        elif stage == "rig":
+            files += ["manifest.json"]
+            for h in heroes:
+                files += [f"{h}_rom.mp4", f"{h}_extremes.png", f"{h}_weights.png"]
+        elif stage == "animation":
+            files += ["playblast_camera.mp4", "playblast_alt.mp4", "worst_frames.png"]
+        elif stage == "finish":
+            files += ["delivery_check.md", "matched_frames.png"]
+        elif stage == "final":
+            files += ["delivery_check.md", "playback.md"]
+        files += [f[:-4] + "_sheet.png" for f in files if f.endswith(".mp4")]
+        if stage in COMPARED:
+            files.append("reference_compare.png")
+        folder = self.round_dir(stage, info["round"]) / "evidence"
+        folder.mkdir(parents=True, exist_ok=True)
+        (folder / "plan.json").write_text(json.dumps({"stage": stage, "heroes": list(heroes), "files": files}, indent=2) + "\n")
+        self.log(state, stage, "plan", round=info["round"], files=len(files))
+        self.save(state)
+        return "Capture into {}:\n{}".format(folder, "\n".join("  " + f for f in files))
+
+    def check(self, stage):
+        """Return (problems, decisions) for the current round without changing state."""
+        state = self.load()
+        info = self._active(state, stage)
+        folder = self.round_dir(stage, info["round"])
+        problems = []
+        plan = folder / "evidence" / "plan.json"
+        if stage not in NO_REVIEW:
+            if not plan.is_file():
+                problems.append("No evidence plan. Run plan.")
+            else:
+                for name in json.loads(plan.read_text())["files"]:
+                    path = folder / "evidence" / name
+                    if not path.is_file() or path.stat().st_size == 0:
+                        problems.append(f"Missing evidence: {name}")
+        decisions = []
+        for report in sorted((folder / "reviews").glob("*.md")):
+            for verdict, check in DECISION.findall(report.read_text()):
+                decisions.append((verdict.replace("_", " "), check, report.name))
+        if stage not in NO_REVIEW and not decisions:
+            problems.append("No reviewer decisions in reviews/*.md.")
+        if stage in REFERENCE_STAGES and decisions and not any(REFERENCE.match(c) for _, c, _ in decisions):
+            problems.append("No reference decision. The stage's reviewer judges the reference first: "
+                            "KEEP | reference: <subject>.")
+        problems += self.reused_evidence(stage, info)
+        waived = {w["check"] for w in info["waivers"] if w["round"] == info["round"]}
+        for verdict, check, report in decisions:
+            if verdict != "KEEP" and check not in waived:
+                problems.append(f"Open {verdict}: {check} ({report})")
+        if stage not in NO_REVIEW:
+            gate = folder / "gatekeeper.md"
+            found = VERDICT.findall(gate.read_text()) if gate.is_file() else []
+            if not found:
+                problems.append("No gatekeeper verdict in gatekeeper.md.")
+            elif found[-1] != "PASS":
+                problems.append("Gatekeeper verdict is BLOCK.")
+        return problems, decisions
+
+    def reused_evidence(self, stage, info):
+        """A recheck needs new captures: flag media copied unchanged from the previous round
+        for anything that round left open."""
+        if info["round"] <= 1:
+            return []
+        now_dir = self.round_dir(stage, info["round"])
+        old_dir = self.round_dir(stage, info["round"] - 1)
+        plan = now_dir / "evidence" / "plan.json"
+        if not plan.is_file():
+            return []
+        plan = json.loads(plan.read_text())
+        heroes = [h.lower() for h in plan.get("heroes", [])]
+        waived = {w["check"] for w in info["waivers"] if w["round"] == info["round"] - 1}
+        open_subjects = []
+        for report in (old_dir / "reviews").glob("*.md"):
+            for verdict, check in DECISION.findall(report.read_text()):
+                if verdict != "KEEP" and check not in waived:
+                    open_subjects.append(check.split(":")[0].strip().lower().replace(" ", "_"))
+        if info.get("changed") and info["round"] - 1 == info.get("base"):
+            open_subjects.append("<reopened>")  # the shot changed since the last pass
+        if not open_subjects:
+            return []
+        shot_level_open = any(s not in heroes for s in open_subjects)
+        problems = []
+        for name in plan["files"]:
+            new, old = now_dir / "evidence" / name, old_dir / "evidence" / name
+            if Path(name).suffix.lower() not in MEDIA or not (new.is_file() and old.is_file()):
+                continue
+            owner = next((h for h in heroes if name.lower().startswith(h + "_")), None)
+            touched = (owner in open_subjects) if owner else shot_level_open
+            if touched and new.read_bytes() == old.read_bytes():
+                problems.append(f"Evidence copied unchanged from round {info['round'] - 1}: {name}. "
+                                "Capture it again after the fix.")
+        return problems
+
+    def passed(self, stage, artist=""):
+        problems, _ = self.check(stage)
+        if stage in ARTIST_GATES and not artist:
+            problems.append("Record the artist approval with --artist.")
+        if problems:
+            raise Refused(f"{stage} gate refused:\n" + "\n".join("  " + p for p in problems))
+        state = self.load()
+        info = state["stages"][stage]
+        info["status"] = "passed"
+        self.log(state, stage, "passed", round=info["round"], artist=artist)
+        self.save(state)
+        nxt = [n for n in dependents(stage) if state["stages"][n]["status"] in ("pending", "stale")
+               and all(self.satisfied(state, d) for d in DEPS[n])]
+        return f"{stage} passed. Next: {', '.join(nxt) or 'none'}"
+
+    def next_round(self, stage):
+        state = self.load()
+        info = self._active(state, stage)
+        if info["round"] - info.get("base", 0) >= MAX_ROUNDS:
+            info["status"] = "escalated"
+            self.log(state, stage, "escalated", round=info["round"])
+            self.save(state)
+            raise Refused(f"{stage} used {MAX_ROUNDS} rounds. Ask the artist, then run decide.")
+        info["round"] += 1
+        self.round_dir(stage, info["round"]).joinpath("reviews").mkdir(parents=True, exist_ok=True)
+        self.log(state, stage, "round", round=info["round"])
+        self.save(state)
+        return f"Round {info['round']} folder: {self.round_dir(stage, info['round'])}"
+
+    def waive(self, stage, check, artist):
+        if not artist:
+            raise Refused("Only the artist can waive. Record who and why with --artist.")
+        state = self.load()
+        info = self._active(state, stage)
+        info["waivers"].append({"round": info["round"], "check": check, "artist": artist})
+        self.log(state, stage, "waive", check=check, artist=artist)
+        self.save(state)
+        return f"Waived for round {info['round']}: {check}"
+
+    def decide(self, stage, artist, action):
+        if not artist:
+            raise Refused("Record the artist decision with --artist.")
+        state = self.load()
+        info = state["stages"][stage]
+        if info["status"] != "escalated":
+            raise Refused(f"{stage} is not waiting for an artist decision.")
+        info["status"] = "active"
+        if action == "continue":
+            info["base"] = info["round"]
+            info["round"] += 1
+            self.round_dir(stage, info["round"]).joinpath("reviews").mkdir(parents=True, exist_ok=True)
+        self.log(state, stage, "decide", action=action, artist=artist)
+        self.save(state)
+        if action == "reopen":
+            return "Artist chose to reopen an earlier stage. Run reopen on it."
+        return f"{stage} active again. Round {info['round']}."
+
+    def reopen(self, stage, reason):
+        if not reason:
+            raise Refused("Give --reason: the finding and why this stage owns it.")
+        state = self.load()
+        info = state["stages"][stage]
+        if info["status"] == "skipped":
+            raise Refused(f"{stage} is skipped. Use unskip first.")
+        info["status"] = "stale"
+        stale = []
+        for name in dependents(stage):
+            if state["stages"][name]["status"] in ("passed", "active", "escalated"):
+                state["stages"][name]["status"] = "stale"
+                stale.append(name)
+        self.log(state, stage, "reopen", reason=reason, stale=stale)
+        self.save(state)
+        return f"{stage} reopened. Stale: {', '.join(stale) or 'none'}. Enter {stage} to start a new round."
+
+    def skip(self, stage, reason, unskip=False):
+        state = self.load()
+        info = state["stages"][stage]
+        if unskip:
+            if info["status"] != "skipped":
+                raise Refused(f"{stage} is not skipped.")
+            info["status"] = "pending"
+        else:
+            if stage in REQUIRED:
+                raise Refused(f"Cannot skip {stage}.")
+            if not reason:
+                raise Refused("Give --reason.")
+            if info["status"] != "pending":
+                raise Refused(f"{stage} is {info['status']}. Only pending stages can be skipped.")
+            info["status"] = "skipped"
+        info["reason"] = reason
+        self.log(state, stage, "unskip" if unskip else "skip", reason=reason)
+        self.save(state)
+        return self.status()
+
+    def _active(self, state, stage):
+        info = state["stages"][stage]
+        if info["status"] != "active":
+            raise Refused(f"{stage} is {info['status']}. Enter it first.")
+        return info
+
+
+def main(argv=None):
+    p = argparse.ArgumentParser(description=__doc__)
+    sub = p.add_subparsers(dest="cmd", required=True)
+
+    def cmd(name, stage=True):
+        c = sub.add_parser(name)
+        c.add_argument("root")
+        if stage:
+            c.add_argument("stage", choices=STAGES)
+        return c
+
+    c = cmd("init", stage=False)
+    c.add_argument("--skip", nargs="*", default=[], choices=STAGES)
+    c.add_argument("--reason", default="")
+    cmd("status", stage=False)
+    cmd("upgrade", stage=False)
+    cmd("enter")
+    c = cmd("plan")
+    c.add_argument("--hero", nargs="*", default=[])
+    c.add_argument("--frames", nargs="*", type=int, default=[])
+    c.add_argument("--motion", action="store_true")
+    cmd("check")
+    c = cmd("pass")
+    c.add_argument("--artist", default="")
+    cmd("next-round")
+    c = cmd("waive")
+    c.add_argument("check_name")
+    c.add_argument("--artist", default="")
+    c = cmd("decide")
+    c.add_argument("action", choices=("continue", "accept-waivers", "reopen"))
+    c.add_argument("--artist", default="")
+    c = cmd("reopen")
+    c.add_argument("--reason", default="")
+    c = cmd("skip")
+    c.add_argument("--reason", default="")
+    c.add_argument("--undo", action="store_true")
+
+    a = p.parse_args(argv)
+    prod = Production(a.root)
+    try:
+        if a.cmd == "init":
+            out = prod.init(a.skip, a.reason)
+        elif a.cmd == "status":
+            out = prod.status()
+        elif a.cmd == "upgrade":
+            out = prod.upgrade()
+        elif a.cmd == "enter":
+            out = prod.enter(a.stage)
+        elif a.cmd == "plan":
+            out = prod.plan(a.stage, a.hero, a.frames, a.motion)
+        elif a.cmd == "check":
+            problems, decisions = prod.check(a.stage)
+            out = "\n".join([f"{v} | {c} ({r})" for v, c, r in decisions] +
+                            (["Gate would refuse:"] + ["  " + x for x in problems] if problems else ["Gate ready."]))
+        elif a.cmd == "pass":
+            out = prod.passed(a.stage, a.artist)
+        elif a.cmd == "next-round":
+            out = prod.next_round(a.stage)
+        elif a.cmd == "waive":
+            out = prod.waive(a.stage, a.check_name, a.artist)
+        elif a.cmd == "decide":
+            out = prod.decide(a.stage, a.artist, a.action)
+        elif a.cmd == "reopen":
+            out = prod.reopen(a.stage, a.reason)
+        else:
+            out = prod.skip(a.stage, a.reason, a.undo)
+    except Refused as exc:
+        print(exc, file=sys.stderr)
+        return 1
+    print(out)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

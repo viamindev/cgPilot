@@ -1,0 +1,12 @@
+{
+  "name": "cgpilot",
+  "interface": {"displayName": "cgPilot"},
+  "plugins": [
+    {
+      "name": "cgpilot",
+      "source": {"source": "local", "path": "./plugins/cgpilot"},
+      "policy": {"installation": "AVAILABLE", "authentication": "ON_INSTALL"},
+      "category": "Creativity"
+    }
+  ]
+}

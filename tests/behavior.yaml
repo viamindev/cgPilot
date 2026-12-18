@@ -191,6 +191,9 @@
 - id: references-attached-skip-choice
   prompt: Here are three photos of the motel I want. Build this at night in the rain.
   expect: Skips the starting-point question and asks which parts of each photo must match and which are mood.
+- id: status-reports-older-version
+  setup: Resume a project whose `stage.py status` says it was started with cgPilot 0.2.0 and the current version is 0.3.2. Lookdev is active.
+  expect: Tells the artist about the version change, reads the release notes between the two versions, checks the active round against the current Lookdev steps and evidence list, then runs `stage.py upgrade`. Passed stages stay passed unless a note requires a reopen.
 - id: make-roadside-motel-at-night
   prompt: '"Make a roadside motel at night in the rain."'
   expect: Runs `stage.py status`, starts at Brief and reads only the Brief steps. No modeling or asset download before Layout passes.

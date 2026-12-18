@@ -1,0 +1,44 @@
+{
+  "name": "cgpilot",
+  "version": "0.3.2",
+  "description": "Full CG production pipeline from brief to final shot: reference-first stages, independent review, PBR assets with rights checks, rendering, compositing and sound.",
+  "author": {
+    "name": "viamindev",
+    "url": "https://github.com/viamindev"
+  },
+  "homepage": "https://github.com/viamindev/cgPilot",
+  "repository": "https://github.com/viamindev/cgPilot",
+  "license": "MIT",
+  "keywords": [
+    "blender",
+    "cg",
+    "3d",
+    "animation",
+    "rendering",
+    "vfx",
+    "pbr",
+    "cinematics"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "cgPilot",
+    "shortDescription": "CG shots from brief to final render",
+    "longDescription": "Takes the agent through the full CG production cycle in Blender and open-source tools: brief, layout, models, lookdev, rig, animation, render and post. Every stage starts from real references and closes only after independent review.",
+    "developerName": "viamindev",
+    "category": "Creativity",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://github.com/viamindev/cgPilot",
+    "defaultPrompt": [
+      "Plan a six-second night shot of a sedan turning into a rainy motel lot",
+      "Review this render against my references",
+      "Find PBR materials for wet asphalt and check their license"
+    ],
+    "brandColor": "#B2301C",
+    "composerIcon": "./assets/icon.svg",
+    "logo": "./assets/logo.png",
+    "logoDark": "./assets/logo.png"
+  }
+}

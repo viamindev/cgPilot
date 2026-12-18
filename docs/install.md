@@ -1,6 +1,6 @@
 # Install cgPilot
 
-[README](../README.md) · [Roles](#roles) · [Codex quick start](#quick-start-in-codex) · [Full setup](#full-setup-with-all-roles) · [Update](#update) · [Stages](stages.md)
+[README](../README.md) · [Roles](#roles) · [Claude Code quick start](#quick-start-in-claude-code) · [Codex quick start](#quick-start-in-codex) · [Full setup](#full-setup-with-all-roles) · [Update](#update) · [Stages](stages.md)
 
 Requires macOS or Linux, Python 3.11+ and a Blender MCP connection for 3D work. [ArtCraft](https://getartcraft.dev/apps) apps handle comp, edit and sound. FFmpeg with libx264 and ffprobe encodes previews. [GitHub CLI](https://cli.github.com/) is needed only for optional journal sync.
 
@@ -16,6 +16,16 @@ Requires macOS or Linux, Python 3.11+ and a Blender MCP connection for 3D work. 
 
 The lead edits. The other roles read evidence and report. Choose one install method per client. See the [model guide](../skills/cgpilot/references/models.md) for session commands, task-specific settings and provider differences. No global model settings are changed.
 
+## Quick start in Claude Code
+
+Install the skill and all four roles from the plugin marketplace. This needs Claude Code 2.1.275 or later.
+
+```text
+/plugin install cgPilot --marketplace viamindev/cgPilot
+```
+
+Start a new session and type `/cgPilot:cgpilot` with your brief. The roles are `cgPilot:cgpilot-reviewer`, `cgPilot:cgpilot-motion-reviewer`, `cgPilot:cgpilot-gatekeeper` and `cgPilot:cgpilot-scout`. Update with `claude plugin update cgPilot@cgpilot`. Keep one Claude Code install method: the plugin next to linked roles lists each role twice.
+
 ## Quick start in Codex
 
 Paste this into Codex with the [skill installer](https://learn.chatgpt.com/docs/build-skills) available. This installs the skill alone: planning, critique and solo production. [Stage gates](stages.md) need the Reviewer and Gatekeeper roles, so use the [full setup](#full-setup-with-all-roles) for production.
@@ -23,6 +33,17 @@ Paste this into Codex with the [skill installer](https://learn.chatgpt.com/docs/
 ```text
 $skill-installer install https://github.com/viamindev/cgPilot/tree/main/skills/cgpilot
 ```
+
+### Codex plugin
+
+The repository is also a Codex plugin marketplace. The plugin installs the same skill, listed as `cgpilot:cgpilot`. Plugins carry no agent roles, so add the role links from the [full setup](#full-setup-with-all-roles) for stage gates.
+
+```sh
+codex plugin marketplace add viamindev/cgPilot@v0.3.2
+codex plugin add cgpilot@cgpilot
+```
+
+Use `viamindev/cgPilot` without a tag to follow `main`, and `codex plugin marketplace upgrade cgpilot` to refresh it. Keep one Codex install method: a plugin next to a linked skill lists cgPilot twice.
 
 ## Full setup with all roles
 
@@ -94,4 +115,4 @@ To try cgPilot for one Claude Code session without personal links, use `claude -
 
 ## Update
 
-Start a fresh session after installing. The Anatomy Reviewer is now the Motion Reviewer and also covers mechanisms. If you linked `cgpilot_anatomy_reviewer.toml` or `cgpilot-anatomy-reviewer.md`, remove those links and add the Motion Reviewer links above. Both linked installations read from the same checkout. Review incoming changes and update with `git pull --ff-only`. To pin a release in a clean checkout, use `git switch --detach v0.3.1`. In Codex, install `https://github.com/viamindev/cgPilot/tree/v0.3.1/skills/cgpilot`. Switch back with `git switch main`. `stage.py status` warns when a project was started with an incompatible version.
+Start a fresh session after installing. The Anatomy Reviewer is now the Motion Reviewer and also covers mechanisms. If you linked `cgpilot_anatomy_reviewer.toml` or `cgpilot-anatomy-reviewer.md`, remove those links and add the Motion Reviewer links above. Both linked installations read from the same checkout. Review incoming changes and update with `git pull --ff-only`. To pin a release in a clean checkout, use `git switch --detach v0.3.2`. In Codex, install `https://github.com/viamindev/cgPilot/tree/v0.3.2/skills/cgpilot`. Switch back with `git switch main`. `stage.py status` warns when a project was started with an incompatible version.
