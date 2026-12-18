@@ -14,7 +14,7 @@ For [motion references](production.md#motion-references), Scout finds footage. T
 
 ## Independent review
 
-Use Codex `cgpilot_reviewer` or Claude Code `cgpilot-reviewer` with the [reviewer settings](models.md#reviewer-settings). Supply only approved views, measurements, shot intent and constraints. Require [per-model decisions](review.md#independent-model-review). For motion include FPS, support constraints and timed evidence. Have the same reviewer check corrections.
+Use Codex `cgpilot_reviewer` or Claude Code `cgpilot-reviewer` with the [reviewer settings](models.md#reviewer-settings). Use only approved evidence. Request [a scene assessment before per-model decisions](review.md#independent-model-review). For motion include FPS, support constraints and timed evidence. Have the same reviewer check corrections.
 
 ## Anatomy review
 

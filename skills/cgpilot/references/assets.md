@@ -11,7 +11,9 @@ Match the closest view, identity, action and hardware budget. Search for realist
 
 ## Import and validate
 
-Preserve originals. Test in isolation. Inspect units, axes, transforms, origins, rotation, rear and closest views, shading, UVs and dependencies. Keep intentional double sides. Match contact, aging and sharpness in context.
+Preserve originals. Test in isolation. Inspect units, axes, transforms, origins, dependencies and the closest and reverse views. Keep intentional double sides. Match contact, aging and sharpness in context.
+
+Before adapting a mesh, inspect the native source when available. Check control topology, modifiers, creases, normals and UVs. Export triangulation can hide the original topology. Decide on smoothing or subdivision per asset. Compare the original and modified silhouettes from the same view and verify dimensions and contact surfaces on the evaluated geometry. Keep the original when the change adds no visible benefit or compromises fit.
 
 Verify real scale, tiling, packed channels, gloss versus roughness, tangent basis and normal convention. Color is usually sRGB. Treat normals, roughness, metallic, AO, height and masks as data. Avoid duplicate AO. Check texture tracking under deformation.
 

@@ -21,9 +21,9 @@ Preserve chosen hosts and files. Free, open-source defaults — [Blender](refere
 One lead edits via MCP only. [Reuse sessions and batch commands](references/method.md#mcp-sessions-and-batches). Verify project and target before writing. Reconnect [Craft](references/craft.md#mcp-connection) or Blender on failure. Report blocked edits.
 
 - **Plan** [cuts and continuity](references/sequence.md), [camera and light](references/cinematography.md) or [reference matching](references/direction.md).
-- **Build** within the [project layout](references/layout.md). Before modeling, search [shared and project assets](references/assets.md#source-order) for PBR and models. If permitted, [Scout](references/team.md#sourcing-assignment) researches gaps during setup.
+- **Build** in the [project layout](references/layout.md). [Plan and verify form and fit](references/modeling.md). [Source models and PBR](references/assets.md#source-order) before modeling gaps. If permitted, [Scout](references/team.md#sourcing-assignment) searches during setup.
 - **Rights** — Prefer free, commercially cleared assets. [Check use and redistribution](references/rights.md) per asset. Respect and disclose restrictions and unknowns.
-- **[Independent review](references/review.md#independent-model-review)** precedes dependent work on new or affected key models. Recheck fixes. Assess materials in final-quality stills.
+- **[Independent review](references/review.md#independent-model-review)** checks scene completeness and key model quality separately before dependent work. Recheck fixes. For reference matches, [verify the look before animation](references/review.md#shot-previews).
 - **People, animals and isolated limbs** — Study [motion references](references/production.md#motion-references) before animating. Assign [Anatomy Reviewer](references/team.md#anatomy-review) for [skin weights](references/production.md#skin-weights) and significant [poses and motion](references/production.md#anatomy-and-joint-limits).
 - **Motion** — Check [weight, inertia and procedural contact](references/production.md) during animation, retiming and critique.
 - **Preview** [one representative frame](references/method.md#first-check) before wider changes. Use short viewport playback for motion. [Check one beauty frame](references/review.md#shot-previews) for new shots or major look changes.
