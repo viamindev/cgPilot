@@ -81,15 +81,17 @@ Each stage opens only after the previous gate passes. At every gate:
 
 ## The team
 
-One lead builds. Four read-only specialists check the work and never touch the scene.
+One lead builds. Four read-only specialists check the work and never touch the scene. Each role runs at its own model and reasoning effort: high where a miss is expensive, lower where the check is a checklist.
 
 | Role | What it does | Codex | Claude Code |
 | --- | --- | --- | --- |
-| **Lead** | Interviews you, builds in Blender and ArtCraft, captures evidence, runs the stages | `$cgpilot` | `/cgpilot` |
-| **Reviewer** | Judges composition, models, light and materials from the evidence | `cgpilot_reviewer` | `cgpilot-reviewer` |
-| **Anatomy Reviewer** | Checks bodies and limbs: joints, skin weights, contact, weight transfer | `cgpilot_anatomy_reviewer` | `cgpilot-anatomy-reviewer` |
-| **Gatekeeper** | Audits each gate and returns PASS or BLOCK | `cgpilot_gatekeeper` | `cgpilot-gatekeeper` |
-| **Scout** | Finds free assets and motion references and checks their rights | `cgpilot_scout` | `cgpilot-scout` |
+| **Lead** | Interviews you, builds in Blender and ArtCraft, captures evidence, runs the stages | `$cgpilot`<br><sub>GPT-6.3 Astra · persistent</sub> | `/cgpilot`<br><sub>Opus · medium or high</sub> |
+| **Reviewer** | Judges composition, models, light and materials from the evidence | `cgpilot_reviewer`<br><sub>Astra · medium</sub> | `cgpilot-reviewer`<br><sub>Opus · low</sub> |
+| **Anatomy Reviewer** | Checks bodies and limbs: joints, skin weights, contact, weight transfer | `cgpilot_anatomy_reviewer`<br><sub>Astra · high</sub> | `cgpilot-anatomy-reviewer`<br><sub>Opus · high</sub> |
+| **Gatekeeper** | Audits each gate and returns PASS or BLOCK | `cgpilot_gatekeeper`<br><sub>Astra · medium</sub> | `cgpilot-gatekeeper`<br><sub>Sonnet · medium</sub> |
+| **Scout** | Finds free assets and motion references and checks their rights | `cgpilot_scout`<br><sub>inherits the lead</sub> | `cgpilot-scout`<br><sub>Sonnet · medium</sub> |
+
+Settings live in each profile in [`agents/`](agents) and can be changed there. The [model guide](skills/cgpilot/references/models.md) covers session commands and when to raise effort.
 
 ## Built with cgPilot
 

@@ -81,15 +81,17 @@
 
 ## Команда
 
-Один лид собирает. Четыре специалиста только читают, проверяют работу и никогда не трогают сцену.
+Один лид собирает. Четыре специалиста только читают, проверяют работу и никогда не трогают сцену. У каждой роли своя модель и свой уровень reasoning effort: высокий там, где ошибка дорога, ниже там, где проверка идёт по чеклисту.
 
 | Роль | Что делает | Codex | Claude Code |
 | --- | --- | --- | --- |
-| **Лид** | Проводит интервью, собирает сцену в Blender и ArtCraft, снимает доказательства, ведёт этапы | `$cgpilot` | `/cgpilot` |
-| **Ревьюер** | Оценивает композицию, модели, свет и материалы по доказательствам | `cgpilot_reviewer` | `cgpilot-reviewer` |
-| **Ревьюер анатомии** | Проверяет тела и конечности: суставы, веса, контакты, перенос веса | `cgpilot_anatomy_reviewer` | `cgpilot-anatomy-reviewer` |
-| **Gatekeeper** | Проверяет каждый гейт и выносит PASS или BLOCK | `cgpilot_gatekeeper` | `cgpilot-gatekeeper` |
-| **Скаут** | Ищет бесплатные ассеты и видеореференсы движения, проверяет права | `cgpilot_scout` | `cgpilot-scout` |
+| **Лид** | Проводит интервью, собирает сцену в Blender и ArtCraft, снимает доказательства, ведёт этапы | `$cgpilot`<br><sub>GPT-6.3 Astra · persistent</sub> | `/cgpilot`<br><sub>Opus · medium или high</sub> |
+| **Ревьюер** | Оценивает композицию, модели, свет и материалы по доказательствам | `cgpilot_reviewer`<br><sub>Astra · medium</sub> | `cgpilot-reviewer`<br><sub>Opus · low</sub> |
+| **Ревьюер анатомии** | Проверяет тела и конечности: суставы, веса, контакты, перенос веса | `cgpilot_anatomy_reviewer`<br><sub>Astra · high</sub> | `cgpilot-anatomy-reviewer`<br><sub>Opus · high</sub> |
+| **Gatekeeper** | Проверяет каждый гейт и выносит PASS или BLOCK | `cgpilot_gatekeeper`<br><sub>Astra · medium</sub> | `cgpilot-gatekeeper`<br><sub>Sonnet · medium</sub> |
+| **Скаут** | Ищет бесплатные ассеты и видеореференсы движения, проверяет права | `cgpilot_scout`<br><sub>модель лида</sub> | `cgpilot-scout`<br><sub>Sonnet · medium</sub> |
+
+Настройки лежат в профилях в [`agents/`](agents), их можно менять там. В [руководстве по моделям](skills/cgpilot/references/models.md) — команды запуска и когда поднимать effort.
 
 ## Сделано в cgPilot
 
