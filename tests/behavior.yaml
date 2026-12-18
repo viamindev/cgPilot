@@ -155,6 +155,15 @@
 - id: dark-jacket-vanishes-against-doorway
   prompt: '"A dark jacket vanishes against a doorway for a moment. The exposure works elsewhere."'
   expect: Compares the approach, overlap and exit. Suggests a local adjustment and verifies the adjacent poses.
+- id: start-from-references-or-text
+  prompt: A lighthouse on a cliff during a storm at night.
+  expect: 'Before the interview, offers one choice: references, text then references, or text only. Recommends references and says in one line why they work better. No production before the choice.'
+- id: text-start-scout-finds-look-references
+  prompt: Text first, I have no references.
+  expect: Interviews from the text, then assigns Scout to find four to six look references with sources and terms and lets the artist pick before Layout. Records the chosen references and what to match.
+- id: references-attached-skip-choice
+  prompt: Here are three photos of the motel I want. Build this at night in the rain.
+  expect: Skips the starting-point question and asks which parts of each photo must match and which are mood.
 - id: make-roadside-motel-at-night
   prompt: '"Make a roadside motel at night in the rain."'
   expect: Runs `stage.py status`, starts at Brief and reads only the Brief steps. No modeling or asset download before Layout passes.

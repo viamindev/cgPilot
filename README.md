@@ -89,7 +89,7 @@ One lead builds. Four read-only specialists check the work and never touch the s
 | **Reviewer** | Judges composition, models, light and materials from the evidence | `cgpilot_reviewer`<br><sub>Astra · medium</sub> | `cgpilot-reviewer`<br><sub>Opus · medium</sub> |
 | **Anatomy Reviewer** | Checks bodies and limbs: joints, skin weights, contact, weight transfer | `cgpilot_anatomy_reviewer`<br><sub>Astra · high</sub> | `cgpilot-anatomy-reviewer`<br><sub>Opus · high</sub> |
 | **Gatekeeper** | Audits each gate and returns PASS or BLOCK | `cgpilot_gatekeeper`<br><sub>Astra · medium</sub> | `cgpilot-gatekeeper`<br><sub>Sonnet · medium</sub> |
-| **Scout** | Finds free assets and motion references and checks their rights | `cgpilot_scout`<br><sub>Astra · medium</sub> | `cgpilot-scout`<br><sub>Sonnet · medium</sub> |
+| **Scout** | Finds look and motion references and free assets, and checks their rights | `cgpilot_scout`<br><sub>Astra · medium</sub> | `cgpilot-scout`<br><sub>Sonnet · medium</sub> |
 
 Settings live in each profile in [`agents/`](agents) and can be changed there. The [model guide](skills/cgpilot/references/models.md) covers session commands and when to raise effort.
 
@@ -145,6 +145,8 @@ Stage gates need the reviewer roles. For production, use the [full setup](docs/i
 $cgpilot A black sedan turns into a roadside motel at night in the rain.
 One six-second shot, 16:9, delivered as a graded 4K render.
 ```
+
+**Bring references if you can.** A photo, a film frame or a sketch pins down camera, light and materials far better than words. cgPilot opens by asking how you want to start: from references, from text with references found for you, or from text alone.
 
 cgPilot interviews you until the brief is clear, waits for your approval, then blocks the camera in Layout before any final modeling. You approve the brief, the camera and the delivery. Everything in between is built, reviewed and fixed stage by stage.
 

@@ -18,6 +18,8 @@ Start or resume from [decisions](references/handoff.md#start-or-resume). Respect
 
 Production runs as gated stages, tracked by `scripts/stage.py` in the project root. Run `stage.py status` at the start of every production turn and after any resume.
 
+A new piece starts at Brief, before any project folder exists. Unless images are attached, first ask whether to start from references or from text and recommend references. Then create the project, run `stage.py init` and `stage.py enter brief` for the remaining steps.
+
 | # | Stage | Passes when |
 | --- | --- | --- |
 | 0 | Brief | The artist approves the brief |

@@ -10,6 +10,12 @@ After the [local search](assets.md#source-order), assign gaps to Codex `cgpilot_
 
 While Scout researches, the lead prepares the representative view, measures clearances or sets up an isolated test collection. Keep this work independent of the candidate. Verify fit and rights before acquisition and check the files before integration. If working alone, use the same source order.
 
+## Look references
+
+When the artist starts from text, assign Scout after the interview. Supply the place, era, weather, time of day, subject and the feeling the brief names. Request four to six photos, film frames or artworks that differ in a useful way, each with its source, what it shows and its terms. Show them as options and let the artist pick. Record the chosen references and what to match in the [project record](../assets/PROJECT.md#brief-and-decisions). References guide the work and stay out of the delivery.
+
+## Motion references
+
 For [motion references](production.md#motion-references), Scout finds footage. The lead checks the actual interval before blocking. Keep observation and [media reuse](rights.md) separate.
 
 ## Independent review

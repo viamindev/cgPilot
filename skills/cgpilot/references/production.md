@@ -4,7 +4,7 @@ Establish scale, direction, destination, clearance and timing in scene units and
 
 ## Motion references
 
-Before blocking people or animals, use matching approved footage or [search online](team.md#sourcing-assignment) where permitted. Prefer continuous real-time video showing supports. Match action, intent, build, pace, load and terrain. For animals match species and gait. Use similar actions for missing phases.
+Before blocking people or animals, use matching approved footage or [search online](team.md#motion-references) where permitted. Prefer continuous real-time video showing supports. Match action, intent, build, pace, load and terrain. For animals match species and gait. Use similar actions for missing phases.
 
 1. Watch the full action, then step through transitions. [Record](../assets/PROJECT.md) source, interval and playback speed. Check cuts and retiming. Use timed frames if needed. Flag inferred transitions. Treat timing from stills or unknown speeds as provisional.
 2. Mark anticipation, contact, loading, push-off, release and settling in seconds. Distinguish visible contact from inferred weight transfer. Track footfall order and how the pelvis and torso accelerate relative to supports. Account for camera motion.

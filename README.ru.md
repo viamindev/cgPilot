@@ -89,7 +89,7 @@
 | **Ревьюер** | Оценивает композицию, модели, свет и материалы по доказательствам | `cgpilot_reviewer`<br><sub>Astra · medium</sub> | `cgpilot-reviewer`<br><sub>Opus · medium</sub> |
 | **Ревьюер анатомии** | Проверяет тела и конечности: суставы, веса, контакты, перенос веса | `cgpilot_anatomy_reviewer`<br><sub>Astra · high</sub> | `cgpilot-anatomy-reviewer`<br><sub>Opus · high</sub> |
 | **Gatekeeper** | Проверяет каждый гейт и выносит PASS или BLOCK | `cgpilot_gatekeeper`<br><sub>Astra · medium</sub> | `cgpilot-gatekeeper`<br><sub>Sonnet · medium</sub> |
-| **Скаут** | Ищет бесплатные ассеты и видеореференсы движения, проверяет права | `cgpilot_scout`<br><sub>Astra · medium</sub> | `cgpilot-scout`<br><sub>Sonnet · medium</sub> |
+| **Скаут** | Ищет референсы образа и движения, бесплатные ассеты и проверяет права | `cgpilot_scout`<br><sub>Astra · medium</sub> | `cgpilot-scout`<br><sub>Sonnet · medium</sub> |
 
 Настройки лежат в профилях в [`agents/`](agents), их можно менять там. В [руководстве по моделям](skills/cgpilot/references/models.md) — команды запуска и когда поднимать effort.
 
@@ -145,6 +145,8 @@ $skill-installer install https://github.com/viamindev/cgPilot/tree/main/skills/c
 $cgpilot Чёрный седан ночью под дождём сворачивает к придорожному мотелю.
 Один шот на шесть секунд, 16:9, финал — отгрейженный рендер в 4K.
 ```
+
+**Приносите референсы, если они есть.** Фото, кадр из фильма или набросок задают камеру, свет и материалы гораздо точнее слов. В начале cgPilot спросит, с чего начинаем: с референсов, с текста с подбором референсов для вас или только с текста.
 
 cgPilot задаёт вопросы, пока бриф не станет ясным, ждёт вашего одобрения и сначала ставит камеру на этапе лэйаута, до любого финального моделинга. Вы утверждаете бриф, камеру и итог. Всё между ними собирается, проверяется и исправляется этап за этапом.
 
