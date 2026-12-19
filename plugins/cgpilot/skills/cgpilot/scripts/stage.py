@@ -30,6 +30,26 @@ REFERENCE = re.compile(r"^references?\b", re.I)
 MEDIA = {".png", ".jpg", ".jpeg", ".exr", ".mp4", ".mov", ".webm", ".gif"}
 
 
+def report_order(path):
+    """A role's report comes before its same-round rechecks: reviewer.md, reviewer-recheck1.md, ..."""
+    role, _, kind = path.stem.partition("-recheck")
+    return role, bool(_), kind.zfill(3), path.name
+
+
+def settle_rechecks(decisions):
+    """A same-round recheck by the same role replaces that role's earlier decisions on the same subject.
+    The subject is the text before the first colon, such as 'sedan' in 'sedan: rear wheel floats'."""
+    key = lambda d: (Path(d[2]).stem.partition("-recheck")[0], d[1].split(":", 1)[0].strip().lower())
+    settled = []
+    for report in dict.fromkeys(d[2] for d in decisions):
+        batch = [d for d in decisions if d[2] == report]
+        if "-recheck" in report:
+            replaced = {key(d) for d in batch}
+            settled = [d for d in settled if key(d) not in replaced]
+        settled += batch
+    return settled
+
+
 class Refused(Exception):
     pass
 
@@ -232,9 +252,10 @@ class Production:
                     if not path.is_file() or path.stat().st_size == 0:
                         problems.append(f"Missing evidence: {name}")
         decisions = []
-        for report in sorted((folder / "reviews").glob("*.md")):
+        for report in sorted((folder / "reviews").glob("*.md"), key=report_order):
             for verdict, check in DECISION.findall(report.read_text()):
                 decisions.append((verdict.replace("_", " "), check, report.name))
+        decisions = settle_rechecks(decisions)
         if stage not in NO_REVIEW and not decisions:
             problems.append("No reviewer decisions in reviews/*.md.")
         if stage in REFERENCE_STAGES and decisions and not any(REFERENCE.match(c) for _, c, _ in decisions):

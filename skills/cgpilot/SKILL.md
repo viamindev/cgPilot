@@ -41,6 +41,6 @@ Work only inside the active stage. `stage.py enter` prints its steps; read them 
 
 Preserve chosen hosts and files. Free, open-source defaults — [Blender](references/blender.md), [EffectCraft](references/craft.md#effectcraft), [SoundCraft](references/craft.md#soundcraft) and FilmCraft.
 
-One lead edits via MCP. [Reuse sessions and batch commands](references/method.md#mcp-sessions-and-batches). Verify project and target before writing. Reconnect [Craft](references/craft.md#mcp-connection) or Blender on failure. Report blocked edits.
+One lead edits via MCP from a [session on the machine that runs the apps](references/method.md#run-local). [Reuse sessions and batch commands](references/method.md#mcp-sessions-and-batches). Verify project and target before writing. Reconnect [Craft](references/craft.md#mcp-connection) or Blender on failure. Report blocked edits.
 
 Helpers stay read-only within their [roles](references/team.md). Download free, commercially cleared assets yourself and [check rights](references/rights.md) per asset. Ask before purchases, sign-ins and paid generation. [Try one representative frame](references/method.md#first-check) before wider changes. [Deliver](references/handoff.md#delivery) verified outputs, paths, assumptions and unresolved issues.

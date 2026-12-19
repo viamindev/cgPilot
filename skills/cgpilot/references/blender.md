@@ -1,8 +1,21 @@
 # Blender
 
-Connect through Blender MCP. On connection or recovery, check `get_addon_status` and `get_scene_info`, then confirm the active file, scene, camera, unsaved work and linked libraries. Disable auto-execution on unfamiliar files. Keep one heavy session.
+## Connect
+
+Drive Blender from a [local session](method.md#run-local). Connect through Blender MCP. On connection or recovery, check `get_addon_status` and `get_scene_info`, then confirm the active file, scene, camera, unsaved work and linked libraries. Disable auto-execution on unfamiliar files. Keep one heavy session.
 
 Use one `execute_blender_code` call for a bounded [batch](method.md#mcp-sessions-and-batches). For example, verify the scene and collection, try several instances on a local copy, update the view layer and capture the test frame. Restore temporary frame, visibility and view settings in `finally`. Keep the trial isolated from shared data. For long work, split at verifiable checkpoints. Reopen files for persistence or relinking checks when needed.
+
+## Fast loop
+
+Each MCP call costs a model turn, and a remote client adds a network round trip. Keep the lead's client on the machine that runs Blender. Where the client lacks a code mode, run a whole batch from one shell call with [blender_batch.py](../scripts/blender_batch.py). It talks to the same addon server as the MCP client and puts the skill's `scripts/` on Blender's path.
+
+```sh
+python3 scripts/blender_batch.py launch "$ROOT/Scenes/SH010.blend"   # opens Blender, waits for the addon server
+python3 scripts/blender_batch.py run edit.py --snap "$ROOT/Cache/try.png" --engine workbench --compare "$ROOT/References/ref.jpg"
+```
+
+`run` executes the file in the live scene and stops on the first error. `--snap` then renders the scene camera at `--size` pixels on its longest side and restores engine, samples, size, path and camera. `--compare` writes `try_vs_ref.png` and `try_vs_ref_overlay.png`. Read only those images. Use MCP `look` at 512 px for quick viewport checks and the final renderer for evidence.
 
 ## Match, link and save
 

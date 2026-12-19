@@ -6,11 +6,18 @@ Judge the whole shot first. Choose the shot and frame where the proposed change 
 
 Compare before extending the change. If it works, continue through the requested scope unless the artist asked to decide first. If it fails, revise the test case. Keep shared originals intact while testing. Follow the [preview and review rules](review.md#shot-previews) for shading, motion and render limits.
 
+## Run local
+
+Run the lead on the machine that runs the production apps: Claude Code in its terminal or desktop app, a Remote Control session there, or a local Codex. The local session edits Blender, Craft apps and project files, renders and compares, and searches the web for references and assets itself.
+
+A cloud session reaches that machine through a relay, pays a network round trip on every call and copies every render before anyone sees it. Use one only by choice for long research, reference gathering, planning or review, for example while the machine renders. Before the first edit in a production app, hand the task to a local session with the project path, active stage and open findings.
+
 ## MCP sessions and batches
 
 Use MCP for all production apps. Never bypass it through UI automation or direct project writes.
 
 - Connect on first use and keep the verified session and document across requests for the active task when supported. Prefer the managed MCP connection. With a local stdio client, keep the same client, server process and streams alive between batches. An open app alone does not preserve that connection.
+- In a client without a code mode, send one bounded batch per call through [blender_batch.py](../scripts/blender_batch.py): edit, snapshot and compare together.
 - Group ordered operations on one target up to the next decision. Check the active document, target and unsaved state, apply the related edits, then read back the result. Return changed IDs, failed steps and the evidence needed to decide. Keep saves, publishing and work on other shots outside a trial.
 - Stop on the first failure. A batch can leave earlier edits applied. After a timeout, reconnect or user intervention, re-read live state and reconcile it with the requested result. Resume only missing steps. Preserve competing edits and flag unresolved conflicts.
 - At task completion, release temporary clients or workers started for the task when safe. Leave the artist's apps, managed connections and unsaved work intact.

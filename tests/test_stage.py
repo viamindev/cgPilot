@@ -226,6 +226,26 @@ class Gates(unittest.TestCase):
         self.assertIn("Gatekeeper verdict is BLOCK.", problems)
         self.assertTrue(any("Open FIX: sedan" in p for p in problems))
 
+    def test_same_round_recheck_closes_a_fix_by_subject(self):
+        self.prod.init()
+        self.prod.enter("brief")
+        self.prod.passed("brief", artist="a")
+        self.prod.enter("layout")
+        folder = self.capture("layout", frames=[1])
+        self.review("layout", "KEEP | reference: motel\nKEEP | sedan: scale\nFIX | sedan: floats at f48\n"
+                              "FIX | roof: tiles missing\n")
+        (folder / "reviews/reviewer-recheck1.md").write_text("KEEP | sedan: wheel touches asphalt\n")
+        problems, decisions = self.prod.check("layout")
+        self.assertEqual([(v, c) for v, c, _ in decisions],
+                         [("KEEP", "reference: motel"), ("FIX", "roof: tiles missing"),
+                          ("KEEP", "sedan: wheel touches asphalt")])
+        self.assertTrue(any("Open FIX: roof" in p for p in problems))
+        (folder / "reviews/reviewer-recheck2.md").write_text("KEEP | roof: tiles present\n")
+        (folder / "reviews/gatekeeper-notes.md").write_text("FIX | sedan: stays open from another role\n")
+        problems, _ = self.prod.check("layout")
+        self.assertEqual([p for p in problems if "Open" in p], ["Open FIX: sedan: stays open from another role "
+                                                               "(gatekeeper-notes.md)"])
+
     def test_models_plan_fixes_six_angles_and_wire_per_hero(self):
         self.prod.init()
         self.prod.enter("brief")

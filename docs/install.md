@@ -26,6 +26,20 @@ Install the skill and all four roles from the plugin marketplace. This needs Cla
 
 Start a new session and type `/cgPilot:cgpilot` with your brief. The roles are `cgPilot:cgpilot-reviewer`, `cgPilot:cgpilot-motion-reviewer`, `cgPilot:cgpilot-gatekeeper` and `cgPilot:cgpilot-scout`. Update with `claude plugin update cgPilot@cgpilot`. Keep one Claude Code install method: the plugin next to linked roles lists each role twice.
 
+### Blender in Claude Code
+
+Run Claude Code on the machine that runs Blender, in the terminal, the desktop app or a Remote Control session, from the project folder. The local session also searches the web for references and assets. Keep cloud sessions for optional long research, planning and review. A cloud session reaches Blender through a relay, adds a network round trip to every call and copies every render before anyone can see it. Add the [MCP for Blender](https://pypi.org/project/mcp-for-blender/) server to the project's `.mcp.json`:
+
+```json
+{
+  "mcpServers": {
+    "blender": { "command": "uvx", "args": ["mcp-for-blender"] }
+  }
+}
+```
+
+Keep the addon current with `get_addon_status(update=True)` and leave its auto-start preference on, so Blender serves MCP as soon as it opens a file. Then the lead can open the scene itself with `python3 scripts/blender_batch.py launch <file.blend>` and run each edit, snapshot and reference compare in [one shell call](../skills/cgpilot/references/blender.md#fast-loop).
+
 ## Quick start in Codex
 
 Paste this into Codex with the [skill installer](https://learn.chatgpt.com/docs/build-skills) available. This installs the skill alone: planning, critique and solo production. [Stage gates](stages.md) need the Reviewer and Gatekeeper roles, so use the [full setup](#full-setup-with-all-roles) for production.
