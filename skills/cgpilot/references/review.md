@@ -2,6 +2,8 @@
 
 Start at delivery size. Name what works, locate the largest visible issue and recommend a correction with a decisive test. Compare one variable at a time in matched conditions. Keep A/B labels stable. Show requested milestones. Wait at explicit approval points.
 
+After each major shot review, [read the scene](direction.md#read-the-scene). Separate required fixes from optional ideas. Propose up to three additions, changes or cuts ranked by visible benefit against effort and compute cost. Give each a quick test. If none earns its cost, say so.
+
 ## Shot previews
 
 Build lighting, materials and effects for the [final renderer](rendering.md). Check composition, timing and dynamics in short viewport playback. Use a matched still for small visual edits.

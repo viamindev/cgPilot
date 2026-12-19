@@ -1,6 +1,12 @@
 # Reference matching and art direction
 
-Read the thumbnail, grayscale values, delivery frame and critical crop. Identify the first and second points of attention and protect quiet space. Fix action, visibility, scale and support before polish. Test hiding a distraction before rebuilding it.
+Read the thumbnail, grayscale values, delivery frame and critical crop. Identify the first and second points of attention and protect quiet space. Fix action, visibility, scale and support before polish.
+
+## Read the scene
+
+At delivery size, follow the viewer’s eye. What do they feel and expect next? Compare with the brief. Try removing a distraction before adding a cue.
+
+Infer past activity from visible traces of use, age and care. Follow each major force or event across affected surfaces, light and motion. Check where its effects start, fade or lag. Look for artificial uniformity in wear, spacing, reflections, lighting or stillness. Preserve deliberate stylization and empty space.
 
 ## Match the camera
 

@@ -59,6 +59,8 @@ Never write a reviewer or Gatekeeper report yourself. If a role is unavailable, 
 
 ## Review depth
 
+At major shot milestones, include [creative feedback](review.md#creative-review) in the artist update. Optional ideas never block a gate.
+
 | Depth | Stages | Evidence |
 | --- | --- | --- |
 | Light | Layout | Solid stills through the shot camera, proxy playblast |
