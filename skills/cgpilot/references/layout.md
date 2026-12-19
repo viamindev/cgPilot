@@ -27,7 +27,7 @@ Share scenes across related angles. Separate independent, locked or heavy shots.
 
 ## Render and compositing handoff
 
-Under `Renders/<ID>/` use `Passes/v###/` for multilayer EXRs or aligned split channels. Add `Beauty/v###/` under the same version only if required. Test the [destination importer](rendering.md#passes) first.
+Under `Renders/<ID>/` use `Passes/v###/` for one multilayer EXR per frame (`<ID>_v###_####.exr`). Add `Beauty/v###/` under the same version only if required. Test the [destination importer](rendering.md#passes) first.
 
 For new [EffectCraft projects](craft.md#effectcraft), put the shared master in `Comp/`, for example `Comp/MASTER_COMP.ecproj`. Keep existing masters and per-shot projects in place.
 

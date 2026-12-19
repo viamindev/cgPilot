@@ -15,9 +15,13 @@ On limited hardware use one job, instance repeated geometry, reduce distant deta
 
 Before queueing, [test](craft.md#compositing-and-editing) the [comp handoff](layout.md#render-and-compositing-handoff) from render through export. Start with beauty. Add only needed controls.
 
-- Selection — Named mattes or stable unique object colors. Test edges, transparency and persistence. Preserve exact IDs without grading or lossy compression.
+Write one multilayer OpenEXR per frame with lossless ZIP compression. Store every channel as 16-bit float (HALF), including depth and motion vectors. Keep color scene-linear, data ungraded, native channel names and metadata intact.
+
+- Selection — Use named object or material mattes or stable unique colors representable in HALF. Test edges, transparency and persistence. Exclude Cryptomatte because its IDs require 32-bit precision. Omit light groups by default.
 - Post blur — Sharp beauty, vectors and depth. Check units, direction, moving camera, occlusions and shutter. Avoid double blur.
-- Depth, emission or light groups — Match the requested adjustments. Verify names, data precision, linear color, alpha convention, dimensions, aspect, numbering, FPS and handles. Keep data passes ungraded.
+- Add depth for depth effects and emission for glow as needed.
+
+Inspect the test frame’s header for HALF on every channel. Check range and precision in comp, especially distant depth and fast motion. Resolve overflow, banding or forced full precision before queueing. Verify alpha, dimensions, aspect, numbering, FPS and handles.
 
 ## Check each shot
 

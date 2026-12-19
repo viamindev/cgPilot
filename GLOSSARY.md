@@ -14,6 +14,9 @@ Terms used across the skill, agents and docs. One definition each.
 | Evidence plan | The file list `stage.py plan` writes for a round. Every listed file must exist before the gate can pass. |
 | Hero | A model that carries the shot. Heroes get six fixed angles and a wireframe at Models. |
 | Elements list | `elements.md` from Layout: every element the frame needs, marked hero, support or background. |
+| OpenEXR | Image format that can store multiple render passes in one file. |
+| HALF | A 16-bit floating-point channel in OpenEXR. |
+| Cryptomatte | Selection data with 32-bit identifiers. Use ordinary mattes for HALF delivery. |
 | Manifest | `manifest.json`, a read-only dump of scene objects, materials, rigs and render settings. |
 | KEEP | A reviewer decision that clears one check for the current stage only. |
 | FIX | A visible defect that blocks the gate until corrected and rechecked by the same role. |

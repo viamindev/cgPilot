@@ -65,13 +65,13 @@
 <path d="M429 495H447" fill="none" stroke="#24211d" stroke-width="1.9" marker-end="url(#go)"/>
 <text x="477" y="502" text-anchor="middle" font-family="Golos Text,Helvetica Neue,Arial,sans-serif" font-weight="600" font-style="normal" font-size="21" fill="#24211d" textLength="26.5" lengthAdjust="spacingAndGlyphs">H1</text>
 </g>
-<g aria-label="Light or haze → Lead → Light groups, emission or Z → H1">
+<g aria-label="Light or haze → Lead → Object masks, emission or Z → H1">
 <path d="M43 577H80" fill="none" stroke="#24211d" stroke-width="1.9" marker-end="url(#go)"/>
 <ellipse cx="43" cy="577" rx="3.8" ry="3.8" stroke="#24211d" stroke-width="0" fill="#24211d"/>
 <text x="94" y="572" text-anchor="start" font-family="Golos Text,Helvetica Neue,Arial,sans-serif" font-weight="600" font-style="normal" font-size="20" fill="#24211d" textLength="124.4" lengthAdjust="spacingAndGlyphs">Light or haze</text>
 <path d="M265 565H290" fill="none" stroke="#24211d" stroke-width="1.9" marker-end="url(#go)"/>
 <text x="301" y="572" text-anchor="start" font-family="Georgia,Times New Roman,serif" font-weight="400" font-style="italic" font-size="22" fill="#24211d" textLength="38.9" lengthAdjust="spacingAndGlyphs">Lead</text>
-<text x="94" y="604" text-anchor="start" font-family="Golos Text,Helvetica Neue,Arial,sans-serif" font-weight="400" font-style="normal" font-size="21" fill="#24211d" textLength="273.1" lengthAdjust="spacingAndGlyphs">Light groups, emission or Z</text>
+<text x="94" y="604" text-anchor="start" font-family="Golos Text,Helvetica Neue,Arial,sans-serif" font-weight="400" font-style="normal" font-size="21" fill="#24211d" textLength="273.1" lengthAdjust="spacingAndGlyphs">Object masks, emission or Z</text>
 <path d="M429 601H447" fill="none" stroke="#24211d" stroke-width="1.9" marker-end="url(#go)"/>
 <text x="477" y="608" text-anchor="middle" font-family="Golos Text,Helvetica Neue,Arial,sans-serif" font-weight="600" font-style="normal" font-size="21" fill="#24211d" textLength="26.5" lengthAdjust="spacingAndGlyphs">H1</text>
 </g>
