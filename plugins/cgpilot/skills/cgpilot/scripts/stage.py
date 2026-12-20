@@ -36,6 +36,16 @@ def report_order(path):
     return role, bool(_), kind.zfill(3), path.name
 
 
+def work_subjects(decisions, role):
+    """Only result reports and their same-round rechecks count as work."""
+    subjects = set()
+    for _, check, report in decisions:
+        name = Path(report).stem.lower().replace("_", "-").removeprefix("cgpilot-")
+        if re.fullmatch(role + r"(?:-recheck[0-9]+)?", name) and not REFERENCE.match(check):
+            subjects.add(check.partition(":")[0].strip().lower())
+    return subjects
+
+
 def settle_rechecks(decisions):
     """A same-round recheck by the same role replaces that role's earlier decisions on the same subject.
     The subject is the text before the first colon, such as 'sedan' in 'sedan: rear wheel floats'."""
@@ -274,6 +284,8 @@ class Production:
                         problems.append(str(exc))
                     else:
                         required = ["reference", "completeness", *evidence["heroes"]]
+                elif stage == "rig":
+                    required = evidence.get("heroes", [])
                 for name in evidence["files"]:
                     path = folder / "evidence" / name
                     if not path.is_file() or path.stat().st_size == 0:
@@ -291,6 +303,13 @@ class Production:
         elif stage in REFERENCE_STAGES and decisions and not any(REFERENCE.match(c) for _, c, _ in decisions):
             problems.append("No reference decision. The stage's reviewer judges the reference first: "
                             "KEEP | reference: <subject>.")
+        if stage in ("rig", "animation"):
+            motion = work_subjects(decisions, "motion-reviewer")
+            if not motion:
+                problems.append(f"Missing Motion Reviewer decision on the {stage}.")
+            problems.extend(f"Missing Rig decision: {hero}" for hero in required if hero.lower() not in motion)
+            if stage == "animation" and not work_subjects(decisions, "reviewer"):
+                problems.append("Missing Reviewer decision on the animation.")
         if stage != "models" or required:
             problems += self.reused_evidence(stage, info)
         waived = {w["check"] for w in info["waivers"] if w["round"] == info["round"]}

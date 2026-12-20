@@ -1,80 +1,66 @@
-<p align="center">
-  <a href="https://x.com/viamindev"><img src="docs/images/contact-x.svg" height="44" alt="X · @viamindev"></a> &nbsp;
-  <a href="https://t.me/viaminds"><img src="docs/images/contact-telegram.svg" height="44" alt="Telegram · @viaminds"></a> &nbsp;
-  <a href="mailto:mail@viamind.agency"><img src="docs/images/contact-email.svg" height="44" alt="mail@viamind.agency"></a>
-</p>
+<picture><source media="(max-width: 640px)" srcset="docs/images/readme/hero-mobile.svg"><img src="docs/images/readme/hero.svg" width="100%" alt="cgPilot — Claude, Codex, Blender, ArtCraft"></picture>
 
-<h1 align="center">cgPilot</h1>
+A [Codex](https://openai.com/codex/) and [Claude Code](https://claude.ai/) skill for [Blender](https://www.blender.org/) shot production, with independent reviews of framing, shading and motion.
 
-<p align="center">
-  <strong>Traditional 3D animation with open-source tools.</strong><br>
-  You direct the shot. AI helps with the routine work.
-</p>
+[**Install**](#quick-start) &nbsp; / &nbsp; [Pipeline](#the-pipeline) &nbsp; / &nbsp; [Shot review](#built-with-cgpilot) &nbsp; / &nbsp; [Русский](README.ru.md)
 
-<p align="center">
-  <a href="#the-pipeline">Pipeline</a> ·
-  <a href="#decision-paths">Decision paths</a> ·
-  <a href="#quick-start"><strong>Quick start</strong></a> ·
-  <a href="README.ru.md" lang="ru">Русский</a>
-</p>
-
-<p align="center">
-  <a href="docs/images/alder-creek-final.webp"><img src="docs/images/alder-creek-final.webp" width="100%" alt="A black Impala turns toward Alder Creek Motel. Red taillights and amber windows reflect on wet asphalt."></a><br>
-  <sub><strong>Alder Creek Motel</strong> &nbsp; · &nbsp; Blender Cycles + EffectCraft</sub>
-</p>
-
-**cgPilot is a skill for Codex and Claude Code.** No video generator is involved. Blender renders each frame from an editable 3D scene. You can move the camera, adjust a hand pose or relight the shot while keeping the rest of the work intact.
-
-AI helps find models and textures, check licenses, organize files and flag missing frames. You set the creative direction and approve the result.
-
-<p align="center"><sub>Brief &nbsp;→&nbsp; Layout &nbsp;→&nbsp; Models &nbsp;→&nbsp; Lookdev &nbsp;→&nbsp; Rig &nbsp;→&nbsp; Animation &nbsp;→&nbsp; Render and post &nbsp;→&nbsp; Final review</sub></p>
-
-## Built with cgPilot
-
-<p align="center">
-  <a href="https://raw.githubusercontent.com/viamindev/cgPilot/main/docs/images/alder-creek-breakdown.mp4"><img src="docs/images/alder-creek-breakdown.webp" width="100%" alt="Scene assembly, wireframe, car animation, depth, emission and wet road mask, followed by the finished shot."></a><br>
-  <sub><strong>Shot breakdown</strong> &nbsp; · &nbsp; <a href="https://raw.githubusercontent.com/viamindev/cgPilot/main/docs/images/alder-creek-breakdown.mp4">Watch with sound · MP4 · 34 s</a></sub>
-</p>
-
-Cars, roadside props and layers of trees give the shot depth. PBR maps shape the reflections on wet asphalt, timber and roof tiles. EffectCraft handles the final grade.
-
-### One turn, two views
-
-<p align="center">
-  <a href="docs/images/alder-creek-steering.webp"><img src="docs/images/alder-creek-steering.webp" width="55.65%" alt="Driver’s view of both hands changing grip through a turn."></a>
-  <a href="docs/images/alder-creek-framing.webp"><img src="docs/images/alder-creek-framing.webp" width="42.4%" alt="Side view of the hands and wheel. The orange outline shows the camera’s field of view."></a><br>
-  <sub><strong>Driver’s view</strong> &nbsp; / &nbsp; <strong>Side view</strong> with camera framing</sub>
-</p>
-
-Watch the hand that lets go. The other hand takes the load while the free hand swings around and settles on the rim. The side view reveals **wrist angles, fingertip contact and inertia** beyond the camera frame.
+<p><a href="https://raw.githubusercontent.com/viamindev/cgPilot/main/docs/images/alder-creek-breakdown.mp4"><img src="docs/images/alder-creek-final.webp" width="100%" alt="A black Impala turns toward Alder Creek Motel. Red taillights and amber windows reflect on wet asphalt."></a><br>
+<sub><strong>Alder Creek Motel</strong> · Cycles + EffectCraft · <a href="https://raw.githubusercontent.com/viamindev/cgPilot/main/docs/images/alder-creek-breakdown.mp4">Breakdown 00:34</a></sub></p>
 
 ## The pipeline
 
-Build, light, animate and render each shot in **Blender**. Composite render passes, mask individual objects and grade the image in **EffectCraft**. Design and mix the sound in **SoundCraft**, then cut the sequence in **FilmCraft**.
+<p align="center">
+  <a href="https://raw.githubusercontent.com/viamindev/cgPilot/main/docs/images/alder-creek-breakdown.mp4"><img src="docs/images/alder-creek-breakdown.webp" width="100%" alt="Scene assembly, wireframe, car animation, depth, emission and wet road mask, followed by the finished shot."></a><br>
+  <sub><strong>Alder Creek Motel</strong> &nbsp; · &nbsp; <a href="https://raw.githubusercontent.com/viamindev/cgPilot/main/docs/images/alder-creek-breakdown.mp4">Watch with sound · MP4 · 34 s</a></sub>
+</p>
 
-You approve the **brief, camera and final delivery**. Only the **Lead** edits the scene. Four specialists research assets and review the work independently.
+The Lead edits the Blender scene. Scout researches assets and rights. Two reviewers check the image and motion. The Gatekeeper audits each review before the stage closes.
 
-**Every stage starts from real references.** Before building, the Lead gathers what that stage needs: camera and staging frames, photos and dimensions of each hero, material and light photos, motion footage, a grade target and sound recordings. A reviewer confirms they hold before work begins, and the gate stays closed without that decision.
+<a href="docs/images/flow-en.svg"><picture><source media="(max-width: 760px)" srcset="docs/images/readme/pipeline-mobile.svg"><img src="docs/images/readme/pipeline.svg" width="100%" alt="Brief and Layout lead to Models. Lookdev runs alongside Rig and Animation. Finish waits for both branches, then Final review. See the review criteria below."></picture></a>
 
-<p align="center"><a href="docs/images/flow-en.svg"><picture><source media="(max-width: 640px)" srcset="docs/images/compact-flow-en-mobile.svg"><img width="94%" src="docs/images/compact-flow-en.svg" alt="Full flowchart from brief to delivery. Diamonds mark decisions. Dashed arrows lead back to a correction. A section shows that every stage starts from references a reviewer keeps, and fixes are captured again."></picture></a></p>
+[**Full decision tree**](docs/images/flow-en.svg) · [Review criteria](docs/stages.md) · [Decision paths](#decision-paths)
 
-[Open the full-size flowchart](docs/images/flow-en.svg)
+**Brief, Layout and Final review** require artist approval. The review cycle applies to all active stages except Brief. From Layout through Finish, reviewers first check references. The other five stages can be skipped with a recorded reason. Their dependencies still apply.
+
+**What changes after a revision?** Reopening Lookdev for a shader fix invalidates completed Finish and Final review. Rig and Animation stay approved. Reopening Models affects both branches.
+
+[Dependencies in code](skills/cgpilot/scripts/stage.py)
 
 <details>
-<summary><strong>Team and overview</strong></summary>
+<summary><strong>Review criteria by stage</strong></summary>
 
-<p align="center">
-<picture>
-  <source media="(max-width: 640px)" srcset="docs/images/stages-en-compact.svg">
-  <img src="docs/images/stages-en.svg" width="90%" alt="Brief, Layout and Models lead to Lookdev alongside Rig and Animation. Both branches feed Finish and Final review. Scout researches for the Lead. Reviewer and Motion Reviewer return findings to the Lead. Gatekeeper audits the record. A bracket notes that every stage starts from references a reviewer keeps.">
-</picture>
-</p>
+| Stage | Review material |
+| --- | --- |
+| Brief | Scope, references and artist approval |
+| Layout | Camera, proxies at scale, timing beats and a shot element list |
+| Models | Six fixed views and a wireframe per hero asset |
+| Lookdev | Separate material and lighting checks in the final renderer |
+| Rig & animation | Pivots, travel limits, skin weights and contact through the full action |
+| Finish & final review | Matched render and comp frames, then playback at delivery speed |
+
+The artist approves the brief. All other active stages require a plan, evidence, reviewer decisions and a Gatekeeper verdict. Only the Lead edits the shot. Scout checks asset sources and rights. Reviewers flag defects (`FIX`) or request missing views (`NEEDS EVIDENCE`). The Gatekeeper audits the record before `stage.py pass` can close the stage.
 
 </details>
 
-The **Reviewer** judges how every stage looks: camera and staging, the whole shot before single models, light and materials in the final renderer, then render, comp and edit. The **Motion Reviewer** checks anything that bends, turns or moves. It covers people and animals down to an isolated hand, and mechanisms from a door hinge to steering and suspension. It always starts from **real reference**: footage of the same action, speed and load, or the real machine's specifications, checked against its own web research. Without reference that holds, motion stays open.
+<details>
+<summary><strong>Tools and references</strong></summary>
+
+Build, light, animate and render each shot in **Blender**. Composite render passes, mask individual objects and grade the image in **EffectCraft**. Design and mix the sound in **SoundCraft**, then cut the sequence in **FilmCraft**.
+
+**Layout through Finish require a reference check before work starts.** Before building, the Lead gathers what that stage needs: camera and staging frames, photos and dimensions of each hero, material and light photos, motion footage, a grade target and sound recordings. A reviewer confirms they hold before work begins, and the gate stays closed without that decision.
+
+[Detailed flowchart](docs/images/flow-en.svg) · [Roles](docs/install.md#roles) · [Render handoff](skills/cgpilot/references/layout.md#render-and-compositing-handoff)
+
+</details>
+
+<details>
+<summary><strong>Who checks the shot and how fixes work</strong></summary>
+
+**Reviewer** judges how every stage looks: camera and staging, the whole shot before single models, light and materials in the final renderer, then render, comp and edit. The **Motion Reviewer** checks anything that bends, turns or moves. It covers people and animals down to an isolated hand, and mechanisms from a door hinge to steering and suspension. It always starts from **real reference**: footage of the same action, speed and load, or the real machine's specifications, checked against its own web research. Without reference that holds, motion stays open.
 
 A `FIX` sends the Lead back to the cause for a correction and a matched recheck. `NEEDS EVIDENCE` calls for the missing view. The **Gatekeeper** audits the files and decisions. A `BLOCK` keeps the stage open.
+
+</details>
 
 <details>
 <summary><strong>Models and reasoning effort by role</strong></summary>
@@ -91,7 +77,8 @@ A `FIX` sends the Lead back to the cause for a correction and a matched recheck.
 
 </details>
 
-### From source to close-up
+<details>
+<summary><strong>From source to close-up</strong></summary>
 
 The Lead checks the project and shared library first. **Scout** researches missing models and PBR textures separately. Model searches start on Fab Free and can extend to **any permitted source**, from stock sites to an artist’s own catalog. Check commercial use and source redistribution separately.
 
@@ -116,7 +103,73 @@ The Lead checks the project and shared library first. **Scout** researches missi
 
 </details>
 
+</details>
+
+## Built with cgPilot
+
+[Final frame](docs/images/alder-creek-final.webp) &nbsp; · &nbsp; Blender Cycles + EffectCraft
+
+**Where did the reflection disappear?** Compare the same frame in the Cycles beauty and the final comp. If the reflection is present in the beauty, inspect the wet road mask and grade in EffectCraft. If it is missing, check roughness and lighting in Blender.
+
+<details>
+<summary><strong>Example revision request · SH010</strong></summary>
+
+> **Revision request** · The taillight reflection disappears on the wet road. Compare the Cycles beauty and the comp at frame 108. If the reflection survives in the beauty, check the road matte and grade in EffectCraft. Otherwise, check roughness and lighting in Blender. Keep the approved camera and animation. Return a 1:1 crop and the full frame before and after the fix.
+
+</details>
+
+### Motion review · Steering contact
+
+<p align="center">
+  <a href="docs/images/alder-creek-steering.webp"><img src="docs/images/alder-creek-steering.webp" width="55.65%" alt="Driver’s view of both hands changing grip through a turn."></a>
+  <a href="docs/images/alder-creek-framing.webp"><img src="docs/images/alder-creek-framing.webp" width="42.4%" alt="Side view of the hands and wheel. The orange outline shows the camera’s field of view."></a><br>
+  <sub><strong>Driver’s view</strong> &nbsp; / &nbsp; <strong>Side view</strong> with camera framing</sub>
+</p>
+
+Check the grip transfer from both angles. The driver’s view shows when the fingers release. The side view exposes wrist rotation and fingertip sliding outside the camera frustum.
+
+## Quick start
+
+Windows, macOS or Linux, Python 3.11+ and [Blender connected via MCP](https://pypi.org/project/mcp-for-blender/). For gated production, use the [full setup](docs/install.md#full-setup-with-all-roles) or the Claude Code plugin. Choose one method per client.
+
+<details>
+<summary><strong>Codex</strong></summary>
+
+Run in a terminal.
+
+```sh
+codex plugin marketplace add viamindev/cgPilot
+codex plugin add cgpilot@cgpilot
+```
+
+In a new session, type `$`, choose **cgpilot** and add your shot brief. The plugin installs the skill alone. For independent reviews, [add the four roles](docs/install.md#full-setup-with-all-roles).
+
+</details>
+
+<details>
+<summary><strong>Claude Code</strong></summary>
+
+Run in Claude Code 2.1.275 or later. This includes all four roles.
+
+```text
+/plugin install cgPilot --marketplace viamindev/cgPilot
+```
+
+Start a new session and enter `/cgPilot:cgpilot` followed by your shot brief.
+
+</details>
+
+<details>
+<summary><strong>Windows · PowerShell installer</strong></summary>
+
+Follow the [PowerShell setup](docs/install.md#windows) to install the skill and all four roles without admin rights.
+
+</details>
+
 ## Decision paths
+
+<details>
+<summary><strong>Open the nine decision trees</strong></summary>
 
 Follow the code at the end of each arrow. For example, a missing highlight at final review goes through **G1 → G3**. A shader issue returns to **D1**. A compositing issue returns to **H2**. Approved animation carries forward.
 
@@ -230,34 +283,12 @@ Follow the code at the end of each arrow. For example, a missing highlight at fi
 
 [Stages and roles](docs/stages.md) · [Return rules](skills/cgpilot/references/gates.md#returns)
 
-## Quick start
-
-Windows, macOS and Linux · Python 3.11+ · Blender via MCP.
-
-**[Windows · PowerShell](docs/install.md#windows)** — install the skill and four roles without admin rights. From the checkout, run `py -3 install.py codex` or `py -3 install.py claude`. Choose one install method per client.
-
-**Claude Code** · skill and all four roles, version 2.1.275 or later
-
-```text
-/plugin install cgPilot --marketplace viamindev/cgPilot
-```
-
-Start a new session and type `/cgPilot:cgpilot` with your brief.
-
-**Codex** · skill
-
-```sh
-codex plugin marketplace add viamindev/cgPilot
-codex plugin add cgpilot@cgpilot
-```
-
-In a new session, type `$`, pick cgpilot and add your brief. For stage gates, add the roles from the [full setup](docs/install.md#full-setup-with-all-roles).
-
-**Example brief**
-
-> A black sedan turns off the highway into a motel lot. Rain is heard before the car appears. Hold on the red reflections. One six-second shot, 16:9, 4K.
+</details>
 
 ## Roadmap
+
+<details>
+<summary><strong>Planned features and examples</strong></summary>
 
 - **Simulations**: cloth, hair and fur, liquids, particles such as rain, snow and dust, smoke, fire and destruction, all with physically correct behavior. Each follows the same stages: real references first, then independent review.
 - **Characters**: facial animation and lip sync to dialogue. Motion capture import, cleanup and retargeting, including capture from video.
@@ -268,6 +299,8 @@ In a new session, type `$`, pick cgpilot and add your brief. For stage gates, ad
 - **DaVinci Resolve**: working rules for editing, color grading and compositing.
 - **Examples**: more sample projects in other genres, with video breakdowns.
 
+</details>
+
 ## Documentation
 
 [Installation](docs/install.md) · [Stages and gates](docs/stages.md) · [Production guide](docs/guide.md) · [Glossary](GLOSSARY.md) · [Contributing](CONTRIBUTING.md)
@@ -276,10 +309,16 @@ In a new session, type `$`, pick cgpilot and add your brief. For stage gates, ad
 
 <p align="center">
   <strong>Free and open-source production tools</strong><br>
-  Blender · EffectCraft · FilmCraft · SoundCraft · Python · FFmpeg
+  Blender · <a href="https://getartcraft.dev/">ArtCraft</a> (EffectCraft · FilmCraft · SoundCraft) · Python · FFmpeg
 </p>
 
 <p align="center"><sub>
   <a href="LICENSE">MIT license</a> &nbsp; · &nbsp; <a href="https://github.com/viamindev/cgPilot/actions/workflows/check.yml">Tests</a> &nbsp; · &nbsp; <a href="docs/guide.md#tools-and-licenses">Tool licenses</a> &nbsp; · &nbsp; <a href="docs/guide.md#assets">Asset rights</a><br>
   AI services may cost extra. Check commercial use and redistribution rights for each asset.
 </sub></p>
+
+<p align="center">
+  <a href="https://x.com/viamindev"><img src="docs/images/contact-x.svg" height="44" alt="X · @viamindev"></a> &nbsp;
+  <a href="https://t.me/viaminds"><img src="docs/images/contact-telegram.svg" height="44" alt="Telegram · @viaminds"></a> &nbsp;
+  <a href="mailto:mail@viamind.agency"><img src="docs/images/contact-email.svg" height="44" alt="mail@viamind.agency"></a>
+</p>

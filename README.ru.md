@@ -1,76 +1,60 @@
-<p align="center">
-  <a href="https://x.com/viamindev"><img src="docs/images/contact-x.svg" height="44" alt="X · @viamindev"></a> &nbsp;
-  <a href="https://t.me/viaminds"><img src="docs/images/contact-telegram.svg" height="44" alt="Telegram · @viaminds"></a> &nbsp;
-  <a href="mailto:mail@viamind.agency"><img src="docs/images/contact-email.svg" height="44" alt="mail@viamind.agency"></a>
-</p>
+<picture><source media="(max-width: 640px)" srcset="docs/images/readme/hero-mobile.svg"><img src="docs/images/readme/hero.svg" width="100%" alt="cgPilot — Claude, Codex, Blender, ArtCraft"></picture>
 
-<h1 align="center">cgPilot</h1>
+Навык для [Codex](https://openai.com/codex/) и [Claude Code](https://claude.ai/), который помогает ставить шоты в [Blender](https://www.blender.org/) и независимо проверять композицию, шейдинг и движение.
 
-<p align="center">
-  <strong>Классическая 3D-анимация на открытом ПО.</strong><br>
-  Вы ставите кадр. ИИ помогает с рутиной.
-</p>
+[**Установка**](#быстрый-старт) &nbsp; / &nbsp; [Этапы](#пайплайн) &nbsp; / &nbsp; [Разбор](#как-собирали-шот) &nbsp; / &nbsp; [English](README.md)
 
-<p align="center">
-  <a href="#пайплайн">Пайплайн</a> ·
-  <a href="#маршруты">Маршруты</a> ·
-  <a href="#быстрый-старт"><strong>Быстрый старт</strong></a> ·
-  <a href="README.md" lang="en">English</a>
-</p>
-
-<p align="center">
-  <a href="docs/images/alder-creek-final.webp"><img src="docs/images/alder-creek-final.webp" width="100%" alt="Чёрная Impala сворачивает к мотелю Alder Creek. На мокром асфальте отражаются красные фонари и тёплый свет окон."></a><br>
-  <sub><strong>Alder Creek Motel</strong> &nbsp; · &nbsp; Blender Cycles + EffectCraft</sub>
-</p>
-
-**cgPilot — навык для Codex и Claude Code.** Видео не генерируется по промпту. Blender рендерит каждый кадр из 3D-сцены. В ней можно переставить камеру, поправить движение руки или изменить свет, сохранив остальную работу.
-
-ИИ помогает искать модели и текстуры, проверять лицензии, раскладывать файлы по папкам и находить пропущенные кадры. Вы задаёте художественное направление и утверждаете результат.
-
-<p align="center"><sub>Бриф &nbsp;→&nbsp; Компоновка &nbsp;→&nbsp; Модели &nbsp;→&nbsp; Свет и материалы &nbsp;→&nbsp; Риг &nbsp;→&nbsp; Анимация &nbsp;→&nbsp; Рендер и пост &nbsp;→&nbsp; Финальная проверка</sub></p>
-
-## Как собирали шот
-
-<p align="center">
-  <a href="https://raw.githubusercontent.com/viamindev/cgPilot/main/docs/images/alder-creek-breakdown.mp4"><img src="docs/images/alder-creek-breakdown.webp" width="100%" alt="Сборка сцены, сетка, анимация машины, глубина, свечение и маска мокрого асфальта. В конце — готовый шот."></a><br>
-  <sub><strong>Разбор шота</strong> &nbsp; · &nbsp; <a href="https://raw.githubusercontent.com/viamindev/cgPilot/main/docs/images/alder-creek-breakdown.mp4">Смотреть со звуком · MP4 · 34 с</a></sub>
-</p>
-
-На переднем плане — отражения задних фонарей, дальше — машины, вывеска и фасад мотеля. За крышей в дымке теряются ряды деревьев. Чтобы мокрый асфальт, дерево и черепица по-разному отражали свет, для каждой поверхности подобрали свои PBR-карты. Цветокоррекцию сделали в EffectCraft.
-
-### Один поворот с двух ракурсов
-
-<p align="center">
-  <a href="docs/images/alder-creek-steering.webp"><img src="docs/images/alder-creek-steering.webp" width="55.65%" alt="Вид с места водителя. Во время поворота руки перехватывают руль."></a>
-  <a href="docs/images/alder-creek-framing.webp"><img src="docs/images/alder-creek-framing.webp" width="42.4%" alt="Руки и руль сбоку. Оранжевые линии показывают границы поля зрения камеры."></a><br>
-  <sub><strong>Глазами водителя</strong> &nbsp; / &nbsp; <strong>Сбоку</strong> с границами кадра</sub>
-</p>
-
-Посмотрите, как водитель перехватывает руль. Одна рука принимает нагрузку, другая по инерции продолжает движение и снова ложится на обод. Сбоку легче проверить **положение кисти и контакт пальцев с рулём**, даже когда руки выходят за границы кадра.
+<p><a href="https://raw.githubusercontent.com/viamindev/cgPilot/main/docs/images/alder-creek-breakdown.mp4"><img src="docs/images/alder-creek-final.webp" width="100%" alt="Чёрная Impala сворачивает к мотелю Alder Creek. На мокром асфальте отражаются красные фонари и тёплый свет окон."></a><br>
+<sub><strong>Alder Creek Motel</strong> · Cycles + EffectCraft · <a href="https://raw.githubusercontent.com/viamindev/cgPilot/main/docs/images/alder-creek-breakdown.mp4">Разбор 00:34</a></sub></p>
 
 ## Пайплайн
 
-В **Blender** команда собирает сцену, ставит свет и камеру, анимирует и рендерит шоты. В **EffectCraft** собирает кадр из пассов и корректирует цвет по маскам объектов. За саунд-дизайн и сведение отвечает **SoundCraft**, за монтаж — **FilmCraft**.
-
-Вы утверждаете **бриф, ракурс и готовый шот**. Сцену собирает и правит только ведущий агент **Lead**. Остальные помогают с поиском ассетов и независимо оценивают результат.
-
-**Каждый этап начинается с реальных референсов.** Прежде чем строить, Lead собирает то, что нужно этому этапу: кадры для камеры и мизансцены, фото и размеры каждого ключевого объекта, фото материалов и света, видео движения, целевой грейд и записи звука. Ревьюер подтверждает, что референсы подходят, и только потом начинается работа. Без этого решения этап не закроется.
-
-<p align="center"><a href="docs/images/flow-ru.svg"><picture><source media="(max-width: 640px)" srcset="docs/images/compact-flow-ru-mobile.svg"><img width="94%" src="docs/images/compact-flow-ru.svg" alt="Общая блок-схема от брифа до сдачи шота. Ромбы обозначают выбор, пунктир возвращает к исправлению. Отдельный блок показывает: каждый этап начинается с референсов, принятых ревьюером, а после исправлений кадры снимаются заново."></picture></a></p>
-
-[Развернуть подробную схему](docs/images/flow-ru.svg)
-
-<details>
-<summary><strong>Команда и короткая схема</strong></summary>
-
 <p align="center">
-<picture>
-  <source media="(max-width: 640px)" srcset="docs/images/stages-ru-compact.svg">
-  <img src="docs/images/stages-ru.svg" width="90%" alt="Бриф, компоновка и модели. Свет и материалы идут параллельно с ригом и анимацией. Обе ветки ведут к рендеру и финальной проверке. Scout помогает Lead искать материалы. Reviewer и Motion Reviewer возвращают замечания ведущему. Gatekeeper проверяет отчёты. Скобка под этапами напоминает: каждый начинается с референсов, принятых ревьюером.">
-</picture>
+  <a href="https://raw.githubusercontent.com/viamindev/cgPilot/main/docs/images/alder-creek-breakdown.mp4"><img src="docs/images/alder-creek-breakdown.webp" width="100%" alt="Сборка сцены, сетка, анимация машины, глубина, свечение и маска мокрого асфальта. В конце — готовый шот."></a><br>
+  <sub><strong>Alder Creek Motel</strong> &nbsp; · &nbsp; <a href="https://raw.githubusercontent.com/viamindev/cgPilot/main/docs/images/alder-creek-breakdown.mp4">Смотреть со звуком · MP4 · 34 с</a></sub>
 </p>
 
+Сцену в Blender правит только Lead. Scout ищет ассеты и проверяет лицензии. Два ревьюера оценивают кадр и движение. Gatekeeper проверяет, все ли материалы и решения собраны.
+
+<a href="docs/images/flow-ru.svg"><picture><source media="(max-width: 760px)" srcset="docs/images/readme/pipeline-ru-mobile.svg"><img src="docs/images/readme/pipeline-ru.svg" width="100%" alt="От брифа и лейаута к моделям. Лукдев идёт параллельно с ригом и анимацией. Обе ветки сходятся на Finish, затем финальное ревью. Критерии приёмки перечислены ниже."></picture></a>
+
+[**Все развилки и возвраты**](docs/images/flow-ru.svg) · [Проверки](docs/stages.md) · [Маршруты](#маршруты)
+
+**Brief, Layout и Final review** требуют вашего утверждения. Цикл проверки действует на всех активных этапах, кроме брифа. Перед работой на каждом этапе от Layout до Finish ревьюер проверяет референсы. Любой из остальных пяти этапов можно пропустить, если указать причину. Зависимости сохраняются.
+
+**Что проверяют заново?** Если открыть Lookdev для правки шейдера, пройденные Finish и Final review получат статус `stale`. Риг и анимация сохранят статус. Возврат к Models затронет обе ветки.
+
+[Зависимости в коде](skills/cgpilot/scripts/stage.py)
+
+<details>
+<summary><strong>Критерии приёмки по этапам</strong></summary>
+
+| Этап | Что проверяют на ревью |
+| --- | --- |
+| Brief | Задачу, референсы и согласование с автором |
+| Layout | Камеру, масштаб прокси, тайминг и состав кадра |
+| Models | Шесть фиксированных ракурсов и сетку каждого ключевого объекта |
+| Lookdev | Материалы и свет по отдельности в финальном рендерере |
+| Rig и Animation | Оси вращения, пределы хода, веса скиннинга и контакты на всём диапазоне движения |
+| Finish и Final review | Одинаковые кадры до и после композа, затем весь шот на скорости воспроизведения |
+
+Бриф утверждает автор. На остальных активных этапах нужны план проверки, материалы, решения ревьюеров и заключение Gatekeeper. Сцену правит только Lead. Scout проверяет источники и лицензии ассетов. Ревьюеры отмечают дефекты (`FIX`) или запрашивают недостающие ракурсы (`NEEDS EVIDENCE`). Gatekeeper сверяет материалы с решениями ревьюеров. Затем этап можно закрыть командой `stage.py pass`.
+
 </details>
+
+<details>
+<summary><strong>Инструменты и референсы</strong></summary>
+
+В **Blender** команда собирает сцену, ставит свет и камеру, анимирует и рендерит шоты. В **EffectCraft** собирает кадр из пассов и корректирует цвет по маскам объектов. За саунд-дизайн и сведение отвечает **SoundCraft**, за монтаж — **FilmCraft**.
+
+**На этапах от Layout до Finish сначала проверяют референсы.** Прежде чем строить, Lead собирает то, что нужно этому этапу: кадры для камеры и мизансцены, фото и размеры каждого ключевого объекта, фото материалов и света, видео движения, целевой грейд и записи звука. Ревьюер подтверждает, что референсы подходят, и только потом начинается работа. Без этого решения этап не закроется.
+
+[Подробная схема](docs/images/flow-ru.svg) · [Роли](docs/install.md#roles) · [Передача в композ](skills/cgpilot/references/layout.md#render-and-compositing-handoff)
+
+</details>
+
+<details>
+<summary><strong>Ревью и повторные проверки</strong></summary>
 
 **Reviewer** оценивает, как выглядит каждый этап: камеру и мизансцену, сначала весь шот, потом отдельные модели, свет и материалы по кадру из финального рендерера, затем рендер, композ и монтаж.
 
@@ -78,8 +62,10 @@
 
 При `FIX` ведущий исправляет дефект и показывает тому же ревьюеру прежний ракурс. При `NEEDS EVIDENCE` добавляет недостающий вид или крупный план. **Gatekeeper** сверяет кадры и заключения с планом проверки. Если что-то пропустили, этап остаётся открытым (`BLOCK`).
 
+</details>
+
 <details>
-<summary><strong>Какие ИИ-модели выбрать для каждой роли</strong></summary>
+<summary><strong>Модели ИИ по ролям</strong></summary>
 
 | Роль | Codex | Claude Code |
 | --- | --- | --- |
@@ -93,7 +79,8 @@
 
 </details>
 
-### Как отбирают модели и текстуры
+<details>
+<summary><strong>Как отбирают модели и текстуры</strong></summary>
 
 Сначала Lead проверяет файлы проекта и общую библиотеку. Если чего-то не хватает, **Scout** с вашего разрешения ищет это в интернете. Для моделей отправная точка — Fab Free, но подойдёт любой доступный источник, от стока до сайта автора. PBR-текстуры Scout подбирает отдельно.
 
@@ -118,7 +105,73 @@
 
 </details>
 
+</details>
+
+## Как собирали шот
+
+[Финальный кадр](docs/images/alder-creek-final.webp) &nbsp; · &nbsp; Blender Cycles + EffectCraft
+
+**Куда пропало отражение задних фонарей на асфальте?** Сравните один и тот же кадр в beauty из Cycles и в финальном композе. Если отражение есть в beauty, проверьте маску дороги и грейд в EffectCraft. Если его нет, проверьте шероховатость асфальта и свет в Blender.
+
+<details>
+<summary><strong>Пример задачи на правку · SH010</strong></summary>
+
+> **Пример правки** · На мокром асфальте пропало отражение задних фонарей. Сравни beauty из Cycles и композ на кадре 108. Если в beauty отражение есть, проверь маску дороги и грейд в EffectCraft. Если его нет, проверь roughness асфальта и свет в Blender. Сохрани утверждённую камеру и анимацию. Покажи кроп 1:1 и полный кадр до и после правки.
+
+</details>
+
+### Контакт рук с рулём
+
+<p align="center">
+  <a href="docs/images/alder-creek-steering.webp"><img src="docs/images/alder-creek-steering.webp" width="55.65%" alt="Вид с места водителя. Во время поворота руки перехватывают руль."></a>
+  <a href="docs/images/alder-creek-framing.webp"><img src="docs/images/alder-creek-framing.webp" width="42.4%" alt="Руки и руль сбоку. Оранжевые линии показывают границы поля зрения камеры."></a><br>
+  <sub><strong>Глазами водителя</strong> &nbsp; / &nbsp; <strong>Сбоку</strong> с границами кадра</sub>
+</p>
+
+С позиции водителя читается момент перехвата. Боковой ракурс позволяет проверить разворот запястья и заметить скольжение пальцев по ободу за границами кадра.
+
+## Быстрый старт
+
+Windows, macOS или Linux, Python 3.11+ и [подключение Blender через MCP](https://pypi.org/project/mcp-for-blender/). Для независимого ревью выберите [полную установку](docs/install.md#full-setup-with-all-roles) или плагин Claude Code. Используйте один способ установки на клиент.
+
+<details>
+<summary><strong>Codex</strong></summary>
+
+Выполните в терминале.
+
+```sh
+codex plugin marketplace add viamindev/cgPilot
+codex plugin add cgpilot@cgpilot
+```
+
+В новой сессии наберите `$`, выберите **cgpilot** и добавьте бриф шота. Плагин устанавливает только навык. Для независимых проверок [добавьте четыре роли](docs/install.md#full-setup-with-all-roles).
+
+</details>
+
+<details>
+<summary><strong>Claude Code</strong></summary>
+
+Выполните в Claude Code версии 2.1.275 или новее. Плагин включает все четыре роли.
+
+```text
+/plugin install cgPilot --marketplace viamindev/cgPilot
+```
+
+Откройте новую сессию и после `/cgPilot:cgpilot` добавьте бриф шота.
+
+</details>
+
+<details>
+<summary><strong>Windows · установка через PowerShell</strong></summary>
+
+[Инструкция для PowerShell](docs/install.md#windows) поможет установить навык и все четыре роли без прав администратора.
+
+</details>
+
 ## Маршруты
+
+<details>
+<summary><strong>Раскрыть девять схем решений</strong></summary>
 
 В готовом шоте пропал блик на кузове. Lead сравнивает финальный кадр с исходным рендером **(G1 → G3)**. Если блика нет и там, возвращается к материалу и свету **(D1)**. Если на рендере блик есть, ищет причину в композе **(H2)**. В обоих случаях анимацию оставляют как есть.
 
@@ -232,34 +285,12 @@
 
 [Этапы и роли](docs/stages.md) · [Когда повторяют проверку](skills/cgpilot/references/gates.md#returns)
 
-## Быстрый старт
-
-Windows, macOS и Linux · Python 3.11+ · Blender через MCP.
-
-**[Windows · PowerShell](docs/install.md#windows)** — установка навыка и четырёх ролей без прав администратора. В папке репозитория выполните `py -3 install.py codex` или `py -3 install.py claude`. Выберите один способ установки для каждого клиента.
-
-**Claude Code** · скилл и все четыре роли, версия 2.1.275 или новее
-
-```text
-/plugin install cgPilot --marketplace viamindev/cgPilot
-```
-
-Начните новую сессию и напишите `/cgPilot:cgpilot` и задачу.
-
-**Codex** · скилл
-
-```sh
-codex plugin marketplace add viamindev/cgPilot
-codex plugin add cgpilot@cgpilot
-```
-
-В новой сессии наберите `$`, выберите cgpilot и опишите задачу. Для этапов с проверками добавьте роли из [полной установки](docs/install.md#full-setup-with-all-roles).
-
-**Пример задачи**
-
-> Чёрный седан сворачивает с трассы к мотелю. Дождь слышен до появления машины. Задержи камеру на красных отражениях. Один шот на 6 секунд, 16:9, 4K.
+</details>
 
 ## Планы
+
+<details>
+<summary><strong>Что планируем добавить</strong></summary>
 
 - **Симуляции**: одежда, волосы и шерсть, жидкости, частицы вроде дождя, снега и пыли, дым, огонь и разрушения, всё с физически корректным поведением. Каждая пройдёт те же этапы: сначала реальные референсы, затем независимая проверка.
 - **Персонажи**: лицевая анимация и липсинк под озвучку. Импорт, чистка и ретаргетинг мокапа, в том числе захват движения по видео.
@@ -270,6 +301,8 @@ codex plugin add cgpilot@cgpilot
 - **DaVinci Resolve**: правила работы для монтажа, цветокоррекции и композа.
 - **Примеры**: новые проекты в других жанрах с видео-разборами.
 
+</details>
+
 ## Документация
 
 [Установка](docs/install.md) · [Этапы и проверки](docs/stages.md) · [Руководство](docs/guide.md) · [Глоссарий](GLOSSARY.md) · [Как помочь](CONTRIBUTING.md)
@@ -278,10 +311,16 @@ codex plugin add cgpilot@cgpilot
 
 <p align="center">
   <strong>Бесплатные инструменты с открытым кодом</strong><br>
-  Blender · EffectCraft · FilmCraft · SoundCraft · Python · FFmpeg
+  Blender · <a href="https://getartcraft.dev/">ArtCraft</a> (EffectCraft · FilmCraft · SoundCraft) · Python · FFmpeg
 </p>
 
 <p align="center"><sub>
   <a href="LICENSE">Лицензия MIT</a> &nbsp; · &nbsp; <a href="https://github.com/viamindev/cgPilot/actions/workflows/check.yml">Тесты</a> &nbsp; · &nbsp; <a href="docs/guide.md#tools-and-licenses">Лицензии программ</a> &nbsp; · &nbsp; <a href="docs/guide.md#assets">Права на ассеты</a><br>
   Доступ к ИИ-моделям может быть платным. У каждого ассета своя лицензия.
 </sub></p>
+
+<p align="center">
+  <a href="https://x.com/viamindev"><img src="docs/images/contact-x.svg" height="44" alt="X · @viamindev"></a> &nbsp;
+  <a href="https://t.me/viaminds"><img src="docs/images/contact-telegram.svg" height="44" alt="Telegram · @viaminds"></a> &nbsp;
+  <a href="mailto:mail@viamind.agency"><img src="docs/images/contact-email.svg" height="44" alt="mail@viamind.agency"></a>
+</p>

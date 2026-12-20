@@ -64,7 +64,7 @@ Derive reactions from the moving footprint and current surface. Separate solid s
 
 - Test hit, clean miss, moved hit and restored path. On a miss, existing trails can decay while independent motion continues. Recheck after load, path, support, timing or FPS changes through the final hold, including dependent sound.
 - Vehicles — Measure wheelbase, track and radius. Steer by curvature, turn the inner wheel more and roll each wheel by its travel. Sample support per wheel. Limit suspension and check slip, clearance and drift.
-- Cloth — Profile one demanding frame with all modifiers and thickness. If memory spikes, revert and test locally. Check self-contact, inner layers and surroundings through every cycle and settling. Sample fast passes at subframes, report sampling limits and fix recurring faults at their source.
+- Cloth — Profile one demanding frame with all modifiers and thickness. If memory spikes, revert and test locally. List actual contact pairs, including self-contact, adjacent garments, body and surroundings. Check each independently from both sides before and after fixes, through all cycles and settling. Distinguish intended hidden overlaps from visible breakthroughs. Sample fast passes at subframes, report sampling limits and fix recurring faults at their source.
 - Wind — Share a spatially delayed field. Anchor roots and vary response with exposure, mass, stiffness and drag. Prefer simple controls until simulation earns its cost.
 
 Test off/on, peak, seeks and repeat evaluation. Use measurements and the shortest approved playback at target FPS. For viewport-only work honor engine restrictions. Document display approximations and open shading or motion checks.

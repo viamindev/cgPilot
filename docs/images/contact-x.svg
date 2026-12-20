@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="131" height="44" viewBox="0 -4 131 44">
   <title>X · @viamindev</title>
-  <rect x=".5" y=".5" width="130" height="35" rx="9" fill="#1b222c" stroke="#424c59"/>
-  <g transform="translate(12 8) scale(.83333)"><path fill="#f3f5f7" fill-rule="evenodd" d="M2 3h5.9l5.2 6.9L19.1 3h2.3l-7.2 8.2L22 21h-6l-5.6-7.3L4 21H1.7l7.6-8.6Zm3.2 1.6 11.6 14.8h2.1L7.1 4.6Z"/></g>
-  <text x="40" y="23" font-family="Arial, Helvetica, sans-serif" font-size="13.5" font-weight="bold" fill="#f3f5f7">@viamindev</text>
+  <rect x=".5" y=".5" width="130" height="35" rx="3" fill="#f5f4ef" stroke="#c7c6bf"/>
+  <g transform="translate(12 8) scale(.83333)"><path fill="#191917" fill-rule="evenodd" d="M2 3h5.9l5.2 6.9L19.1 3h2.3l-7.2 8.2L22 21h-6l-5.6-7.3L4 21H1.7l7.6-8.6Zm3.2 1.6 11.6 14.8h2.1L7.1 4.6Z"/></g>
+  <text x="40" y="23" font-family="Arial, Helvetica, sans-serif" font-size="13.5" font-weight="bold" fill="#191917">@viamindev</text>
 </svg>

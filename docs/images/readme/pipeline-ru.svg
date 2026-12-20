@@ -1,0 +1,158 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="2271" viewBox="0 0 1040 2271">
+<title>Производство и проверка шота</title>
+<defs><radialGradient id="tone" cx=".28" cy=".2" r=".83"><stop stop-color="#fff"/><stop offset=".48" stop-color="#c5c4bc"/><stop offset=".9" stop-color="#373731"/><stop offset="1" stop-color="#606058"/></radialGradient></defs>
+<rect width="100%" height="100%" fill="#f6f5f0"/>
+<text x="44" y="60" text-anchor="start" font-family="Georgia,Times New Roman,serif" font-size="48" fill="#1c1c19" font-weight="400" letter-spacing="-0.6">Производство шота</text>
+<path d="M44 85H996" stroke="#1c1c19" stroke-width="2" fill="none" />
+<circle cx="53" cy="116" r="8" fill="#8b332c" stroke="#8b332c" stroke-width="2"/><text x="72" y="123" text-anchor="start" font-family="Helvetica Neue,Arial,sans-serif" font-size="21" fill="#8b332c" font-weight="500" letter-spacing="0">Утверждает автор</text>
+<circle cx="310" cy="116" r="8" fill="#f6f5f0" stroke="#1c1c19" stroke-width="2"/><text x="329" y="123" text-anchor="start" font-family="Helvetica Neue,Arial,sans-serif" font-size="21" fill="#1c1c19" font-weight="400" letter-spacing="0">По задаче</text>
+<text x="996" y="122" text-anchor="end" font-family="Helvetica Neue,Arial,sans-serif" font-size="21" fill="#53534f" font-weight="400" letter-spacing="0">Только Lead правит сцену</text>
+<circle cx="68" cy="190" r="23" fill="#8b332c" stroke="#8b332c" stroke-width="2"/><text x="68" y="197" text-anchor="middle" font-family="Helvetica Neue,Arial,sans-serif" font-size="19" fill="#f6f5f0" font-weight="600" letter-spacing="0">01</text>
+<text x="114" y="201" text-anchor="start" font-family="Georgia,Times New Roman,serif" font-size="39" fill="#1c1c19" font-weight="400" letter-spacing="-0.6">Brief</text>
+<g transform="translate(832 180) scale(1.24)"><path d="M9 65V16H120V65ZM16 23H113V58H16Z M16 49L37 29L59 49L67 41L97 58 M85 58L101 42L113 50 M16 72H86M91 72H113" stroke="#1c1c19" stroke-width="2" fill="none" />
+<circle cx="78" cy="33" r="6" fill="#1c1c19" stroke="#1c1c19" stroke-width="2"/></g>
+<text x="114" y="245" text-anchor="start" font-family="Helvetica Neue,Arial,sans-serif" font-size="24" fill="#1c1c19" font-weight="400" letter-spacing="0">Замысел, референсы и формат сдачи.</text>
+<text x="114" y="276" text-anchor="start" font-family="Helvetica Neue,Arial,sans-serif" font-size="24" fill="#1c1c19" font-weight="400" letter-spacing="0">Автор утверждает задачу и набор этапов.</text>
+<path d="M68 214V322" stroke="#1c1c19" stroke-width="2" fill="none" />
+<path d="M63 316l5 10 5-10" stroke="#1c1c19" stroke-width="2" fill="none" />
+<circle cx="68" cy="355" r="23" fill="#8b332c" stroke="#8b332c" stroke-width="2"/><text x="68" y="362" text-anchor="middle" font-family="Helvetica Neue,Arial,sans-serif" font-size="19" fill="#f6f5f0" font-weight="600" letter-spacing="0">02</text>
+<text x="114" y="366" text-anchor="start" font-family="Georgia,Times New Roman,serif" font-size="39" fill="#1c1c19" font-weight="400" letter-spacing="-0.6">Layout</text>
+<g transform="translate(832 345) scale(1.24)"><path d="M7 29H30V51H7ZM30 36L42 30V50L30 44Z M16 51V56L3 77M16 56L30 77M16 56V78" stroke="#1c1c19" stroke-width="2.4" fill="none" />
+<path d="M42 34L116 7V73L42 46M42 40H122" stroke="#53534f" stroke-width="1.5" fill="none" stroke-dasharray="4 4"/>
+<path d="M74 32L92 23L111 31V53L93 62L74 54ZM74 32L93 40L111 31M93 40V62" stroke="#1c1c19" stroke-width="2" fill="#f6f5f0" />
+</g>
+<text x="114" y="410" text-anchor="start" font-family="Helvetica Neue,Arial,sans-serif" font-size="24" fill="#1c1c19" font-weight="400" letter-spacing="0">Камера, фокусное расстояние, прокси и тайминг.</text>
+<text x="114" y="441" text-anchor="start" font-family="Helvetica Neue,Arial,sans-serif" font-size="24" fill="#1c1c19" font-weight="400" letter-spacing="0">Reviewer проверяет кадр, автор утверждает ракурс.</text>
+<path d="M68 379V487" stroke="#1c1c19" stroke-width="2" fill="none" />
+<path d="M63 481l5 10 5-10" stroke="#1c1c19" stroke-width="2" fill="none" />
+<circle cx="68" cy="520" r="23" fill="#f6f5f0" stroke="#1c1c19" stroke-width="2"/><text x="68" y="527" text-anchor="middle" font-family="Helvetica Neue,Arial,sans-serif" font-size="19" fill="#1c1c19" font-weight="600" letter-spacing="0">03</text>
+<text x="114" y="531" text-anchor="start" font-family="Georgia,Times New Roman,serif" font-size="39" fill="#1c1c19" font-weight="400" letter-spacing="-0.6">Models</text>
+<g transform="translate(832 510) scale(1.24)"><ellipse cx="38.0" cy="41" rx="23" ry="33" stroke="#1c1c19" stroke-width="1.25" fill="none"/><ellipse cx="43.7" cy="41" rx="23" ry="33" stroke="#1c1c19" stroke-width="1.25" fill="none"/><ellipse cx="49.4" cy="41" rx="23" ry="33" stroke="#1c1c19" stroke-width="1.25" fill="none"/><ellipse cx="55.1" cy="41" rx="23" ry="33" stroke="#1c1c19" stroke-width="1.25" fill="none"/><ellipse cx="60.8" cy="41" rx="23" ry="33" stroke="#1c1c19" stroke-width="1.25" fill="none"/><ellipse cx="66.5" cy="41" rx="23" ry="33" stroke="#1c1c19" stroke-width="1.25" fill="none"/><ellipse cx="72.2" cy="41" rx="23" ry="33" stroke="#1c1c19" stroke-width="1.25" fill="none"/><ellipse cx="77.9" cy="41" rx="23" ry="33" stroke="#1c1c19" stroke-width="1.25" fill="none"/><ellipse cx="83.6" cy="41" rx="23" ry="33" stroke="#1c1c19" stroke-width="1.25" fill="none"/><ellipse cx="89.30000000000001" cy="41" rx="23" ry="33" stroke="#1c1c19" stroke-width="1.25" fill="none"/><path d="M61.0 41.0h51.3" stroke="#1c1c19" stroke-width="1.2" fill="none" />
+<path d="M59.9 51.2h51.3" stroke="#1c1c19" stroke-width="1.2" fill="none" />
+<path d="M56.6 60.4h51.3" stroke="#1c1c19" stroke-width="1.2" fill="none" />
+<path d="M51.5 67.7h51.3" stroke="#1c1c19" stroke-width="1.2" fill="none" />
+<path d="M45.1 72.4h51.3" stroke="#1c1c19" stroke-width="1.2" fill="none" />
+<path d="M38.0 74.0h51.3" stroke="#1c1c19" stroke-width="1.2" fill="none" />
+<path d="M30.9 72.4h51.3" stroke="#1c1c19" stroke-width="1.2" fill="none" />
+<path d="M24.5 67.7h51.3" stroke="#1c1c19" stroke-width="1.2" fill="none" />
+<path d="M19.4 60.4h51.3" stroke="#1c1c19" stroke-width="1.2" fill="none" />
+<path d="M16.1 51.2h51.3" stroke="#1c1c19" stroke-width="1.2" fill="none" />
+<path d="M15.0 41.0h51.3" stroke="#1c1c19" stroke-width="1.2" fill="none" />
+<path d="M16.1 30.8h51.3" stroke="#1c1c19" stroke-width="1.2" fill="none" />
+<path d="M19.4 21.6h51.3" stroke="#1c1c19" stroke-width="1.2" fill="none" />
+<path d="M24.5 14.3h51.3" stroke="#1c1c19" stroke-width="1.2" fill="none" />
+<path d="M30.9 9.6h51.3" stroke="#1c1c19" stroke-width="1.2" fill="none" />
+<path d="M38.0 8.0h51.3" stroke="#1c1c19" stroke-width="1.2" fill="none" />
+<path d="M45.1 9.6h51.3" stroke="#1c1c19" stroke-width="1.2" fill="none" />
+<path d="M51.5 14.3h51.3" stroke="#1c1c19" stroke-width="1.2" fill="none" />
+<path d="M56.6 21.6h51.3" stroke="#1c1c19" stroke-width="1.2" fill="none" />
+<path d="M59.9 30.8h51.3" stroke="#1c1c19" stroke-width="1.2" fill="none" />
+<ellipse cx="89.3" cy="41" rx="19" ry="28" fill="#f6f5f0" stroke="#1c1c19" stroke-width="2"/><path d="M89.3 41l19.0 0.0" stroke="#1c1c19" stroke-width="1.8" fill="none" />
+<path d="M89.3 41l15.4 16.5" stroke="#1c1c19" stroke-width="1.8" fill="none" />
+<path d="M89.3 41l5.9 26.6" stroke="#1c1c19" stroke-width="1.8" fill="none" />
+<path d="M89.3 41l-5.9 26.6" stroke="#1c1c19" stroke-width="1.8" fill="none" />
+<path d="M89.3 41l-15.4 16.5" stroke="#1c1c19" stroke-width="1.8" fill="none" />
+<path d="M89.3 41l-19.0 0.0" stroke="#1c1c19" stroke-width="1.8" fill="none" />
+<path d="M89.3 41l-15.4 -16.5" stroke="#1c1c19" stroke-width="1.8" fill="none" />
+<path d="M89.3 41l-5.9 -26.6" stroke="#1c1c19" stroke-width="1.8" fill="none" />
+<path d="M89.3 41l5.9 -26.6" stroke="#1c1c19" stroke-width="1.8" fill="none" />
+<path d="M89.3 41l15.4 -16.5" stroke="#1c1c19" stroke-width="1.8" fill="none" />
+<circle cx="89.3" cy="41" r="6" fill="#1c1c19" stroke="#1c1c19" stroke-width="2"/></g>
+<text x="114" y="575" text-anchor="start" font-family="Helvetica Neue,Arial,sans-serif" font-size="24" fill="#1c1c19" font-weight="400" letter-spacing="0">Масштаб, топология, зазоры и UV.</text>
+<text x="114" y="606" text-anchor="start" font-family="Helvetica Neue,Arial,sans-serif" font-size="24" fill="#1c1c19" font-weight="400" letter-spacing="0">Шесть ракурсов и сетка каждого ключевого объекта.</text>
+<path d="M114 645H996" stroke="#95958b" stroke-width="1" fill="none" />
+<text x="114" y="683" text-anchor="start" font-family="Helvetica Neue,Arial,sans-serif" font-size="24" fill="#1c1c19" font-weight="700" letter-spacing="0">Подбор ассетов</text>
+<text x="114" y="726" text-anchor="start" font-family="Helvetica Neue,Arial,sans-serif" font-size="22" fill="#1c1c19" font-weight="600" letter-spacing="0">Есть в базе</text>
+<text x="364" y="726" text-anchor="start" font-family="Helvetica Neue,Arial,sans-serif" font-size="22" fill="#1c1c19" font-weight="400" letter-spacing="0">Сверить масштаб, формат и права.</text>
+<text x="114" y="761" text-anchor="start" font-family="Helvetica Neue,Arial,sans-serif" font-size="22" fill="#1c1c19" font-weight="600" letter-spacing="0">Нет в базе</text>
+<text x="364" y="761" text-anchor="start" font-family="Helvetica Neue,Arial,sans-serif" font-size="22" fill="#1c1c19" font-weight="400" letter-spacing="0">Scout ищет и проверяет права.</text>
+<text x="114" y="796" text-anchor="start" font-family="Helvetica Neue,Arial,sans-serif" font-size="22" fill="#1c1c19" font-weight="600" letter-spacing="0">Подходит часть</text>
+<text x="364" y="796" text-anchor="start" font-family="Helvetica Neue,Arial,sans-serif" font-size="22" fill="#1c1c19" font-weight="400" letter-spacing="0">Адаптировать нужные детали.</text>
+<text x="114" y="831" text-anchor="start" font-family="Helvetica Neue,Arial,sans-serif" font-size="22" fill="#1c1c19" font-weight="600" letter-spacing="0">Нет аналога</text>
+<text x="364" y="831" text-anchor="start" font-family="Helvetica Neue,Arial,sans-serif" font-size="22" fill="#1c1c19" font-weight="400" letter-spacing="0">Собрать геометрию вручную.</text>
+<path d="M68 544V873H554" stroke="#1c1c19" stroke-width="2" fill="none" />
+<path d="M68 873V920" stroke="#1c1c19" stroke-width="2" fill="none" />
+<path d="M63 914l5 10 5-10" stroke="#1c1c19" stroke-width="2" fill="none" />
+<path d="M554 873V920" stroke="#1c1c19" stroke-width="2" fill="none" />
+<path d="M549 914l5 10 5-10" stroke="#1c1c19" stroke-width="2" fill="none" />
+<path d="M514 925V1294" stroke="#b7b7af" stroke-width="1" fill="none" />
+<circle cx="68" cy="953" r="23" fill="#f6f5f0" stroke="#1c1c19" stroke-width="2"/><text x="68" y="960" text-anchor="middle" font-family="Helvetica Neue,Arial,sans-serif" font-size="19" fill="#1c1c19" font-weight="600" letter-spacing="0">04</text>
+<text x="104" y="964" text-anchor="start" font-family="Georgia,Times New Roman,serif" font-size="36" fill="#1c1c19" font-weight="400" letter-spacing="-0.6">Lookdev</text>
+<g transform="translate(117 994) scale(1.45)"><ellipse cx="76" cy="70" rx="46" ry="6" fill="#1c1c19"/><circle cx="56" cy="39" r="32" fill="url(#tone)" stroke="#1c1c19" stroke-width="2"/><path d="M8 11L24 25M9 24L19 32M21 7L30 16" stroke="#1c1c19" stroke-width="2.1" fill="none" />
+</g>
+<text x="102" y="1159" text-anchor="start" font-family="Helvetica Neue,Arial,sans-serif" font-size="22" fill="#1c1c19" font-weight="400" letter-spacing="0">PBR-карты, шейдеры и свет.</text>
+<text x="102" y="1191" text-anchor="start" font-family="Helvetica Neue,Arial,sans-serif" font-size="22" fill="#1c1c19" font-weight="400" letter-spacing="0">Проверка швов на кропе 1:1.</text>
+<text x="102" y="1223" text-anchor="start" font-family="Helvetica Neue,Arial,sans-serif" font-size="22" fill="#1c1c19" font-weight="400" letter-spacing="0">Reviewer отдельно оценивает</text>
+<text x="102" y="1255" text-anchor="start" font-family="Helvetica Neue,Arial,sans-serif" font-size="22" fill="#1c1c19" font-weight="400" letter-spacing="0">свет и материалы.</text>
+<circle cx="554" cy="953" r="23" fill="#f6f5f0" stroke="#1c1c19" stroke-width="2"/><text x="554" y="960" text-anchor="middle" font-family="Helvetica Neue,Arial,sans-serif" font-size="19" fill="#1c1c19" font-weight="600" letter-spacing="0">05</text>
+<text x="590" y="964" text-anchor="start" font-family="Georgia,Times New Roman,serif" font-size="36" fill="#1c1c19" font-weight="400" letter-spacing="-0.6">Rig</text>
+<g transform="translate(829 920) scale(0.9)"><path d="M7 67L25 48L42 19L37 52ZM42 19L61 21L83 53L55 34ZM83 53L98 48L120 21L91 38Z" stroke="#1c1c19" stroke-width="2" fill="#deddd6" />
+<path d="M7 67L42 19L83 53L120 21 M25 48L37 52M55 34L61 21M91 38L98 48" stroke="#1c1c19" stroke-width="1.4" fill="none" />
+<circle cx="7" cy="67" r="5" fill="#f6f5f0" stroke="#1c1c19" stroke-width="2"/><circle cx="42" cy="19" r="5" fill="#f6f5f0" stroke="#1c1c19" stroke-width="2"/><circle cx="83" cy="53" r="5" fill="#f6f5f0" stroke="#1c1c19" stroke-width="2"/><circle cx="120" cy="21" r="5" fill="#f6f5f0" stroke="#1c1c19" stroke-width="2"/></g>
+<text x="588" y="1026" text-anchor="start" font-family="Helvetica Neue,Arial,sans-serif" font-size="22" fill="#1c1c19" font-weight="400" letter-spacing="0">Оси, веса и пределы хода.</text>
+<text x="588" y="1058" text-anchor="start" font-family="Helvetica Neue,Arial,sans-serif" font-size="22" fill="#1c1c19" font-weight="400" letter-spacing="0">Риг проверяет Motion Reviewer.</text>
+<circle cx="554" cy="1150" r="23" fill="#f6f5f0" stroke="#1c1c19" stroke-width="2"/><text x="554" y="1157" text-anchor="middle" font-family="Helvetica Neue,Arial,sans-serif" font-size="19" fill="#1c1c19" font-weight="600" letter-spacing="0">06</text>
+<text x="590" y="1161" text-anchor="start" font-family="Georgia,Times New Roman,serif" font-size="36" fill="#1c1c19" font-weight="400" letter-spacing="-0.6">Animation</text>
+<g transform="translate(829 1117) scale(0.9)"><path d="M8 9V71H123M8 51H123M8 31H123M36 9V71M64 9V71M92 9V71" stroke="#b3b3ab" stroke-width="1" fill="none" />
+<path d="M10 62C54 62 33 16 66 16S77 49 116 49" stroke="#1c1c19" stroke-width="3" fill="none" />
+<path d="M10 57l5 5-5 5-5-5Z" stroke="#1c1c19" stroke-width="1.5" fill="#f6f5f0" />
+<path d="M66 11l5 5-5 5-5-5Z" stroke="#1c1c19" stroke-width="1.5" fill="#f6f5f0" />
+<path d="M116 44l5 5-5 5-5-5Z" stroke="#1c1c19" stroke-width="1.5" fill="#f6f5f0" />
+</g>
+<text x="588" y="1223" text-anchor="start" font-family="Helvetica Neue,Arial,sans-serif" font-size="22" fill="#1c1c19" font-weight="400" letter-spacing="0">Блокинг, контакты и инерция.</text>
+<text x="588" y="1255" text-anchor="start" font-family="Helvetica Neue,Arial,sans-serif" font-size="22" fill="#1c1c19" font-weight="400" letter-spacing="0">Ревью движения и кадра.</text>
+<path d="M554 978V1117" stroke="#1c1c19" stroke-width="2" fill="none" />
+<path d="M549 1111l5 10 5-10" stroke="#1c1c19" stroke-width="2" fill="none" />
+<path d="M68 978V1325H554V1175" stroke="#1c1c19" stroke-width="2" fill="none" />
+<text x="114" y="1363" text-anchor="start" font-family="Helvetica Neue,Arial,sans-serif" font-size="21" fill="#53534f" font-weight="600" letter-spacing="0">Обе ветки закрыты</text>
+<path d="M68 1325V1391" stroke="#1c1c19" stroke-width="2" fill="none" />
+<path d="M63 1385l5 10 5-10" stroke="#1c1c19" stroke-width="2" fill="none" />
+<circle cx="68" cy="1424" r="23" fill="#f6f5f0" stroke="#1c1c19" stroke-width="2"/><text x="68" y="1431" text-anchor="middle" font-family="Helvetica Neue,Arial,sans-serif" font-size="19" fill="#1c1c19" font-weight="600" letter-spacing="0">07</text>
+<text x="114" y="1435" text-anchor="start" font-family="Georgia,Times New Roman,serif" font-size="39" fill="#1c1c19" font-weight="400" letter-spacing="-0.6">Finish</text>
+<g transform="translate(832 1414) scale(1.24)"><path d="M10 56l54-15 54 15-54 18Z" stroke="#1c1c19" stroke-width="2" fill="#f6f5f0" />
+<path d="M10 40l54-15 54 15-54 18Z" stroke="#1c1c19" stroke-width="2" fill="#f6f5f0" />
+<path d="M10 24l54-15 54 15-54 18Z" stroke="#1c1c19" stroke-width="2" fill="#f6f5f0" />
+<path d="M36 24L65 16L92 24L65 33Z" stroke="#1c1c19" stroke-width="2" fill="#1c1c19" />
+</g>
+<text x="114" y="1479" text-anchor="start" font-family="Helvetica Neue,Arial,sans-serif" font-size="24" fill="#1c1c19" font-weight="400" letter-spacing="0">Тестовый кадр, затем рендер пассов.</text>
+<text x="114" y="1510" text-anchor="start" font-family="Helvetica Neue,Arial,sans-serif" font-size="24" fill="#1c1c19" font-weight="400" letter-spacing="0">Композ, грейд, монтаж и сведение звука.</text>
+<path d="M68 1448V1559" stroke="#1c1c19" stroke-width="2" fill="none" />
+<path d="M63 1553l5 10 5-10" stroke="#1c1c19" stroke-width="2" fill="none" />
+<circle cx="68" cy="1592" r="23" fill="#8b332c" stroke="#8b332c" stroke-width="2"/><text x="68" y="1599" text-anchor="middle" font-family="Helvetica Neue,Arial,sans-serif" font-size="19" fill="#f6f5f0" font-weight="600" letter-spacing="0">08</text>
+<text x="114" y="1603" text-anchor="start" font-family="Georgia,Times New Roman,serif" font-size="39" fill="#1c1c19" font-weight="400" letter-spacing="-0.6">Final review</text>
+<g transform="translate(832 1582) scale(1.24)"><path d="M6 11H120V69H6Z M6 20H120M6 60H120M22 20V60M103 20V60" stroke="#1c1c19" stroke-width="2.2" fill="none" />
+<path d="M11 15h5M11 65h5" stroke="#1c1c19" stroke-width="3" fill="none" />
+<path d="M21 15h5M21 65h5" stroke="#1c1c19" stroke-width="3" fill="none" />
+<path d="M31 15h5M31 65h5" stroke="#1c1c19" stroke-width="3" fill="none" />
+<path d="M41 15h5M41 65h5" stroke="#1c1c19" stroke-width="3" fill="none" />
+<path d="M51 15h5M51 65h5" stroke="#1c1c19" stroke-width="3" fill="none" />
+<path d="M61 15h5M61 65h5" stroke="#1c1c19" stroke-width="3" fill="none" />
+<path d="M71 15h5M71 65h5" stroke="#1c1c19" stroke-width="3" fill="none" />
+<path d="M81 15h5M81 65h5" stroke="#1c1c19" stroke-width="3" fill="none" />
+<path d="M91 15h5M91 65h5" stroke="#1c1c19" stroke-width="3" fill="none" />
+<path d="M101 15h5M101 65h5" stroke="#1c1c19" stroke-width="3" fill="none" />
+<path d="M111 15h5M111 65h5" stroke="#1c1c19" stroke-width="3" fill="none" />
+<path d="M55 28L75 40L55 52Z" stroke="#1c1c19" stroke-width="1" fill="#1c1c19" />
+</g>
+<text x="114" y="1647" text-anchor="start" font-family="Helvetica Neue,Arial,sans-serif" font-size="24" fill="#1c1c19" font-weight="400" letter-spacing="0">Проверка всех кадров и просмотр в темпе монтажа.</text>
+<text x="114" y="1678" text-anchor="start" font-family="Helvetica Neue,Arial,sans-serif" font-size="24" fill="#1c1c19" font-weight="400" letter-spacing="0">Автор сверяет результат с брифом и принимает шот.</text>
+<rect y="1733" width="1040" height="538" fill="#1c1c19"/><text x="44" y="1792" text-anchor="start" font-family="Georgia,Times New Roman,serif" font-size="38" fill="#f6f5f0" font-weight="400" letter-spacing="-0.6">Цикл проверки</text>
+<text x="44" y="1839" text-anchor="start" font-family="Helvetica Neue,Arial,sans-serif" font-size="21" fill="#f6f5f0" font-weight="400" letter-spacing="0">Lead сдаёт материалы. Reviewer проверяет кадр, Motion Reviewer — движение.</text>
+<path d="M44 1863H996" stroke="#777770" stroke-width="1" fill="none" />
+<text x="44" y="1899" text-anchor="start" font-family="Helvetica Neue,Arial,sans-serif" font-size="21" fill="#f6f5f0" font-weight="600" letter-spacing="0">FIX</text>
+<text x="355" y="1899" text-anchor="start" font-family="Helvetica Neue,Arial,sans-serif" font-size="23" fill="#f6f5f0" font-weight="400" letter-spacing="0">Исправить и снять тот же ракурс.</text>
+<path d="M44 1918H996" stroke="#777770" stroke-width="1" fill="none" />
+<text x="44" y="1954" text-anchor="start" font-family="Helvetica Neue,Arial,sans-serif" font-size="21" fill="#f6f5f0" font-weight="600" letter-spacing="0">NEEDS EVIDENCE</text>
+<text x="355" y="1954" text-anchor="start" font-family="Helvetica Neue,Arial,sans-serif" font-size="23" fill="#f6f5f0" font-weight="400" letter-spacing="0">Добавить нужный ракурс или тест.</text>
+<path d="M44 1973H996" stroke="#777770" stroke-width="1" fill="none" />
+<text x="44" y="2009" text-anchor="start" font-family="Helvetica Neue,Arial,sans-serif" font-size="21" fill="#f6f5f0" font-weight="600" letter-spacing="0">KEEP</text>
+<text x="355" y="2009" text-anchor="start" font-family="Helvetica Neue,Arial,sans-serif" font-size="23" fill="#f6f5f0" font-weight="400" letter-spacing="0">Gatekeeper сверяет план, файлы и решения.</text>
+<path d="M44 2028H996" stroke="#777770" stroke-width="1" fill="none" />
+<text x="44" y="2064" text-anchor="start" font-family="Helvetica Neue,Arial,sans-serif" font-size="21" fill="#f6f5f0" font-weight="600" letter-spacing="0">BLOCK</text>
+<text x="355" y="2064" text-anchor="start" font-family="Helvetica Neue,Arial,sans-serif" font-size="23" fill="#f6f5f0" font-weight="400" letter-spacing="0">Закрыть пропуски и повторить аудит.</text>
+<path d="M44 2083H996" stroke="#777770" stroke-width="1" fill="none" />
+<text x="44" y="2119" text-anchor="start" font-family="Helvetica Neue,Arial,sans-serif" font-size="21" fill="#f6f5f0" font-weight="600" letter-spacing="0">PASS</text>
+<text x="355" y="2119" text-anchor="start" font-family="Helvetica Neue,Arial,sans-serif" font-size="23" fill="#f6f5f0" font-weight="400" letter-spacing="0">Закрыть этап после нужных согласований.</text>
+<path d="M44 2175H996" stroke="#777770" stroke-width="1" fill="none" />
+<text x="44" y="2228" text-anchor="start" font-family="Helvetica Neue,Arial,sans-serif" font-size="23" fill="#f6f5f0" font-weight="500" letter-spacing="0">После правки повторяют тот же ракурс. После трёх раундов решает автор.</text>
+</svg>

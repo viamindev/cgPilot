@@ -70,7 +70,8 @@ class Gates(unittest.TestCase):
             if name == "models":
                 text += "KEEP | completeness: full frame verified\n"
         folder = self.round_folder(name)
-        (folder / "reviews/reviewer.md").write_text(text)
+        role = "motion-reviewer" if name == "rig" else "reviewer"
+        (folder / "reviews" / f"{role}.md").write_text(text)
         if gate is not None:
             (folder / "gatekeeper.md").write_text(gate)
 
@@ -106,6 +107,50 @@ class Gates(unittest.TestCase):
         files = json.loads((self.round_folder("models") / "evidence/plan.json").read_text())["files"]
         self.assertEqual(len(files), 20)  # the worked example in docs/stages.md
         self.assertIn("reference_compare.png", files)
+
+    def test_rig_requires_motion_decisions_for_each_planned_rig(self):
+        self.open_through_models()
+        self.prod.enter("rig")
+        folder = self.capture("rig", heroes=["arm", "arm_b"])
+        reports = folder / "reviews"
+        (reports / "motion-reviewer-reference.md").write_text("KEEP | reference: verified")
+        (folder / "gatekeeper.md").write_text(PASS)
+        before = self.prod.load()
+        with self.assertRaisesRegex(Refused, "arm_b"):
+            self.prod.passed("rig")
+        self.assertEqual(self.prod.load(), before)
+        (reports / "reviewer.md").write_text("KEEP | arm: pose")
+        (reports / "motion-reviewer.md").write_text("KEEP | arm_b: arm visible")
+        self.assertIn("Missing Rig decision: arm", self.prod.check("rig")[0])
+        (reports / "motion-reviewer-recheck1.md").write_text("FIX | arm: limit")
+        with self.assertRaisesRegex(Refused, "Open FIX"):
+            self.prod.passed("rig")
+        self.prod.waive("rig", "arm: limit", "artist accepts limit")
+        self.prod.passed("rig")
+
+    def test_animation_requires_both_roles_to_review_the_work(self):
+        self.open_through_models()
+        self.run_stage("rig", heroes=["sedan"])
+        self.prod.enter("animation")
+        folder = self.capture("animation")
+        reports = folder / "reviews"
+        (folder / "gatekeeper.md").write_text(PASS)
+        (reports / "motion-reviewer-reference.md").write_text("KEEP | reference: verified")
+        with self.assertRaises(Refused):
+            self.prod.passed("animation")
+        motion = reports / "cgpilot_motion_reviewer.md"
+        motion.write_text("KEEP | timing: checked")
+        with self.assertRaisesRegex(Refused, "Missing Reviewer"):
+            self.prod.passed("animation")
+        (reports / "cgpilot-reviewer.md").write_text("KEEP | framing: checked")
+        motion.write_text("KEEP | reference: verified")
+        with self.assertRaisesRegex(Refused, "Missing Motion Reviewer"):
+            self.prod.passed("animation")
+        motion.write_text("NEEDS EVIDENCE | timing: hold")
+        with self.assertRaisesRegex(Refused, "Open NEEDS EVIDENCE"):
+            self.prod.passed("animation")
+        (reports / "cgpilot_motion_reviewer-recheck1.md").write_text("KEEP | timing: hold")
+        self.prod.passed("animation")
 
     def test_motion_gates_need_a_reference_decision(self):
         self.open_through_models()
@@ -373,7 +418,7 @@ class Gates(unittest.TestCase):
     def test_reopen_marks_dependents_stale(self):
         self.open_through_models()
         self.run_stage("lookdev", frames=[1])
-        self.run_stage("rig", heroes=["driver"])
+        self.run_stage("rig", heroes=["sedan"])
         out = self.prod.reopen("models", "wheel arch topology owned by Models")
         self.assertIn("Stale: lookdev, rig", out)
         state = self.prod.load()["stages"]
@@ -387,7 +432,7 @@ class Gates(unittest.TestCase):
     def test_lookdev_reopen_leaves_rig_valid(self):
         self.open_through_models()
         self.run_stage("lookdev", frames=[1])
-        self.run_stage("rig", heroes=["driver"])
+        self.run_stage("rig", heroes=["sedan"])
         self.prod.reopen("lookdev", "roughness too low")
         self.assertEqual(self.prod.load()["stages"]["rig"]["status"], "passed")
 

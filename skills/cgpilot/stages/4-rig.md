@@ -11,4 +11,4 @@ Controls, pivots and skin weights for everything that deforms or articulates, on
 
 Plan evidence with `stage.py plan "$ROOT" rig --hero <rigged names>`: `reference.md`, ROM playblast, extremes from two angles and weight maps for critical joints.
 
-Review: Motion Reviewer for every rig, bodies and mechanisms alike, starting with the reference. Then [the gate](../references/gates.md#run-a-gate).
+Review: Motion Reviewer checks the reference, then reports each rig under its planned ID before the colon. Then [the gate](../references/gates.md#run-a-gate).

@@ -10,4 +10,4 @@ Starts after Rig passes. Lookdev can still be open.
 
 Plan evidence with `stage.py plan "$ROOT" animation`: playback at delivery speed from the shot camera and one alternate view, worst frames as stills, `reference.md` and `reference_compare.png` with reference and animation side by side at the same events.
 
-Review: Motion Reviewer for everything that moves, Reviewer for framing, staging and readability. Then [the gate](../references/gates.md#run-a-gate).
+Review: Motion Reviewer for everything that moves, Reviewer for framing, staging and readability. Both must judge the playback separately from the reference. Then [the gate](../references/gates.md#run-a-gate).
