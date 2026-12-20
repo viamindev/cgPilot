@@ -133,6 +133,27 @@ Check the grip transfer from both angles. The driver’s view shows when the fin
 Windows, macOS or Linux, Python 3.11+ and [Blender connected via MCP](https://pypi.org/project/mcp-for-blender/). For gated production, use the [full setup](docs/install.md#full-setup-with-all-roles) or the Claude Code plugin. Choose one method per client.
 
 <details>
+<summary><strong>Windows · one PowerShell command</strong></summary>
+
+With Python 3.11+, copy one line for your client. Includes all four roles. No Git or admin rights required.
+
+**Codex**
+
+```powershell
+python -I -c "import hashlib,sys,tempfile,runpy,urllib.request as u; from pathlib import Path; b=u.urlopen('https://github.com/viamindev/cgPilot/releases/download/v0.4.1/cgpilot.pyz',timeout=30).read(); hashlib.sha256(b).hexdigest()=='a85ff6c9d322b140083748e155965a6c50fe86c72638a09d0b6c9bf3bfe68fb8' or sys.exit('SHA-256 mismatch'); d=tempfile.TemporaryDirectory(); p=Path(d.name)/'cgpilot.pyz'; p.write_bytes(b); runpy.run_path(str(p),run_name='__main__'); d.cleanup()" codex
+```
+
+**Claude Code**
+
+```powershell
+python -I -c "import hashlib,sys,tempfile,runpy,urllib.request as u; from pathlib import Path; b=u.urlopen('https://github.com/viamindev/cgPilot/releases/download/v0.4.1/cgpilot.pyz',timeout=30).read(); hashlib.sha256(b).hexdigest()=='a85ff6c9d322b140083748e155965a6c50fe86c72638a09d0b6c9bf3bfe68fb8' or sys.exit('SHA-256 mismatch'); d=tempfile.TemporaryDirectory(); p=Path(d.name)/'cgpilot.pyz'; p.write_bytes(b); runpy.run_path(str(p),run_name='__main__'); d.cleanup()" claude
+```
+
+Restart your session. [Setup, updates and Blender](docs/install.md#windows)
+
+</details>
+
+<details>
 <summary><strong>Codex</strong></summary>
 
 Run in a terminal.
@@ -156,13 +177,6 @@ Run in Claude Code 2.1.275 or later. This includes all four roles.
 ```
 
 Start a new session and enter `/cgPilot:cgpilot` followed by your shot brief.
-
-</details>
-
-<details>
-<summary><strong>Windows · PowerShell installer</strong></summary>
-
-Follow the [PowerShell setup](docs/install.md#windows) to install the skill and all four roles without admin rights.
 
 </details>
 

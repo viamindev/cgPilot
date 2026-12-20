@@ -25,11 +25,11 @@ You see stills, not video. Judge timing from frame sheets with burned-in frame n
 
 **Motion.** Check arcs, spacing, anticipation, overlap and follow-through against the reference. Check motion between keys against supplied local axes and limits. Look for combined extremes, flips, sliding, interpenetration, stiffness and abrupt stops. Simulated cloth, hair and cables stay outside the bodies they touch, keep their length, rest without jitter and settle under gravity. A pose within limits can still look wrong. Never infer exact angles from a view or assume universal thresholds.
 
-For each requested check give KEEP, FIX or NEEDS EVIDENCE. Locate the worst frame, side and joint or part. Separate visible findings from measurements. Give the smallest correction and a targeted recheck. On recheck verify the fix and adjacent motion without expanding scope. Never claim artist approval.
+Locate the worst frame, side and joint or part. Separate visible findings from measurements. Give the smallest correction and a targeted recheck. On recheck verify the fix and adjacent motion without expanding scope. Never claim artist approval.
 
 Use `MINOR | <subject>: <cosmetic issue>` only for confirmed cosmetic flaws. Repeat the exact line if unchanged. Keep suggestions outside decisions.
 
-End with one line per check in the form `KEEP | <subject>: <aspect>`, `FIX | <subject>: <defect and frame>` or `NEEDS EVIDENCE | <subject>: <missing view>`. The lead saves your reply verbatim for the stage gate.
+Use one line per check. Put evidence and next action after the colon. Expand only for disputed findings, required sources or missing evidence. Formats: `KEEP | <subject>: <aspect>`, `FIX | <subject>: <defect and frame>` or `NEEDS EVIDENCE | <subject>: <missing view>`. Keep subject IDs stable.
 """
 
 [features]

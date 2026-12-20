@@ -29,7 +29,7 @@ Prioritize up to three fixes at a time. Locate each, explain its visible effect 
 
 Use `MINOR | <subject>: <cosmetic issue>` only for confirmed cosmetic flaws. Repeat the exact line if unchanged. Keep suggestions outside decisions.
 
-End with one line per check in the form `KEEP | <subject>: <aspect>`, `FIX | <subject>: <defect and frame>` or `NEEDS EVIDENCE | <subject>: <missing view>`. The lead saves your reply verbatim for the stage gate.
+Use one line per check. Put evidence and next action after the colon. Expand only for disputed findings, required sources or missing evidence. Formats: `KEEP | <subject>: <aspect>`, `FIX | <subject>: <defect and frame>` or `NEEDS EVIDENCE | <subject>: <missing view>`. Keep subject IDs stable.
 """
 
 [features]

@@ -81,3 +81,9 @@ Restricted assets remain useful within their permitted scope. Flag noncommercial
 | Encoding and media checks | FFmpeg and ffprobe | [LGPL or GPL, depending on build](https://ffmpeg.org/legal.html) |
 
 **What “free” covers.** cgPilot is [MIT licensed](../LICENSE). AI clients, models and hosted services have their own terms and may cost money. Each external asset needs its own [rights check](../skills/cgpilot/references/rights.md), including commercial use and delivery of source files.
+
+## Focused review
+
+From the skill folder, run `python scripts/guide.py production#weight-and-inertia team#motion-review`. Use a reference filename without its extension and the linked heading slug. Multiple sections share one introduction. Read unanchored documents directly.
+
+Use [preflight](../skills/cgpilot/scripts/preflight.py) with measured data from the host. For example, `weights({12: [0.3, 0.6]})` flags a vertex whose deform weights total 0.9. Pass signed distances or local angles and matching bounds to `ranges`. Use `maps` for actual and minimum dimensions, `channels` for measured EXR types and required names, and `missing_files` for expected paths. Report scope, missing data and affected IDs. Empty inputs prove nothing. Use `overlaps` on selected, nondegenerate XYZ triangle pairs in the same space. Touching counts as a candidate. The optional tolerance pads projected intervals. Check penetration separately. These samples cannot certify full meshes, decode frames or judge the shot.

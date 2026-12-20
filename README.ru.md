@@ -135,6 +135,27 @@
 Windows, macOS или Linux, Python 3.11+ и [подключение Blender через MCP](https://pypi.org/project/mcp-for-blender/). Для независимого ревью выберите [полную установку](docs/install.md#full-setup-with-all-roles) или плагин Claude Code. Используйте один способ установки на клиент.
 
 <details>
+<summary><strong>Windows · одна команда PowerShell</strong></summary>
+
+Установите Python 3.11+ и скопируйте одну строку для своего клиента. Все четыре роли входят в комплект. Git и права администратора не нужны.
+
+**Codex**
+
+```powershell
+python -I -c "import hashlib,sys,tempfile,runpy,urllib.request as u; from pathlib import Path; b=u.urlopen('https://github.com/viamindev/cgPilot/releases/download/v0.4.1/cgpilot.pyz',timeout=30).read(); hashlib.sha256(b).hexdigest()=='a85ff6c9d322b140083748e155965a6c50fe86c72638a09d0b6c9bf3bfe68fb8' or sys.exit('SHA-256 mismatch'); d=tempfile.TemporaryDirectory(); p=Path(d.name)/'cgpilot.pyz'; p.write_bytes(b); runpy.run_path(str(p),run_name='__main__'); d.cleanup()" codex
+```
+
+**Claude Code**
+
+```powershell
+python -I -c "import hashlib,sys,tempfile,runpy,urllib.request as u; from pathlib import Path; b=u.urlopen('https://github.com/viamindev/cgPilot/releases/download/v0.4.1/cgpilot.pyz',timeout=30).read(); hashlib.sha256(b).hexdigest()=='a85ff6c9d322b140083748e155965a6c50fe86c72638a09d0b6c9bf3bfe68fb8' or sys.exit('SHA-256 mismatch'); d=tempfile.TemporaryDirectory(); p=Path(d.name)/'cgpilot.pyz'; p.write_bytes(b); runpy.run_path(str(p),run_name='__main__'); d.cleanup()" claude
+```
+
+Начните новый сеанс. [Установка, обновления и подключение Blender](docs/install.md#windows)
+
+</details>
+
+<details>
 <summary><strong>Codex</strong></summary>
 
 Выполните в терминале.
@@ -158,13 +179,6 @@ codex plugin add cgpilot@cgpilot
 ```
 
 Откройте новую сессию и после `/cgPilot:cgpilot` добавьте бриф шота.
-
-</details>
-
-<details>
-<summary><strong>Windows · установка через PowerShell</strong></summary>
-
-[Инструкция для PowerShell](docs/install.md#windows) поможет установить навык и все четыре роли без прав администратора.
 
 </details>
 

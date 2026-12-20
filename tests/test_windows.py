@@ -25,7 +25,7 @@ class Windows(unittest.TestCase):
         env = dict(os.environ, HOME=str(self.home), USERPROFILE=str(self.home))
         for key in ("CODEX_HOME", "CLAUDE_CONFIG_DIR"):
             env.pop(key, None)
-        return subprocess.run([sys.executable, "-B", str(repo / "install.py"), client],
+        return subprocess.run([sys.executable, "-B", str(repo if repo.is_file() else repo / "install.py"), client],
                               env=env, capture_output=True, timeout=30)
 
     def test_install_skill_and_four_roles(self):
@@ -33,7 +33,8 @@ class Windows(unittest.TestCase):
             result = self.install(client)
             self.assertEqual(result.returncode, 0, result.stderr)
             skill = self.home / folder / "skills/cgpilot/SKILL.md"
-            self.assertEqual(skill.read_bytes(), (ROOT / "skills/cgpilot/SKILL.md").read_bytes())
+            self.assertEqual(skill.read_text(encoding="utf-8"),
+                             (ROOT / "skills/cgpilot/SKILL.md").read_text(encoding="utf-8"))
             roles = self.home / ("." + client) / "agents"
             self.assertEqual(len(list(roles.glob(f"cgpilot*.{ext}"))), 4)
 
@@ -85,3 +86,48 @@ class Windows(unittest.TestCase):
         with project.review() as batch:
             batch.path("SH010", frame=1).write_bytes(b"still")
         self.assertEqual(batch.files[0].read_bytes(), b"still")
+
+    def test_release_installs_both_clients_and_protects_edits(self):
+        package = self.home / "Пакет установки.pyz"
+        subprocess.run([sys.executable, ROOT / "plugins/windows.py", package], check=True)
+        for client, folder, ext in (("codex", ".agents", "toml"), ("claude", ".claude", "md")):
+            for _ in range(2):
+                result = self.install(client, package)
+                self.assertEqual(result.returncode, 0, result.stderr)
+            skill = self.home / folder / "skills/cgpilot/SKILL.md"
+            self.assertEqual(skill.read_text(encoding="utf-8"),
+                             (ROOT / "skills/cgpilot/SKILL.md").read_text(encoding="utf-8"))
+            roles = self.home / ("." + client) / "agents"
+            self.assertEqual(len(list(roles.glob(f"cgpilot*.{ext}"))), 4)
+            skill.write_bytes(b"edited")
+            self.assertNotEqual(self.install(client, package).returncode, 0)
+            self.assertEqual(skill.read_bytes(), b"edited")
+
+    def test_powershell_quick_start_verifies_download_before_install(self):
+        import re
+        import shlex
+        package = self.home / "cgpilot.pyz"
+        subprocess.run([sys.executable, ROOT / "plugins/windows.py", package], check=True)
+        data = package.read_bytes()
+        docs = (ROOT / "docs/install.md").read_text(encoding="utf-8")
+        for client, folder in (("codex", ".agents"), ("claude", ".claude")):
+            command, = re.findall(r'^python -I -c ".+" ' + client + r'$', docs, re.M)
+            for readme in ("README.md", "README.ru.md"):
+                self.assertIn(command, (ROOT / readme).read_text(encoding="utf-8"))
+            url, = re.findall(r"https://github.com/viamindev/cgPilot/releases/download/v[\d.]+/cgpilot.pyz", command)
+            local = command.replace(url, package.as_uri())
+            args = (["powershell.exe", "-NoProfile", "-NonInteractive", "-Command", local + "; exit $LASTEXITCODE"]
+                    if os.name == "nt" else [sys.executable, *shlex.split(local)[1:]])
+            env = dict(os.environ, HOME=str(self.home), USERPROFILE=str(self.home))
+            for key in ("CODEX_HOME", "CLAUDE_CONFIG_DIR"):
+                env.pop(key, None)
+            skill = self.home / folder / "skills/cgpilot/SKILL.md"
+            package.write_bytes(data + b"bad")
+            bad = subprocess.run(args, env=env, capture_output=True, timeout=30)
+            self.assertNotEqual(bad.returncode, 0)
+            self.assertIn(b"SHA-256", bad.stderr)
+            self.assertFalse(skill.exists())
+            package.write_bytes(data)
+            good = subprocess.run(args, env=env, capture_output=True, timeout=30)
+            self.assertEqual(good.returncode, 0, good.stderr)
+            self.assertTrue(skill.exists())

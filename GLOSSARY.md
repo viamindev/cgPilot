@@ -19,6 +19,7 @@ Terms used across the skill, agents and docs. One definition each.
 | Cryptomatte | Selection data with 32-bit identifiers. Use ordinary mattes for HALF delivery. |
 | Manifest | `manifest.json`, a read-only dump of scene objects, materials, rigs and render settings. |
 | KEEP | A reviewer decision that clears one check for the current stage only. |
+| MINOR | Cosmetic finding carried forward after the same role repeats the exact line in two consecutive rounds. |
 | FIX | A visible defect that blocks the gate until corrected and rechecked by the same role. |
 | NEEDS EVIDENCE | A judgment the supplied files cannot support. Blocks the gate until the missing view arrives. |
 | Verdict | The Gatekeeper's last line, `VERDICT \| PASS` or `VERDICT \| BLOCK`. |
