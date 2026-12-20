@@ -1,6 +1,7 @@
 """Build the portable Windows release asset from a clean checkout."""
 import argparse
 import hashlib
+import sys
 from pathlib import Path
 from zipfile import ZipFile, ZipInfo
 
@@ -39,6 +40,7 @@ def build(target):
 
 
 if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8")
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
     build(parser.parse_args().output)
