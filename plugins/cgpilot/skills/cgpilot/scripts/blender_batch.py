@@ -13,6 +13,7 @@ import argparse
 import json
 import os
 import platform
+import re
 import shutil
 import socket
 import subprocess as sp
@@ -130,7 +131,7 @@ def launch(blend=None, wait=90, host=HOST, port=PORT):
              stdin=sp.DEVNULL, stdout=sp.DEVNULL, stderr=sp.DEVNULL)
     end = time.monotonic() + wait
     while time.monotonic() < end:
-        if listening(host, port) and (not path or _current_file(host, port) == path):
+        if listening(host, port) and (not path or Path(_current_file(host, port) or "") == Path(path)):
             return "listening" + (f" {path}" if path else "")
         time.sleep(1)
     if listening(host, port):
@@ -143,6 +144,15 @@ def blender_bin():
     """BLENDER_BIN, else the Blender executable: on macOS inside BLENDER_APP or the installed app bundle."""
     if os.environ.get("BLENDER_BIN"):
         return os.environ["BLENDER_BIN"]
+    if platform.system() == "Windows":
+        found = shutil.which("blender.exe")
+        if found:
+            return found
+        base = Path(os.environ.get("ProgramFiles", r"C:\Program Files")) / "Blender Foundation"
+        installs = [exe for exe in base.glob("Blender */blender.exe") if exe.is_file()]
+        if installs:
+            return str(max(installs, key=lambda exe: tuple(map(int, re.findall(r"\d+", exe.parent.name)))))
+        raise BlenderError("Set BLENDER_BIN to the full path of blender.exe.")
     if platform.system() != "Darwin":
         return shutil.which("blender") or "blender"
     apps = [os.environ["BLENDER_APP"]] if os.environ.get("BLENDER_APP") else []
@@ -171,7 +181,7 @@ def _loaded_note(path, host=HOST, port=PORT):
     if not path:
         return ""
     current = _current_file(host, port)
-    return "" if current == path else f"; open file is {current!r}, not {path!r}"
+    return "" if Path(current or "") == Path(path) else f"; open file is {current!r}, not {path!r}"
 
 
 def main(argv=None):
@@ -203,7 +213,7 @@ def main(argv=None):
             print(*compare(a.reference, a.image, a.out, a.height))
         else:
             if a.cmd == "run":
-                code = a.code if a.code is not None else (sys.stdin.read() if a.file == "-" else Path(a.file).read_text())
+                code = a.code if a.code is not None else (sys.stdin.read() if a.file == "-" else Path(a.file).read_text(encoding="utf-8-sig"))
                 print(run_code(code), end="")
             out = a.out if a.cmd == "snap" else a.snap
             if out:

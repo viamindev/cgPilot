@@ -291,7 +291,7 @@ class Reviews(Scratch):
     @unittest.skipUnless(shutil.which("ffmpeg") and shutil.which("ffprobe"), "FFmpeg unavailable")
     def test_encoder_keeps_only_complete_video(self):
         frame = bytes([20, 40, 60, 255]) * (64 * 32)
-        target = self.base / "review.mp4"
+        target = self.base / "Тест видео/Кадр 01.mp4"
         with self.assertRaises(ValueError), preview(target, 64, 32, 24, 2) as put:
             put(0, frame)
         self.assertFalse(target.exists())

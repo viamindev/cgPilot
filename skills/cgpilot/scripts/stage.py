@@ -66,7 +66,7 @@ def validate_inventory(heroes, no_heroes):
 
 def skill_version():
     try:
-        header = SKILL_FILE.read_text().split("---", 2)[1]
+        header = SKILL_FILE.read_text(encoding="utf-8-sig").split("---", 2)[1]
     except (OSError, IndexError):
         return "unknown"
     found = re.search(r'^\s+version:\s*"?([0-9][0-9A-Za-z.+-]*)"?\s*$', header, re.M)
@@ -108,11 +108,11 @@ class Production:
     def load(self):
         if not self.file.is_file():
             raise Refused(f"No stage state. Run: stage.py init {self.root}")
-        return json.loads(self.file.read_text())
+        return json.loads(self.file.read_text(encoding="utf-8-sig"))
 
     def save(self, state):
         tmp = self.file.with_suffix(".tmp")
-        tmp.write_text(json.dumps(state, indent=2) + "\n")
+        tmp.write_text(json.dumps(state, indent=2) + "\n", encoding="utf-8")
         tmp.replace(self.file)
 
     def log(self, state, stage, event, **extra):
@@ -208,7 +208,7 @@ class Production:
             self.log(state, stage, "enter", round=info["round"])
             self.save(state)
         folder = self.round_dir(stage, info["round"])
-        guide = (DOCS / f"{STAGES.index(stage)}-{stage}.md").read_text()
+        guide = (DOCS / f"{STAGES.index(stage)}-{stage}.md").read_text(encoding="utf-8-sig")
         return f"{guide}\nRound {info['round']} folder: {folder}"
 
     def plan(self, stage, heroes=(), frames=(), motion=False, *, no_heroes=False):
@@ -249,7 +249,7 @@ class Production:
         plan = {"stage": stage, "heroes": heroes, "files": files}
         if no_heroes:
             plan["no_heroes"] = True
-        (folder / "plan.json").write_text(json.dumps(plan, indent=2) + "\n")
+        (folder / "plan.json").write_text(json.dumps(plan, indent=2) + "\n", encoding="utf-8")
         self.log(state, stage, "plan", round=info["round"], files=len(files))
         self.save(state)
         return "Capture into {}:\n{}".format(folder, "\n".join("  " + f for f in files))
@@ -266,7 +266,7 @@ class Production:
             if not plan.is_file():
                 problems.append("No evidence plan. Run plan.")
             else:
-                evidence = json.loads(plan.read_text())
+                evidence = json.loads(plan.read_text(encoding="utf-8-sig"))
                 if stage == "models":
                     try:
                         validate_inventory(evidence.get("heroes"), evidence.get("no_heroes") is True)
@@ -280,7 +280,7 @@ class Production:
                         problems.append(f"Missing evidence: {name}")
         decisions = []
         for report in sorted((folder / "reviews").glob("*.md"), key=report_order):
-            for verdict, check in DECISION.findall(report.read_text()):
+            for verdict, check in DECISION.findall(report.read_text(encoding="utf-8-sig")):
                 decisions.append((verdict.replace("_", " "), check, report.name))
         decisions = settle_rechecks(decisions)
         if stage not in NO_REVIEW and not decisions:
@@ -299,7 +299,7 @@ class Production:
                 problems.append(f"Open {verdict}: {check} ({report})")
         if stage not in NO_REVIEW:
             gate = folder / "gatekeeper.md"
-            found = VERDICT.findall(gate.read_text()) if gate.is_file() else []
+            found = VERDICT.findall(gate.read_text(encoding="utf-8-sig")) if gate.is_file() else []
             if not found:
                 problems.append("No gatekeeper verdict in gatekeeper.md.")
             elif found[-1] != "PASS":
@@ -316,12 +316,12 @@ class Production:
         plan = now_dir / "evidence" / "plan.json"
         if not plan.is_file():
             return []
-        plan = json.loads(plan.read_text())
+        plan = json.loads(plan.read_text(encoding="utf-8-sig"))
         heroes = [h.lower() for h in plan.get("heroes", [])]
         waived = {w["check"] for w in info["waivers"] if w["round"] == info["round"] - 1}
         open_subjects = []
         for report in (old_dir / "reviews").glob("*.md"):
-            for verdict, check in DECISION.findall(report.read_text()):
+            for verdict, check in DECISION.findall(report.read_text(encoding="utf-8-sig")):
                 if verdict != "KEEP" and check not in waived:
                     open_subjects.append(check.split(":")[0].strip().lower().replace(" ", "_"))
         if info.get("changed") and info["round"] - 1 == info.get("base"):

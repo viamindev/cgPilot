@@ -1,5 +1,6 @@
 """Offline: a fake MCP for Blender addon socket stands in for Blender."""
 import json
+import os
 import shutil
 import socket
 import subprocess
@@ -71,7 +72,7 @@ class BlenderBatch(unittest.TestCase):
         self.assertTrue(out.endswith("\nok\n"))
         sent = self.addon.commands[-1]
         self.assertEqual(sent["type"], "execute_code")
-        self.assertIn(str(bb.SCRIPTS), sent["params"]["code"], "skill scripts must be importable in Blender")
+        self.assertIn(repr(str(bb.SCRIPTS)), sent["params"]["code"], "skill scripts must be importable in Blender")
 
     def test_errors_surface(self):
         with self.assertRaisesRegex(bb.BlenderError, "boom"):
@@ -85,7 +86,7 @@ class BlenderBatch(unittest.TestCase):
             self.assertIn(restored, code)
 
     def test_cli_run_then_snap(self):
-        env = {"BLENDER_PORT": str(self.addon.port), "PATH": "/usr/bin:/bin"}
+        env = dict(os.environ, BLENDER_PORT=str(self.addon.port))
         proc = subprocess.run([sys.executable, "-B", str(ROOT / "skills/cgpilot/scripts/blender_batch.py"),
                                "run", "-c", "print(1)", "--snap", "/tmp/cg_snap.png"],
                               capture_output=True, text=True, env=env, timeout=30)
@@ -95,7 +96,7 @@ class BlenderBatch(unittest.TestCase):
         self.assertIn("bpy.ops.render.render", self.addon.commands[1]["params"]["code"])
 
     def test_cli_reports_failure(self):
-        env = {"BLENDER_PORT": str(self.addon.port), "PATH": "/usr/bin:/bin"}
+        env = dict(os.environ, BLENDER_PORT=str(self.addon.port))
         proc = subprocess.run([sys.executable, "-B", str(ROOT / "skills/cgpilot/scripts/blender_batch.py"),
                                "run", "-c", "boom"], capture_output=True, text=True, env=env, timeout=30)
         self.assertEqual(proc.returncode, 1)
