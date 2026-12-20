@@ -154,5 +154,5 @@
 <text x="44" y="2119" text-anchor="start" font-family="Helvetica Neue,Arial,sans-serif" font-size="21" fill="#f6f5f0" font-weight="600" letter-spacing="0">PASS</text>
 <text x="355" y="2119" text-anchor="start" font-family="Helvetica Neue,Arial,sans-serif" font-size="23" fill="#f6f5f0" font-weight="400" letter-spacing="0">Close after required approvals.</text>
 <path d="M44 2175H996" stroke="#777770" stroke-width="1" fill="none" />
-<text x="44" y="2228" text-anchor="start" font-family="Helvetica Neue,Arial,sans-serif" font-size="23" fill="#f6f5f0" font-weight="500" letter-spacing="0">Recheck the same view after a fix. After three rounds the artist decides.</text>
+<text x="44" y="2228" text-anchor="start" font-family="Helvetica Neue,Arial,sans-serif" font-size="23" fill="#f6f5f0" font-weight="500" letter-spacing="0">Recheck the same view after a fix. After two rounds the artist decides.</text>
 </svg>

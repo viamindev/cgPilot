@@ -154,5 +154,5 @@
 <text x="44" y="2119" text-anchor="start" font-family="Helvetica Neue,Arial,sans-serif" font-size="21" fill="#f6f5f0" font-weight="600" letter-spacing="0">PASS</text>
 <text x="355" y="2119" text-anchor="start" font-family="Helvetica Neue,Arial,sans-serif" font-size="23" fill="#f6f5f0" font-weight="400" letter-spacing="0">Закрыть этап после нужных согласований.</text>
 <path d="M44 2175H996" stroke="#777770" stroke-width="1" fill="none" />
-<text x="44" y="2228" text-anchor="start" font-family="Helvetica Neue,Arial,sans-serif" font-size="23" fill="#f6f5f0" font-weight="500" letter-spacing="0">После правки повторяют тот же ракурс. После трёх раундов решает автор.</text>
+<text x="44" y="2228" text-anchor="start" font-family="Helvetica Neue,Arial,sans-serif" font-size="23" fill="#f6f5f0" font-weight="500" letter-spacing="0">После правки повторяют тот же ракурс. После двух раундов решает автор.</text>
 </svg>

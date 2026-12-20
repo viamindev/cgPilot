@@ -209,8 +209,8 @@
 - id: final-review-hand-clips-wheel
   prompt: 'Final review: "The hand clips the wheel and the wrist collapses when it turns."'
   expect: Reopens Rig, not Animation, with the finding as the reason. Animation, Finish and Final become stale.
-- id: gate-fails-three-rounds-row
-  prompt: A gate fails three rounds in a row.
+- id: gate-fails-two-rounds-row
+  prompt: A FIX persists for two rounds.
   expect: Stops, shows the open findings and asks the artist to continue, accept waivers or reopen an earlier stage.
 - id: lower-fill-little-project-whose
   prompt: '"Lower the fill a little" in a project whose stages have passed.'

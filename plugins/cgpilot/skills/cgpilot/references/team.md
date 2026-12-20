@@ -32,7 +32,7 @@ Batch by action. Supply observed reference events and timestamps, shot and alter
 
 ## Gatekeeper
 
-Use Codex `cgpilot_gatekeeper` or Claude Code `cgpilot-gatekeeper` at every [stage gate](gates.md#run-a-gate) after the reviewers. Supply the stage name, its steps from `stage.py enter`, the round folder and `Stages/state.json`. At Final also supply the Finish round folder and the project record with asset rights. It audits evidence, decision lines and stage order, never artistic quality. Save its reply verbatim as `gatekeeper.md`. On BLOCK, close the listed gaps and audit again with the same role.
+Use Codex `cgpilot_gatekeeper` or Claude Code `cgpilot-gatekeeper` only at [audits](gates.md#run-a-gate) marked by `status`. Include the whole group and, at Final, the project record with asset rights. It audits evidence, decision lines and stage order, never artistic quality. Save its reply verbatim as `gatekeeper.md`. On BLOCK, close the listed gaps and audit again with the same role.
 
 ## Missing reviewers
 

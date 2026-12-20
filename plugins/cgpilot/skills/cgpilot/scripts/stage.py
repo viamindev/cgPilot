@@ -16,12 +16,13 @@ DEPS = {
     "final": ("finish",),
 }
 REQUIRED = {"brief", "layout", "final"}
-ARTIST_GATES = {"brief", "layout", "final"}
+GROUPS = {"Direction": ("brief", "layout"), "Visual": ("models", "lookdev"),
+          "Motion": ("rig", "animation"), "Delivery": ("finish", "final")}
 NO_REVIEW = {"brief"}
-MAX_ROUNDS = 3
+MAX_ROUNDS = 2
 DOCS = Path(__file__).resolve().parents[1] / "stages"
 SKILL_FILE = Path(__file__).resolve().parents[1] / "SKILL.md"
-DECISION = re.compile(r"^\s*[-*]?\s*(KEEP|FIX|NEEDS[ _]EVIDENCE)\s*\|\s*(.+?)\s*$", re.M)
+DECISION = re.compile(r"^\s*[-*]?\s*(KEEP|FIX|MINOR|NEEDS[ _]EVIDENCE)\s*\|\s*(.+?)\s*$", re.M)
 VERDICT = re.compile(r"^\s*VERDICT\s*\|\s*(PASS|BLOCK)\b", re.M)
 VIEWS = ("front", "back", "left", "right", "top", "three_quarter")
 REFERENCE_STAGES = {"layout", "models", "lookdev", "rig", "animation", "finish"}
@@ -96,6 +97,22 @@ def compatible(started, current):
     return a == b if a[0] == 0 else a[0] == b[0]
 
 
+def grouped(state):
+    return state.get("gate_policy") == "grouped"
+
+
+def audit_points(state):
+    if not grouped(state):
+        return {name: name for name in STAGES if name not in NO_REVIEW}
+    points = {}
+    for label, steps in GROUPS.items():
+        for name in reversed(steps):
+            if state["stages"][name]["status"] != "skipped":
+                points[name] = label
+                break
+    return points
+
+
 def now():
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
 
@@ -158,7 +175,7 @@ class Production:
         if skip and not reason:
             raise Refused("Give --reason for skipped stages.")
         self.folder.mkdir(parents=True, exist_ok=True)
-        state = {"version": 1, "cgpilot": VERSION, "stages": {}, "history": []}
+        state = {"version": 1, "gate_policy": "grouped", "cgpilot": VERSION, "stages": {}, "history": []}
         for name in STAGES:
             state["stages"][name] = {"status": "skipped" if name in skip else "pending",
                                      "round": 0, "waivers": [], "reason": reason if name in skip else ""}
@@ -169,10 +186,15 @@ class Production:
     def status(self):
         state = self.load()
         lines = []
+        audits = audit_points(state)
         for name in STAGES:
             info = state["stages"][name]
             extra = f" round {info['round']}" if info["round"] else ""
+            if name in audits:
+                extra += f" [{audits[name]} audit]"
             lines.append(f"{name:<10} {info['status']}{extra}")
+            if info["status"] == "passed":
+                lines.extend(f"  MINOR | {note}" for note in info.get("notes", []))
         ready = [n for n in STAGES if state["stages"][n]["status"] in ("pending", "stale", "active", "escalated")
                  and all(self.satisfied(state, d) for d in DEPS[n])]
         active = [n for n in STAGES if state["stages"][n]["status"] in ("active", "escalated")]
@@ -190,8 +212,9 @@ class Production:
     def upgrade(self):
         state = self.load()
         old = state.get("cgpilot", "none")
-        if old == VERSION:
+        if old == VERSION and grouped(state):
             return f"Project already records cgPilot {VERSION}."
+        state["gate_policy"] = "grouped"
         state["cgpilot"] = VERSION
         self.log(state, None, "upgrade", previous=old, current=VERSION)
         self.save(state)
@@ -264,6 +287,28 @@ class Production:
         self.save(state)
         return "Capture into {}:\n{}".format(folder, "\n".join("  " + f for f in files))
 
+    @staticmethod
+    def reports(folder):
+        decisions = []
+        for report in sorted((folder / "reviews").glob("*.md"), key=report_order):
+            for verdict, check in DECISION.findall(report.read_text(encoding="utf-8-sig")):
+                decisions.append((verdict.replace("_", " "), check, report.name))
+        return settle_rechecks(decisions)
+
+    def carry(self, state, stage, decisions):
+        info = state["stages"][stage]
+        if not grouped(state) or info["round"] - info.get("base", 0) < MAX_ROUNDS:
+            return []
+        previous = self.reports(self.round_dir(stage, info["round"] - 1))
+
+        def key(item):
+            verdict, check, report = item
+            return verdict, check, report.partition("-recheck")[0].removesuffix(".md")
+
+        prior = {key(item) for item in previous}
+        return [item for item in decisions if item[0] == "MINOR" and not REFERENCE.match(item[1])
+                and key(item) in prior]
+
     def check(self, stage):
         """Return (problems, decisions) for the current round without changing state."""
         state = self.load()
@@ -290,11 +335,7 @@ class Production:
                     path = folder / "evidence" / name
                     if not path.is_file() or path.stat().st_size == 0:
                         problems.append(f"Missing evidence: {name}")
-        decisions = []
-        for report in sorted((folder / "reviews").glob("*.md"), key=report_order):
-            for verdict, check in DECISION.findall(report.read_text(encoding="utf-8-sig")):
-                decisions.append((verdict.replace("_", " "), check, report.name))
-        decisions = settle_rechecks(decisions)
+        decisions = self.reports(folder)
         if stage not in NO_REVIEW and not decisions:
             problems.append("No reviewer decisions in reviews/*.md.")
         if stage == "models":
@@ -313,10 +354,11 @@ class Production:
         if stage != "models" or required:
             problems += self.reused_evidence(stage, info)
         waived = {w["check"] for w in info["waivers"] if w["round"] == info["round"]}
+        carried = self.carry(state, stage, decisions)
         for verdict, check, report in decisions:
-            if verdict != "KEEP" and check not in waived:
+            if verdict != "KEEP" and check not in waived and (verdict, check, report) not in carried:
                 problems.append(f"Open {verdict}: {check} ({report})")
-        if stage not in NO_REVIEW:
+        if stage in audit_points(state) or (folder / "gatekeeper.md").exists():
             gate = folder / "gatekeeper.md"
             found = VERDICT.findall(gate.read_text(encoding="utf-8-sig")) if gate.is_file() else []
             if not found:
@@ -361,13 +403,15 @@ class Production:
         return problems
 
     def passed(self, stage, artist=""):
-        problems, _ = self.check(stage)
-        if stage in ARTIST_GATES and not artist:
+        problems, decisions = self.check(stage)
+        state = self.load()
+        if (stage in ("layout", "final") or (stage == "brief" and not grouped(state))) and not artist:
             problems.append("Record the artist approval with --artist.")
         if problems:
             raise Refused(f"{stage} gate refused:\n" + "\n".join("  " + p for p in problems))
-        state = self.load()
         info = state["stages"][stage]
+        if grouped(state):
+            info["notes"] = [check for _, check, _ in self.carry(state, stage, decisions)]
         info["status"] = "passed"
         self.log(state, stage, "passed", round=info["round"], artist=artist)
         self.save(state)
@@ -378,11 +422,12 @@ class Production:
     def next_round(self, stage):
         state = self.load()
         info = self._active(state, stage)
-        if info["round"] - info.get("base", 0) >= MAX_ROUNDS:
+        limit = MAX_ROUNDS if grouped(state) else 3
+        if info["round"] - info.get("base", 0) >= limit:
             info["status"] = "escalated"
             self.log(state, stage, "escalated", round=info["round"])
             self.save(state)
-            raise Refused(f"{stage} used {MAX_ROUNDS} rounds. Ask the artist, then run decide.")
+            raise Refused(f"{stage} used {limit} rounds. Ask the artist, then run decide.")
         info["round"] += 1
         self.round_dir(stage, info["round"]).joinpath("reviews").mkdir(parents=True, exist_ok=True)
         self.log(state, stage, "round", round=info["round"])
@@ -448,7 +493,11 @@ class Production:
                 raise Refused("Give --reason.")
             if info["status"] != "pending":
                 raise Refused(f"{stage} is {info['status']}. Only pending stages can be skipped.")
+            previous = audit_points(state)
             info["status"] = "skipped"
+            for owner in audit_points(state).keys() - previous.keys():
+                if state["stages"][owner]["status"] == "passed":
+                    raise Refused(f"Reopen {owner} before skipping {stage} so its group gets audited.")
         info["reason"] = reason
         self.log(state, stage, "unskip" if unskip else "skip", reason=reason)
         self.save(state)

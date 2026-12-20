@@ -84,10 +84,10 @@ $skill-installer install https://github.com/viamindev/cgPilot/tree/main/skills/c
 
 ### Codex plugin
 
-The repository is also a Codex plugin marketplace. The plugin installs the same skill, listed as `cgpilot:cgpilot`. Plugins carry no agent roles, so add the role links from the [full setup](#full-setup-with-all-roles) for stage gates.
+Use the pinned commands once the release tag exists. Until then use the local checkout. The repository is also a Codex plugin marketplace. The plugin installs the same skill, listed as `cgpilot:cgpilot`. Plugins carry no agent roles, so add the role links from the [full setup](#full-setup-with-all-roles) for stage gates.
 
 ```sh
-codex plugin marketplace add viamindev/cgPilot@v0.3.4
+codex plugin marketplace add viamindev/cgPilot@v0.4.0
 codex plugin add cgpilot@cgpilot
 ```
 
@@ -163,4 +163,4 @@ To try cgPilot for one Claude Code session without personal links, use `claude -
 
 ## Update
 
-Start a fresh session after installing. The Anatomy Reviewer is now the Motion Reviewer and also covers mechanisms. If you linked `cgpilot_anatomy_reviewer.toml` or `cgpilot-anatomy-reviewer.md`, remove those links and add the Motion Reviewer links above. Both linked installations read from the same checkout. Review incoming changes and update with `git pull --ff-only`. To pin a release in a clean checkout, use `git switch --detach v0.3.4`. In Codex, install `https://github.com/viamindev/cgPilot/tree/v0.3.4/skills/cgpilot`. Switch back with `git switch main`. `stage.py status` warns when a project was started with an incompatible version.
+Start a fresh session after installing. The Anatomy Reviewer is now the Motion Reviewer and also covers mechanisms. If you linked `cgpilot_anatomy_reviewer.toml` or `cgpilot-anatomy-reviewer.md`, remove those links and add the Motion Reviewer links above. Both linked installations read from the same checkout. Review incoming changes and update with `git pull --ff-only`. To pin a release in a clean checkout, use `git switch --detach v0.4.0`. In Codex, install `https://github.com/viamindev/cgPilot/tree/v0.4.0/skills/cgpilot`. Switch back with `git switch main`. `stage.py status` warns when a project was started with an incompatible version.

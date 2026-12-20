@@ -7,8 +7,8 @@ Render, comp, edit and sound. Starts after Lookdev and Animation pass or are ski
 3. Render, then comp and grade against the grade target in [EffectCraft](../references/craft.md#effectcraft) or the chosen host.
 4. Cut and mix with [SoundCraft](../references/craft.md#soundcraft) when sound is in scope.
 
-## Gate · full depth
+## Review
 
 Plan evidence with `stage.py plan "$ROOT" finish`: `reference.md`, `delivery_check.md` and matched frames. `delivery_check.md` holds the FILE PRESENT, METADATA VERIFIED and DECODE VERIFIED results from [shared review](../references/review.md#one-version-per-shared-review).
 
-Review: Reviewer, the reference first, then matched frames for noise, edges, color against the grade target and sync. Then [the gate](../references/gates.md#run-a-gate).
+Review: Reviewer, the reference first, then matched frames for noise, edges, color against the grade target and sync. Then [check and advance](../references/gates.md#run-a-gate).

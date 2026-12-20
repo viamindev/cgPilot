@@ -7,8 +7,8 @@ Controls, pivots and skin weights for everything that deforms or articulates, on
 3. Paint and check [skin weights](../references/production.md#skin-weights), including clothing and corrective shapes.
 4. Run a range-of-motion test: each joint to its limits, combined bend and twist, and the hardest poses the layout needs.
 
-## Gate · full depth
+## Review
 
 Plan evidence with `stage.py plan "$ROOT" rig --hero <rigged names>`: `reference.md`, ROM playblast, extremes from two angles and weight maps for critical joints.
 
-Review: Motion Reviewer checks the reference, then reports each rig under its planned ID before the colon. Then [the gate](../references/gates.md#run-a-gate).
+Review: Motion Reviewer checks the reference, then reports each rig under its planned ID before the colon. Then [check and advance](../references/gates.md#run-a-gate).

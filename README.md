@@ -14,13 +14,13 @@ A [Codex](https://openai.com/codex/) and [Claude Code](https://claude.ai/) skill
   <sub><strong>Alder Creek Motel</strong> &nbsp; · &nbsp; <a href="https://raw.githubusercontent.com/viamindev/cgPilot/main/docs/images/alder-creek-breakdown.mp4">Watch with sound · MP4 · 34 s</a></sub>
 </p>
 
-The Lead edits the Blender scene. Scout researches assets and rights. Two reviewers check the image and motion. The Gatekeeper audits each review before the stage closes.
+The Lead edits the Blender scene. Scout researches assets and rights. Two reviewers check the image and motion. The Gatekeeper audits four milestones.
 
 <a href="docs/images/flow-en.svg"><picture><source media="(max-width: 760px)" srcset="docs/images/readme/pipeline-mobile.svg"><img src="docs/images/readme/pipeline.svg" width="100%" alt="Brief and Layout lead to Models. Lookdev runs alongside Rig and Animation. Finish waits for both branches, then Final review. See the review criteria below."></picture></a>
 
 [**Full decision tree**](docs/images/flow-en.svg) · [Review criteria](docs/stages.md) · [Decision paths](#decision-paths)
 
-**Brief, Layout and Final review** require artist approval. The review cycle applies to all active stages except Brief. From Layout through Finish, reviewers first check references. The other five stages can be skipped with a recorded reason. Their dependencies still apply.
+**Direction** covers Brief and Layout. **Visual** covers Models and Lookdev. **Motion** covers Rig and Animation. **Delivery** covers Finish and Final review. Approve the brief and camera together at Layout, then the finished piece at Final.
 
 **What changes after a revision?** Reopening Lookdev for a shader fix invalidates completed Finish and Final review. Rig and Animation stay approved. Reopening Models affects both branches.
 
@@ -31,14 +31,14 @@ The Lead edits the Blender scene. Scout researches assets and rights. Two review
 
 | Stage | Review material |
 | --- | --- |
-| Brief | Scope, references and artist approval |
+| Brief | Scope, references and assumptions |
 | Layout | Camera, proxies at scale, timing beats and a shot element list |
 | Models | Six fixed views and a wireframe per hero asset |
 | Lookdev | Separate material and lighting checks in the final renderer |
 | Rig & animation | Pivots, travel limits, skin weights and contact through the full action |
 | Finish & final review | Matched render and comp frames, then playback at delivery speed |
 
-The artist approves the brief. All other active stages require a plan, evidence, reviewer decisions and a Gatekeeper verdict. Only the Lead edits the shot. Scout checks asset sources and rights. Reviewers flag defects (`FIX`) or request missing views (`NEEDS EVIDENCE`). The Gatekeeper audits the record before `stage.py pass` can close the stage.
+Each group gets one audit at its last active step. Skip optional steps with a reason. Keep the evidence and reviewer decisions for each active build step.
 
 </details>
 
@@ -58,7 +58,7 @@ Build, light, animate and render each shot in **Blender**. Composite render pass
 
 **Reviewer** judges how every stage looks: camera and staging, the whole shot before single models, light and materials in the final renderer, then render, comp and edit. The **Motion Reviewer** checks anything that bends, turns or moves. It covers people and animals down to an isolated hand, and mechanisms from a door hinge to steering and suspension. It always starts from **real reference**: footage of the same action, speed and load, or the real machine's specifications, checked against its own web research. Without reference that holds, motion stays open.
 
-A `FIX` sends the Lead back to the cause for a correction and a matched recheck. `NEEDS EVIDENCE` calls for the missing view. The **Gatekeeper** audits the files and decisions. A `BLOCK` keeps the stage open.
+Return a `FIX` to its cause. Supply missing views for `NEEDS EVIDENCE`. After two rounds, carry repeated cosmetic `MINOR` notes forward and take remaining blockers to the artist. Independent work continues.
 
 </details>
 
@@ -179,7 +179,7 @@ Follow the code at the end of each arrow. For example, a missing highlight at fi
 <p align="center">
 <picture>
   <source media="(max-width: 640px)" srcset="docs/images/routes/a-en-compact.svg">
-  <img src="docs/images/routes/a-en.svg" width="100%" alt="A1 What do you need? A2 Where does the look come from? A3 Is the edit locked? A4 Approve the brief? A5 Camera and proxies at scale A6 Frame and element list ready?">
+  <img src="docs/images/routes/a-en.svg" width="100%" alt="A1 What do you need? A2 Where does the look come from? A3 Is the edit locked? A4 Brief ready? A5 Camera and proxies at scale A6 Frame and element list ready?">
 </picture>
 </p>
 
@@ -239,7 +239,7 @@ Follow the code at the end of each arrow. For example, a missing highlight at fi
 <p align="center">
 <picture>
   <source media="(max-width: 640px)" srcset="docs/images/routes/f-en-compact.svg">
-  <img src="docs/images/routes/f-en.svg" width="100%" alt="F1 All planned evidence ready? F2 Who reviews the evidence? F3 Decision for each check? F4 Process audit complete? F5 Another round available? F6 After three rounds, what next? F7 Does this need artist approval? F8 Independent substitute available?">
+  <img src="docs/images/routes/f-en.svg" width="100%" alt="F1 All planned evidence ready? F2 Who reviews the evidence? F3 Decision for each check? F4 Process audit complete? F5 Another round available? F6 After two rounds, what next? F7 Does this need artist approval? F8 Independent substitute available?">
 </picture>
 </p>
 

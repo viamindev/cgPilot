@@ -2,7 +2,7 @@
 
 [README](../README.md) · [Install](install.md) · [How gates work](#every-gate-runs-the-same-loop) · [What each stage draws on](#what-each-stage-draws-on) · [Example](#example-a-models-gate)
 
-The lead runs production as eight gated stages and edits alone. Helpers never touch the scene. Each stage closes only when independent helpers have judged the evidence and [stage.py](../skills/cgpilot/scripts/stage.py) accepts the gate.
+Eight steps share four audits. Direction pairs Brief and Layout, Visual pairs Models and Lookdev, Motion pairs Rig and Animation, Delivery pairs Finish and Final. Only the lead edits. [stage.py](../skills/cgpilot/scripts/stage.py) marks the last active step of each group for audit.
 
 ```text
 Brief → Layout → Models ─┬→ Lookdev ──────────────┐
@@ -11,7 +11,7 @@ Brief → Layout → Models ─┬→ Lookdev ───────────�
 
 | Stage | Lead builds | Reviewed by |
 | --- | --- | --- |
-| Brief | Interview, references, which stages apply | Artist |
+| Brief | Interview, references, which stages apply | Artist with Layout |
 | Layout | References, then camera, proxies, beats, element list | Reviewer: the reference, then the frame. Then artist |
 | Models | References per hero, then sourced and modeled geometry, rough light, locked topology | Reviewer: the reference, completeness blind, then each hero against its reference |
 | Lookdev | Material and light references, then materials and final light | Reviewer: the reference, then light and materials separately |
@@ -22,12 +22,12 @@ Brief → Layout → Models ─┬→ Lookdev ───────────�
 
 ## Every gate runs the same loop
 
-1. [References come first](../skills/cgpilot/references/gates.md#references-first). The lead gathers real references for the stage and builds only after the reviewer keeps them. Every gate needs that `KEEP | reference` line.
+1. [References come first](../skills/cgpilot/references/gates.md#references-first). The lead gathers real references for the stage and builds only after the reviewer keeps them. Every build step needs that `KEEP | reference` line.
 2. `stage.py plan` fixes the evidence list. Heroes get the same six angles and a wireframe whether they flatter the work or not, so the lead cannot pick only good views.
 3. Reviewers see the brief and evidence first and the build list only afterwards. They end with `KEEP`, `FIX` or `NEEDS EVIDENCE` lines that the script reads.
-4. The lead fixes up to three findings per round and recaptures. A file copied unchanged from the last round does not count as a recheck. After three rounds the artist decides: continue, accept waivers or reopen an earlier stage.
+4. Recheck the affected views. After two rounds carry only a repeated cosmetic `MINOR` from the same role with identical text. Escalate unresolved blockers to the artist.
 5. The Gatekeeper audits the process: every planned file present, the right roles, a decision per hero, earlier findings rechecked, no work from a later stage. It returns `VERDICT | PASS` or `BLOCK`.
-6. `stage.py pass` refuses until evidence, decisions and the PASS verdict are all on disk. Brief, Layout and Final review also need the artist.
+6. Run `stage.py pass` for each step. The marked steps need the group verdict. Layout and Final also need artist approval.
 
 A failed check in a later stage goes back to the stage that owns its cause. `stage.py reopen` marks every dependent stage stale, so a topology fix reopens Lookdev and Rig while a material fix leaves Rig and Animation valid. The skill's [gate reference](../skills/cgpilot/references/gates.md) lists every command.
 
@@ -67,4 +67,4 @@ KEEP | part_a: silhouette and support match
 FIX | part_b: uneven contact at f48
 ```
 
-After correction, return matching views to the same Reviewer. A same-round recheck restates all decisions for the affected ID. A new round needs a complete review. Missing subjects block both `check` and `pass` even with an auditor PASS. Run the audit when only the verdict is missing. A ready check exits 0, a refusal exits 1.
+After correction, return matching views to the same Reviewer. A same-round recheck restates all decisions for the affected ID. A new round needs a complete review. Missing subjects block both `check` and `pass` even with an auditor PASS. Audit Models here only if Lookdev is skipped. A ready check exits 0, a refusal exits 1.

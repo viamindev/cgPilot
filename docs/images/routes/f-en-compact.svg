@@ -211,10 +211,10 @@
 <path d="M429 2251H447" fill="none" stroke="#24211d" stroke-width="1.9" marker-end="url(#go)"/>
 <text x="477" y="2258" text-anchor="middle" font-family="Golos Text,Helvetica Neue,Arial,sans-serif" font-weight="600" font-style="normal" font-size="21" fill="#24211d" textLength="23.1" lengthAdjust="spacingAndGlyphs">F1</text>
 </g>
-<g aria-label="Three rounds used → You → Choose how to proceed → F6">
+<g aria-label="Two rounds used → You → Choose how to proceed → F6">
 <path d="M43 2333H80" fill="none" stroke="#24211d" stroke-width="1.9" marker-end="url(#go)"/>
 <ellipse cx="43" cy="2333" rx="3.8" ry="3.8" stroke="#24211d" stroke-width="0" fill="#24211d"/>
-<text x="94" y="2328" text-anchor="start" font-family="Golos Text,Helvetica Neue,Arial,sans-serif" font-weight="600" font-style="normal" font-size="20" fill="#24211d" textLength="163.0" lengthAdjust="spacingAndGlyphs">Three rounds used</text>
+<text x="94" y="2328" text-anchor="start" font-family="Golos Text,Helvetica Neue,Arial,sans-serif" font-weight="600" font-style="normal" font-size="20" fill="#24211d" textLength="163.0" lengthAdjust="spacingAndGlyphs">Two rounds used</text>
 <path d="M265 2321H290" fill="none" stroke="#24211d" stroke-width="1.9" marker-end="url(#go)"/>
 <text x="301" y="2328" text-anchor="start" font-family="Georgia,Times New Roman,serif" font-weight="400" font-style="italic" font-size="22" fill="#24211d" textLength="30.9" lengthAdjust="spacingAndGlyphs">You</text>
 <text x="94" y="2360" text-anchor="start" font-family="Golos Text,Helvetica Neue,Arial,sans-serif" font-weight="400" font-style="normal" font-size="21" fill="#24211d" textLength="238.0" lengthAdjust="spacingAndGlyphs">Choose how to proceed</text>
@@ -226,7 +226,7 @@
 <g id="F6">
 <ellipse cx="43" cy="2484" rx="22" ry="22" stroke="#24211d" stroke-width="0" fill="#24211d"/><text x="43" y="2491" text-anchor="middle" font-family="Golos Text,Helvetica Neue,Arial,sans-serif" font-weight="600" font-style="normal" font-size="21" fill="#f2ecdc" textLength="25.6" lengthAdjust="spacingAndGlyphs">F6</text>
 <text x="86" y="2464" text-anchor="start" font-family="Georgia,Times New Roman,serif" font-weight="400" font-style="italic" font-size="22" fill="#24211d" textLength="30.9" lengthAdjust="spacingAndGlyphs">You</text>
-<text x="86" y="2496" text-anchor="start" font-family="Golos Text,Helvetica Neue,Arial,sans-serif" font-weight="600" font-style="normal" font-size="24" fill="#24211d" textLength="353.7" lengthAdjust="spacingAndGlyphs">After three rounds, what next?</text>
+<text x="86" y="2496" text-anchor="start" font-family="Golos Text,Helvetica Neue,Arial,sans-serif" font-weight="600" font-style="normal" font-size="24" fill="#24211d" textLength="353.7" lengthAdjust="spacingAndGlyphs">After two rounds, what next?</text>
 <path d="M43 2506V2772" fill="none" stroke="#24211d" stroke-width="1.85" />
 <g aria-label="Continue → Lead → Start another round → F1">
 <path d="M43 2560H80" fill="none" stroke="#24211d" stroke-width="1.9" marker-end="url(#go)"/>

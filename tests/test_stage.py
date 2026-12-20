@@ -235,12 +235,69 @@ class Gates(unittest.TestCase):
         self.assertIn("Stage 0", text)
         self.assertNotIn("Stage 1", text)
 
-    def test_artist_gates_need_the_artist(self):
+    def test_four_audits_for_eight_steps(self):
         self.prod.init()
+        self.prod.enter("brief")
+        self.prod.passed("brief")
+        for name in stage.STAGES[1:]:
+            self.prod.enter(name)
+            folder = self.capture(name, **({"no_heroes": True} if name == "models" else {}))
+            self.review(name, gate=None)
+            if name == "animation":
+                (folder / "reviews/motion-reviewer.md").write_text(REFERENCE_KEEP)
+            if name in ("layout", "lookdev", "animation", "final"):
+                with self.assertRaisesRegex(Refused, "No gatekeeper verdict"):
+                    self.prod.passed(name, artist="approved")
+                (folder / "gatekeeper.md").write_text(PASS)
+            self.prod.passed(name, artist="approved" if name in ("layout", "final") else "")
+
+    def test_late_skip_cannot_drop_an_outstanding_audit(self):
+        self.open_through_models()
+        with self.assertRaisesRegex(Refused, "Reopen models"):
+            self.prod.skip("lookdev", "geometry only")
+        self.assertIn("lookdev, rig", self.prod.status())
+
+    def test_legacy_audits_and_round_limit_survive_resume(self):
+        self.prod.init()
+        state = self.prod.load()
+        state.pop("gate_policy")
+        state["cgpilot"] = "0.3.4"
+        self.prod.save(state)
+        self.prod.enter("brief")
+        self.prod.passed("brief", artist="approved")
+        self.run_stage("layout", artist="approved")
+        self.prod.enter("models")
+        self.capture("models", no_heroes=True)
+        self.review("models", gate=None)
+        with self.assertRaisesRegex(Refused, "No gatekeeper verdict"):
+            self.prod.passed("models")
+        self.prod.next_round("models")
+        self.prod.next_round("models")
+        with self.assertRaisesRegex(Refused, "used 3 rounds"):
+            self.prod.next_round("models")
+
+    def test_short_visual_group_still_gets_an_audit(self):
+        self.prod.init(skip=["lookdev"], reason="geometry study")
+        self.prod.enter("brief")
+        self.prod.passed("brief", artist="approved")
+        self.run_stage("layout", artist="approved")
+        self.prod.enter("models")
+        self.capture("models", no_heroes=True)
+        self.review("models", gate=None)
+        with self.assertRaisesRegex(Refused, "No gatekeeper verdict"):
+            self.prod.passed("models")
+
+    def test_legacy_brief_still_needs_artist_until_upgrade(self):
+        self.prod.init()
+        state = self.prod.load()
+        state.pop("gate_policy")
+        state["cgpilot"] = "0.3.4"
+        self.prod.save(state)
         self.prod.enter("brief")
         with self.assertRaisesRegex(Refused, "artist"):
             self.prod.passed("brief")
-        self.prod.passed("brief", artist="artist: yes")
+        self.prod.upgrade()
+        self.prod.passed("brief")
         self.prod.enter("layout")
         self.capture("layout", frames=[1])
         self.review("layout")
@@ -348,7 +405,7 @@ class Gates(unittest.TestCase):
             self.assertEqual(stage.main([cmd, str(self.prod.root), "models"]), 1)
         self.assertEqual(self.prod.load(), before)
 
-    def test_models_recheck_keeps_other_decisions_and_requires_auditor(self):
+    def test_models_recheck_keeps_other_decisions_without_extra_audit(self):
         folder = self.model_round(heroes=["base", "cover"])
         self.review("models", "KEEP | reference: verified\nKEEP | completeness: verified\n"
                     "KEEP | base: secure\nFIX | cover: gap\nNEEDS EVIDENCE | cover: underside", gate=None)
@@ -358,9 +415,6 @@ class Gates(unittest.TestCase):
         with self.assertRaisesRegex(Refused, "Open NEEDS EVIDENCE"):
             self.prod.passed("models")
         (folder / "reviews/reviewer-recheck1.md").write_text("KEEP | cover: underside and gap verified")
-        with self.assertRaisesRegex(Refused, "No gatekeeper verdict"):
-            self.prod.passed("models")
-        (folder / "gatekeeper.md").write_text(PASS)
         self.assertEqual(self.prod.check("models")[0], [])
         self.prod.passed("models")
 
@@ -436,12 +490,37 @@ class Gates(unittest.TestCase):
         self.prod.reopen("lookdev", "roughness too low")
         self.assertEqual(self.prod.load()["stages"]["rig"]["status"], "passed")
 
-    def test_three_rounds_escalate_to_artist(self):
+    def test_only_repeat_minor_carries_after_two_rounds(self):
+        self.open_through_models()
+        self.prod.enter("lookdev")
+        self.capture("lookdev")
+        self.review("lookdev", REFERENCE_KEEP + "MINOR | trim: roughness")
+        with self.assertRaisesRegex(Refused, "Open MINOR"):
+            self.prod.passed("lookdev")
+        self.prod.next_round("lookdev")
+        folder = self.capture("lookdev")
+        for path in (folder / "evidence").iterdir():
+            if path.name != "plan.json":
+                path.write_bytes(b"second capture")
+        for issue in ("FIX | trim: broken", "NEEDS EVIDENCE | trim: hidden", "MINOR | other: seam"):
+            self.review("lookdev", REFERENCE_KEEP + issue)
+            with self.assertRaisesRegex(Refused, "Open"):
+                self.prod.passed("lookdev")
+        self.review("lookdev", REFERENCE_KEEP + "MINOR | trim: roughness")
+        report = folder / "reviews/reviewer.md"
+        other = report.with_name("motion-reviewer.md")
+        report.rename(other)
+        with self.assertRaisesRegex(Refused, "Open MINOR"):
+            self.prod.passed("lookdev")
+        other.rename(report)
+        self.prod.passed("lookdev")
+        self.assertIn("trim: roughness", self.prod.status())
+
+    def test_two_rounds_escalate_to_artist(self):
         self.prod.init()
         self.prod.enter("brief")
         self.prod.passed("brief", artist="a")
         self.prod.enter("layout")
-        self.prod.next_round("layout")
         self.prod.next_round("layout")
         with self.assertRaisesRegex(Refused, "Ask the artist"):
             self.prod.next_round("layout")

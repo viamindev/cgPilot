@@ -12,4 +12,4 @@ Lock what the camera sees before building anything final.
 
 Plan evidence with `stage.py plan "$ROOT" layout --frames <key beats> [--motion]`. Capture `reference.md`, solid-shaded stills through the shot camera and a proxy playblast for motion.
 
-Review: Reviewer, the reference first, then a blind pass on composition and completeness. Then [the gate](../references/gates.md#run-a-gate). The artist approves the camera: `stage.py pass "$ROOT" layout --artist "<who, quote>"`.
+Review: Reviewer, the reference first, then a blind pass on composition and completeness. Then [the gate](../references/gates.md#run-a-gate). The artist approves the brief and camera: `stage.py pass "$ROOT" layout --artist "<who, quote>"`.

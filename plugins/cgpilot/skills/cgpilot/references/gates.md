@@ -1,6 +1,6 @@
 # Stage gates and returns
 
-Every production stage ends at a gate. Reviewers judge the work, the Gatekeeper audits the process and [stage.py](../scripts/stage.py) refuses to pass a stage without both. Gates protect dependent work. They never replace artist approval.
+[stage.py](../scripts/stage.py) tracks eight steps. Audit the last active step in each group shown by `status`. Direction covers Brief and Layout, Visual covers Models and Lookdev, Motion covers Rig and Animation, Delivery covers Finish and Final. Skip empty groups. Until explicit `upgrade`, older projects keep separate audits, Brief approval and three rounds.
 
 Run all commands from the skill folder. `$ROOT` is the project root.
 
@@ -39,14 +39,15 @@ When the artist chose to start from text only, `reference.md` records the approv
 
 1. **Evidence.** `stage.py plan "$ROOT" <stage> --hero ... --frames ...` writes the required file list to `Stages/<stage>/r<N>/evidence/plan.json`. Capture every listed file with the shot camera at delivery size. The list is fixed per stage, so every hero gets the same six angles whether it looks good from them or not. Reviewers see stills, not video, so every video comes with `<name>_sheet.png`: frames at a fixed step with frame numbers burned in, denser around contacts. For example, `ffmpeg -i playblast_camera.mp4 -vf "select='not(mod(n,2))',scale=320:-1,tile=8x6" -frames:v 1 playblast_camera_sheet.png` from a playblast with the frame number in its metadata stamp.
 2. **Blind review.** Give each reviewer the brief, intent and the evidence folder before the build list or your conclusions. Share the list afterwards for per-item decisions. Send evidence, never your reasoning about it. Save each reply verbatim as `reviews/<role>.md` in the round folder.
-3. **Fix.** For a small fix inside the round, recapture the affected views and ask the same reviewer for a recheck. Save it as `reviews/<role>-recheck1.md`, then `-recheck2.md`. A recheck replaces that role's earlier decisions on each subject it judges, the text before the colon, so it restates every check on that subject. Each FIX or NEEDS EVIDENCE line otherwise stays open. Fix up to three per round, run `stage.py next-round "$ROOT" <stage>`, recapture and return the same views to the same reviewer. `stage.py` refuses media copied unchanged from the previous round for anything that round left open, and shot views copied unchanged into the first round after a reopen.
-4. **Audit.** When all evidence and decisions pass `stage.py check` except the pending verdict, give the Gatekeeper the stage name, round folder, stage steps and `Stages/state.json`. Save the reply verbatim as `gatekeeper.md`. A BLOCK lists what is missing. Fix it and audit again.
-5. **Pass.** `stage.py pass "$ROOT" <stage>` checks the evidence files, the decisions and the PASS verdict, then opens the next stages.
+3. **Fix.** For a small fix inside the round, recapture the affected views and ask the same reviewer for a recheck. Save it as `reviews/<role>-recheck1.md`, then `-recheck2.md`. A recheck replaces that role's earlier decisions on each subject it judges, the text before the colon, so it restates every check on that subject. Each FIX or NEEDS EVIDENCE line otherwise stays open. Prioritize up to three fixes. If another round is needed, run `stage.py next-round "$ROOT" <stage>`, recapture and return the same views to the same reviewer. `stage.py` refuses media copied unchanged from the previous round for anything that round left open, and shot views copied unchanged into the first round after a reopen.
+4. **Audit only where marked.** When only the verdict is missing, give the Gatekeeper the group's active steps, latest round folders and `Stages/state.json`. Save its reply verbatim as `gatekeeper.md` at the audit step. Resolve BLOCK before passing.
+5. **Advance.** Run `stage.py pass "$ROOT" <stage>`. Between audits keep the planned evidence and reviewer checks. Ask the artist to approve brief and camera together at Layout, then delivery at Final.
 
 Reviewers end their report with one line per check, which `stage.py` reads:
 
 ```text
 KEEP | completeness: all required cues read
+MINOR | trim: slight variation outside focus
 FIX | part_a: unsupported edge at f48
 NEEDS EVIDENCE | part_b: underside hidden
 ```
@@ -69,7 +70,7 @@ At major shot milestones, include [creative feedback](review.md#creative-review)
 
 ## Rounds and artist decisions
 
-After three rounds without a pass, `next-round` escalates. Give the artist the open findings, evidence and options, then record the answer with `stage.py decide "$ROOT" <stage> continue|accept-waivers|reopen --artist "<who, quote>"`. Only the artist waives a check: `stage.py waive "$ROOT" <stage> "<check text>" --artist "..."`.
+Run `check` before `next-round`. After two rounds, `pass` records a repeated cosmetic `MINOR` in `status` when role and exact check text match across both rounds. Keep critical defects as FIX and missing proof as NEEDS EVIDENCE. Neither expires. If still blocked, `next-round` escalates to the artist. Continue independent work. Record the decision with `stage.py decide "$ROOT" <stage> continue|accept-waivers|reopen --artist "<who, quote>"`. Only the artist can waive a specific finding via `stage.py waive "$ROOT" <stage> "<check text>" --artist "..."`.
 
 ## Returns
 

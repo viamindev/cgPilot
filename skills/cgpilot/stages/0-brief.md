@@ -1,6 +1,6 @@
 # Stage 0 · Brief
 
-Turn an idea or reference into an approved brief. Production stays closed until this gate passes.
+Prepare a brief for Layout.
 
 1. **Choose the starting point.** For a new piece without attached images, open with one choice and recommend references. Say why in one line: a photo or film frame pins down camera, light, materials, scale and mood that words leave open, so the first layout lands closer and fewer rounds fail.
    - **References** (recommended): photos, film frames, artwork or the artist's own sketches.
@@ -11,6 +11,6 @@ Turn an idea or reference into an approved brief. Production stays closed until 
 4. Write the brief in the [project record](../assets/PROJECT.md#brief-and-decisions): intent, delivery, fixed choices, assumptions and open decisions.
 5. Decide which stages apply. Skip Rig when nothing deforms or articulates and Animation for stills with `stage.py skip "$ROOT" rig --reason "..."`.
 
-## Gate · artist
+## Handoff
 
-The artist approves the brief in their own words. Record it: `stage.py pass "$ROOT" brief --artist "<who, when, quote>"`.
+Run `stage.py pass "$ROOT" brief`. Confirm scope and camera together at Layout unless the artist requested an earlier stop.

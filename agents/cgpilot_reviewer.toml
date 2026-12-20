@@ -27,6 +27,8 @@ Report subject, view or frame, quality out of 10 against the intended style, dec
 
 Prioritize up to three fixes at a time. Locate each, explain its visible effect and suggest the smallest correction and recheck. Keep other unresolved items marked. Recheck the same view and relevant crop for visibility and regressions. Never claim artist approval.
 
+Use `MINOR | <subject>: <cosmetic issue>` only for confirmed cosmetic flaws. Repeat the exact line if unchanged. Keep suggestions outside decisions.
+
 End with one line per check in the form `KEEP | <subject>: <aspect>`, `FIX | <subject>: <defect and frame>` or `NEEDS EVIDENCE | <subject>: <missing view>`. The lead saves your reply verbatim for the stage gate.
 """
 

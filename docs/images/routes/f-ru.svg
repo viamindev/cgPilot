@@ -218,10 +218,10 @@
 <path d="M1080 1578H1108" fill="none" stroke="#24211d" stroke-width="1.9" marker-end="url(#go)"/>
 <text x="1148" y="1585" text-anchor="middle" font-family="Golos Text,Helvetica Neue,Arial,sans-serif" font-weight="600" font-style="normal" font-size="23" fill="#24211d" textLength="25.3" lengthAdjust="spacingAndGlyphs">F1</text>
 </g>
-<g aria-label="Уже три раунда → Вы → Выбрать следующий шаг → F6">
+<g aria-label="Уже два раунда → Вы → Выбрать следующий шаг → F6">
 <ellipse cx="424" cy="1662" rx="3.8" ry="3.8" stroke="#24211d" stroke-width="0" fill="#24211d"/>
 <path d="M424 1662H453" fill="none" stroke="#24211d" stroke-width="1.9" marker-end="url(#go)"/>
-<text x="469" y="1669" text-anchor="start" font-family="Golos Text,Helvetica Neue,Arial,sans-serif" font-weight="600" font-style="normal" font-size="22" fill="#24211d" textLength="173.8" lengthAdjust="spacingAndGlyphs">Уже три раунда</text>
+<text x="469" y="1669" text-anchor="start" font-family="Golos Text,Helvetica Neue,Arial,sans-serif" font-weight="600" font-style="normal" font-size="22" fill="#24211d" textLength="173.8" lengthAdjust="spacingAndGlyphs">Уже два раунда</text>
 <path d="M674 1662H708" fill="none" stroke="#24211d" stroke-width="1.9" marker-end="url(#go)"/>
 <text x="725" y="1653" text-anchor="start" font-family="Georgia,Times New Roman,serif" font-weight="400" font-style="italic" font-size="23" fill="#24211d" textLength="27.1" lengthAdjust="spacingAndGlyphs">Вы</text>
 <text x="725" y="1685" text-anchor="start" font-family="Golos Text,Helvetica Neue,Arial,sans-serif" font-weight="400" font-style="normal" font-size="23" fill="#24211d" textLength="284.2" lengthAdjust="spacingAndGlyphs">Выбрать следующий шаг</text>
@@ -235,7 +235,7 @@
 <ellipse cx="57" cy="1883" rx="22" ry="22" stroke="#24211d" stroke-width="0" fill="#24211d"/><text x="57" y="1890" text-anchor="middle" font-family="Golos Text,Helvetica Neue,Arial,sans-serif" font-weight="600" font-style="normal" font-size="21" fill="#f2ecdc" textLength="25.6" lengthAdjust="spacingAndGlyphs">F6</text>
 <text x="101" y="1853" text-anchor="start" font-family="Georgia,Times New Roman,serif" font-weight="400" font-style="italic" font-size="24" fill="#24211d" textLength="28.2" lengthAdjust="spacingAndGlyphs">Вы</text>
 <text x="101" y="1888" text-anchor="start" font-family="Golos Text,Helvetica Neue,Arial,sans-serif" font-weight="600" font-style="normal" font-size="26" fill="#24211d" textLength="224.8" lengthAdjust="spacingAndGlyphs">Что делать после</text>
-<text x="101" y="1920" text-anchor="start" font-family="Golos Text,Helvetica Neue,Arial,sans-serif" font-weight="600" font-style="normal" font-size="26" fill="#24211d" textLength="188.0" lengthAdjust="spacingAndGlyphs">трёх раундов?</text>
+<text x="101" y="1920" text-anchor="start" font-family="Golos Text,Helvetica Neue,Arial,sans-serif" font-weight="600" font-style="normal" font-size="26" fill="#24211d" textLength="188.0" lengthAdjust="spacingAndGlyphs">двух раундов?</text>
 <path d="M398 1883H424 M424 1799V1967" fill="none" stroke="#24211d" stroke-width="1.85" />
 <g aria-label="Ещё попытка → Lead → Открыть новый раунд → F1">
 <ellipse cx="424" cy="1799" rx="3.8" ry="3.8" stroke="#24211d" stroke-width="0" fill="#24211d"/>
