@@ -67,6 +67,8 @@ class Gates(unittest.TestCase):
     def review(self, name, text=None, gate=PASS):
         if text is None:
             text = REFERENCE_KEEP if name in stage.REFERENCE_STAGES else REVIEW_KEEP
+            if name == "models":
+                text += "KEEP | completeness: full frame verified\n"
         folder = self.round_folder(name)
         (folder / "reviews/reviewer.md").write_text(text)
         if gate is not None:
@@ -246,6 +248,92 @@ class Gates(unittest.TestCase):
         self.assertEqual([p for p in problems if "Open" in p], ["Open FIX: sedan: stays open from another role "
                                                                "(gatekeeper-notes.md)"])
 
+    def model_round(self, **plan):
+        self.prod.init()
+        self.prod.enter("brief")
+        self.prod.passed("brief", artist="approved")
+        self.run_stage("layout", artist="approved")
+        self.prod.enter("models")
+        return self.capture("models", **plan)
+
+    def test_models_reject_missing_decisions_even_with_audit_pass(self):
+        self.model_round(heroes=["unit", "unit_b"])
+        rows = ["reference", "completeness", "unit", "unit_b"]
+        for missing in (["unit"], ["unit", "unit_b"], ["completeness"], rows[1:], ["reference"]):
+            with self.subTest(missing=missing):
+                self.review("models", "".join(f"KEEP | {key}: verified\n" for key in rows if key not in missing))
+                before = self.prod.load()
+                problems, _ = self.prod.check("models")
+                for key in missing:
+                    self.assertIn(f"Missing Models decision: {key}", problems)
+                with self.assertRaises(Refused):
+                    self.prod.passed("models")
+                self.assertEqual(self.prod.load(), before)
+
+    def test_models_require_explicit_inventory(self):
+        folder = self.model_round(heroes=["unit"])
+        plan = folder / "evidence/plan.json"
+        original = plan.read_bytes()
+        args = ["plan", str(self.prod.root), "models"]
+        for flags in ([], ["--hero"], ["--hero", "unit", "UNIT"], ["--hero", "reference"],
+                      ["--hero", "unit", "--no-heroes"], ["--hero", "Completeness"],
+                      ["--hero", "a:b"], ["--hero", "../unit"]):
+            with self.subTest(flags=flags):
+                self.assertEqual(stage.main(args + flags), 1)
+                self.assertEqual(plan.read_bytes(), original)
+        self.assertEqual(stage.main(args + ["--no-heroes"]), 0)
+        self.review("models", "KEEP | reference: match\nKEEP | completeness: full frame")
+        self.prod.passed("models")
+
+    def test_models_cannot_pass_with_an_ambiguous_legacy_plan(self):
+        plan = self.model_round(no_heroes=True) / "evidence/plan.json"
+        data = json.loads(plan.read_text())
+        data.pop("no_heroes")
+        plan.write_text(json.dumps(data))
+        self.review("models")
+        with self.assertRaisesRegex(Refused, "--no-heroes"):
+            self.prod.passed("models")
+
+    def test_models_cli_blocks_duplicate_and_near_matches(self):
+        self.model_round(heroes=["unit", "unit_b"])
+        self.review("models", "KEEP | reference: verified\nKEEP | completeness: verified\n"
+                    "KEEP | unit_b: unit visible\nKEEP | unit_b: detail\nKEEP | unit mount: aligned\n")
+        before = self.prod.load()
+        for cmd in ("check", "pass"):
+            self.assertEqual(stage.main([cmd, str(self.prod.root), "models"]), 1)
+        self.assertEqual(self.prod.load(), before)
+
+    def test_models_recheck_keeps_other_decisions_and_requires_auditor(self):
+        folder = self.model_round(heroes=["base", "cover"])
+        self.review("models", "KEEP | reference: verified\nKEEP | completeness: verified\n"
+                    "KEEP | base: secure\nFIX | cover: gap\nNEEDS EVIDENCE | cover: underside", gate=None)
+        with self.assertRaisesRegex(Refused, "Open FIX"):
+            self.prod.passed("models")
+        self.prod.waive("models", "cover: gap", "artist accepts gap")
+        with self.assertRaisesRegex(Refused, "Open NEEDS EVIDENCE"):
+            self.prod.passed("models")
+        (folder / "reviews/reviewer-recheck1.md").write_text("KEEP | cover: underside and gap verified")
+        with self.assertRaisesRegex(Refused, "No gatekeeper verdict"):
+            self.prod.passed("models")
+        (folder / "gatekeeper.md").write_text(PASS)
+        self.assertEqual(self.prod.check("models")[0], [])
+        self.prod.passed("models")
+
+    def test_models_waiver_requires_an_actual_decision_in_this_round(self):
+        self.model_round(heroes=["piece"])
+        self.prod.waive("models", "piece: alignment", "artist accepts offset")
+        checks = "KEEP | reference: verified\nKEEP | completeness: verified\n"
+        self.review("models", checks)
+        with self.assertRaisesRegex(Refused, "Missing Models decision: piece"):
+            self.prod.passed("models")
+        self.review("models", checks + "FIX | piece: alignment")
+        self.assertEqual(self.prod.check("models")[0], [])
+        self.prod.next_round("models")
+        self.capture("models", heroes=["piece"])
+        self.review("models", checks + "FIX | piece: alignment")
+        with self.assertRaisesRegex(Refused, "Open FIX"):
+            self.prod.passed("models")
+
     def test_models_plan_fixes_six_angles_and_wire_per_hero(self):
         self.prod.init()
         self.prod.enter("brief")
@@ -273,7 +361,7 @@ class Gates(unittest.TestCase):
         self.run_stage("layout", artist="a", frames=[1])
         with self.assertRaisesRegex(Refused, "Pass models"):
             self.prod.enter("animation")
-        self.run_stage("models", frames=[1])
+        self.run_stage("models", frames=[1], no_heroes=True)
         self.prod.enter("animation")
 
     def test_required_stages_cannot_be_skipped(self):

@@ -40,15 +40,15 @@ When the artist chose to start from text only, `reference.md` records the approv
 1. **Evidence.** `stage.py plan "$ROOT" <stage> --hero ... --frames ...` writes the required file list to `Stages/<stage>/r<N>/evidence/plan.json`. Capture every listed file with the shot camera at delivery size. The list is fixed per stage, so every hero gets the same six angles whether it looks good from them or not. Reviewers see stills, not video, so every video comes with `<name>_sheet.png`: frames at a fixed step with frame numbers burned in, denser around contacts. For example, `ffmpeg -i playblast_camera.mp4 -vf "select='not(mod(n,2))',scale=320:-1,tile=8x6" -frames:v 1 playblast_camera_sheet.png` from a playblast with the frame number in its metadata stamp.
 2. **Blind review.** Give each reviewer the brief, intent and the evidence folder before the build list or your conclusions. Share the list afterwards for per-item decisions. Send evidence, never your reasoning about it. Save each reply verbatim as `reviews/<role>.md` in the round folder.
 3. **Fix.** For a small fix inside the round, recapture the affected views and ask the same reviewer for a recheck. Save it as `reviews/<role>-recheck1.md`, then `-recheck2.md`. A recheck replaces that role's earlier decisions on each subject it judges, the text before the colon, so it restates every check on that subject. Each FIX or NEEDS EVIDENCE line otherwise stays open. Fix up to three per round, run `stage.py next-round "$ROOT" <stage>`, recapture and return the same views to the same reviewer. `stage.py` refuses media copied unchanged from the previous round for anything that round left open, and shot views copied unchanged into the first round after a reopen.
-4. **Audit.** When `stage.py check` shows no open decisions, give the Gatekeeper the stage name, round folder, stage steps and `Stages/state.json`. Save the reply verbatim as `gatekeeper.md`. A BLOCK lists what is missing. Fix it and audit again.
+4. **Audit.** When all evidence and decisions pass `stage.py check` except the pending verdict, give the Gatekeeper the stage name, round folder, stage steps and `Stages/state.json`. Save the reply verbatim as `gatekeeper.md`. A BLOCK lists what is missing. Fix it and audit again.
 5. **Pass.** `stage.py pass "$ROOT" <stage>` checks the evidence files, the decisions and the PASS verdict, then opens the next stages.
 
 Reviewers end their report with one line per check, which `stage.py` reads:
 
 ```text
-KEEP | motel facade: silhouette and scale
-FIX | sedan: rear wheel floats 4 cm above asphalt at f48
-NEEDS EVIDENCE | roof tiles: surface response without a beauty
+KEEP | completeness: all required cues read
+FIX | part_a: unsupported edge at f48
+NEEDS EVIDENCE | part_b: underside hidden
 ```
 
 Every build stage's reviewer opens with a decision on the [reference](#references-first), such as `KEEP | reference: left hand releases the wheel`. Without one, `stage.py` refuses the gate.

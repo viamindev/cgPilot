@@ -2,13 +2,13 @@
 
 ## Define what matters
 
-Start with the brief, intended style and closest required view. For unfamiliar subjects use real photos, drawings, manuals or demonstrations to establish how parts fit and move. Check the whole form, details, supports, load paths and clearances needed in the shot. Separate observations from assumptions, especially with generated concepts.
+Before sourcing, study real views, dimensions and demonstrations of assembly, use and service. Separate observed construction from concept assumptions.
 
-Read the [composition](direction.md#match-the-camera) from foreground to background and edge to edge. Identify what draws attention, what establishes scale, depth, action or atmosphere, and where the frame needs quiet space. Note placement, repetition, overlap and visibility where they affect the result. Preserve intentional departures from the reference.
+Read the [composition](direction.md#match-the-camera) by depth and function. Map heroes, support, background and quiet space. Trace connections through supports, joints and endpoints. Define what must read at the closest view. Preserve functional regularity. Vary wear and repairs where the story warrants it.
 
 ## Build and verify
 
-1. [Source and download models and PBR](assets.md#source-order) first. Reuse suitable assets or parts, [inspect the source](assets.md#import-and-validate) and model only remaining gaps. Account for unfinished placeholders before approval.
-2. **Form.** Use a single neutral color in Solid or an equivalent view with readable shadows. Check composition, silhouette and negative space in the full frame. Inspect uncertain areas from another angle and up close. Honor requested approval points before shading.
-3. **Fit.** Check actual support and alignment on the evaluated surfaces. Look for unintended gaps, intersections and duplicate or disconnected geometry. Inspect hidden sides where needed. Measure ambiguous clearances relative to scale. For motion, check the entire path between key poses.
-4. **Repeat and finish.** Verify [one representative use](method.md#first-check) before propagating changes. Recheck affected neighbors and instances. Return the same view and detail crop for [independent review](review.md#independent-model-review), then confirm the whole frame. Stop refining once required checks pass, no fit defects remain and further detail would not affect the intended views or motion.
+1. **Source.** [Find models and PBR](assets.md#source-order), including donor parts. [Inspect native files](assets.md#import-and-validate) before adapting. Compare evaluated viewport and render geometry. Build remaining gaps and resolve placeholders.
+2. **Form.** Use monochrome Solid with readable shadows. Return to the full frame between detail passes. Compare matched crops and silhouettes. Check thin features in outline before changing thickness. Honor artist stops before shading.
+3. **Fit.** Sample evaluated contact across the footprint or perimeter from multiple sides. Use sections for hidden gaps, overlaps and internal duplicates. Judge intentional joints and tolerances by function and scale. Check tool access, bend radii, entries and intermediate supports. Verify pivots and clearance throughout travel, using a swept envelope for static work.
+4. **Repeat.** Test [one installation](method.md#first-check), then recheck affected instances and neighbors. Return matching views to the [same reviewer](review.md#independent-model-review). Stop when required checks pass, fit is sound and more detail leaves the shot unchanged.

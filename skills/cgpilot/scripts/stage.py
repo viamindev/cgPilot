@@ -54,6 +54,16 @@ class Refused(Exception):
     pass
 
 
+def validate_inventory(heroes, no_heroes):
+    if not isinstance(heroes, list) or bool(heroes) == no_heroes:
+        raise Refused("Models requires --hero ID ... or --no-heroes.")
+    seen = {"reference", "completeness"}
+    for hero in heroes:
+        if not isinstance(hero, str) or not re.fullmatch(r"\w[\w.-]*", hero) or hero.lower() in seen:
+            raise Refused(f"Invalid, duplicate or reserved Models hero ID: {hero!r}")
+        seen.add(hero.lower())
+
+
 def skill_version():
     try:
         header = SKILL_FILE.read_text().split("---", 2)[1]
@@ -201,9 +211,14 @@ class Production:
         guide = (DOCS / f"{STAGES.index(stage)}-{stage}.md").read_text()
         return f"{guide}\nRound {info['round']} folder: {folder}"
 
-    def plan(self, stage, heroes=(), frames=(), motion=False):
+    def plan(self, stage, heroes=(), frames=(), motion=False, *, no_heroes=False):
         state = self.load()
         info = self._active(state, stage)
+        heroes = list(heroes)
+        if no_heroes and stage != "models":
+            raise Refused("--no-heroes is for Models only.")
+        if stage == "models":
+            validate_inventory(heroes, no_heroes)
         files = ["reference.md"] if stage in REFERENCE_STAGES else []
         cam = [f"camera_f{int(f):04d}.png" for f in frames] or ["camera.png"]
         if stage == "layout":
@@ -231,7 +246,10 @@ class Production:
             files.append("reference_compare.png")
         folder = self.round_dir(stage, info["round"]) / "evidence"
         folder.mkdir(parents=True, exist_ok=True)
-        (folder / "plan.json").write_text(json.dumps({"stage": stage, "heroes": list(heroes), "files": files}, indent=2) + "\n")
+        plan = {"stage": stage, "heroes": heroes, "files": files}
+        if no_heroes:
+            plan["no_heroes"] = True
+        (folder / "plan.json").write_text(json.dumps(plan, indent=2) + "\n")
         self.log(state, stage, "plan", round=info["round"], files=len(files))
         self.save(state)
         return "Capture into {}:\n{}".format(folder, "\n".join("  " + f for f in files))
@@ -243,11 +261,20 @@ class Production:
         folder = self.round_dir(stage, info["round"])
         problems = []
         plan = folder / "evidence" / "plan.json"
+        required = []
         if stage not in NO_REVIEW:
             if not plan.is_file():
                 problems.append("No evidence plan. Run plan.")
             else:
-                for name in json.loads(plan.read_text())["files"]:
+                evidence = json.loads(plan.read_text())
+                if stage == "models":
+                    try:
+                        validate_inventory(evidence.get("heroes"), evidence.get("no_heroes") is True)
+                    except Refused as exc:
+                        problems.append(str(exc))
+                    else:
+                        required = ["reference", "completeness", *evidence["heroes"]]
+                for name in evidence["files"]:
                     path = folder / "evidence" / name
                     if not path.is_file() or path.stat().st_size == 0:
                         problems.append(f"Missing evidence: {name}")
@@ -258,10 +285,14 @@ class Production:
         decisions = settle_rechecks(decisions)
         if stage not in NO_REVIEW and not decisions:
             problems.append("No reviewer decisions in reviews/*.md.")
-        if stage in REFERENCE_STAGES and decisions and not any(REFERENCE.match(c) for _, c, _ in decisions):
+        if stage == "models":
+            subjects = {check.partition(":")[0].strip().lower() for _, check, _ in decisions}
+            problems.extend(f"Missing Models decision: {key}" for key in required if key.lower() not in subjects)
+        elif stage in REFERENCE_STAGES and decisions and not any(REFERENCE.match(c) for _, c, _ in decisions):
             problems.append("No reference decision. The stage's reviewer judges the reference first: "
                             "KEEP | reference: <subject>.")
-        problems += self.reused_evidence(stage, info)
+        if stage != "models" or required:
+            problems += self.reused_evidence(stage, info)
         waived = {w["check"] for w in info["waivers"] if w["round"] == info["round"]}
         for verdict, check, report in decisions:
             if verdict != "KEEP" and check not in waived:
@@ -430,6 +461,7 @@ def main(argv=None):
     cmd("enter")
     c = cmd("plan")
     c.add_argument("--hero", nargs="*", default=[])
+    c.add_argument("--no-heroes", action="store_true", help="Models only: explicitly plan no heroes")
     c.add_argument("--frames", nargs="*", type=int, default=[])
     c.add_argument("--motion", action="store_true")
     cmd("check")
@@ -460,11 +492,13 @@ def main(argv=None):
         elif a.cmd == "enter":
             out = prod.enter(a.stage)
         elif a.cmd == "plan":
-            out = prod.plan(a.stage, a.hero, a.frames, a.motion)
+            out = prod.plan(a.stage, a.hero, a.frames, a.motion, no_heroes=a.no_heroes)
         elif a.cmd == "check":
             problems, decisions = prod.check(a.stage)
             out = "\n".join([f"{v} | {c} ({r})" for v, c, r in decisions] +
                             (["Gate would refuse:"] + ["  " + x for x in problems] if problems else ["Gate ready."]))
+            print(out)
+            return int(bool(problems))
         elif a.cmd == "pass":
             out = prod.passed(a.stage, a.artist)
         elif a.cmd == "next-round":

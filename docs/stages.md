@@ -51,34 +51,20 @@ Blender saves and capture follow [its native workflow](../skills/cgpilot/referen
 
 ## Example: a Models gate
 
-A sedan turns into the Alder Creek Motel lot. Layout has passed. The lead enters Models, gathers photos, drawings and dimensions of a 1967 sedan and the motel, has the Reviewer keep them, builds and plans the evidence:
+After Layout, enter Models, verify references and plan every hero by its stable ID. IDs are case-insensitive. Use letters, digits or underscores, with dots and hyphens allowed after the first character. Reserve `reference` and `completeness` for the two shared checks. For an intentionally empty inventory use `--no-heroes`. Replan older empty inventories explicitly.
 
 ```sh
 python3 scripts/stage.py enter "$ROOT" models
-python3 scripts/stage.py plan "$ROOT" models --hero sedan motel --frames 1 48
+python3 scripts/stage.py plan "$ROOT" models --hero part_a part_b --frames 1 48
 ```
+
+This plan requires 20 files. The Reviewer sees the brief and frames before the inventory. Each decision names its subject before the colon.
 
 ```text
-Stages/models/
-  r1/
-    evidence/   plan.json, reference.md, camera_f0001.png, camera_f0048.png, manifest.json, elements.md,
-                sedan_front.png … sedan_three_quarter.png, sedan_wire.png, motel_*.png, reference_compare.png
-    reviews/    reviewer.md
-  r2/
-    evidence/   the same list, recaptured
-    reviews/    reviewer.md
-    gatekeeper.md
+KEEP | reference: construction and scale verified
+KEEP | completeness: required cues visible at delivery size
+KEEP | part_a: silhouette and support match
+FIX | part_b: uneven contact at f48
 ```
 
-The Reviewer sees the brief and the frames first, then the build list. Round 1 ends with:
-
-```text
-KEEP | reference: 1967 sedan photos from four sides and motel facade
-KEEP | scene: every element from elements.md reads at delivery size
-KEEP | motel: silhouette, scale and roof overhang
-FIX | sedan: rear wheel floats 4 cm above the asphalt at f48
-```
-
-`stage.py pass` refuses while the FIX is open. The lead lowers the wheel, runs `stage.py next-round`, recaptures and returns the same views to the same Reviewer. Round 2 ends with `KEEP | sedan: wheel contact at f1 and f48`.
-
-The Gatekeeper then reads the plan, the evidence, both rounds and `state.json`. It confirms that all 20 planned files exist, that both heroes have decisions, that the round 1 FIX was rechecked by the same role and that no final materials appear yet. It ends with `VERDICT | PASS`, and `stage.py pass "$ROOT" models` opens Lookdev and Rig.
+After correction, return matching views to the same Reviewer. A same-round recheck restates all decisions for the affected ID. A new round needs a complete review. Missing subjects block both `check` and `pass` even with an auditor PASS. Run the audit when only the verdict is missing. A ready check exits 0, a refusal exits 1.

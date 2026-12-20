@@ -10,6 +10,6 @@ Fill the layout with real geometry. Light only enough to read form.
 
 ## Gate · full depth
 
-Plan evidence with `stage.py plan "$ROOT" models --hero <hero names> --frames <key beats>`. Hero stills come from all six fixed angles plus wireframe, so the reviewer sees the back and underside too. `reference_compare.png` puts each hero beside its reference from the matching side. Write `manifest.json` with [manifest.py](../scripts/manifest.py).
+Plan evidence with `stage.py plan "$ROOT" models --hero <IDs> --frames <key beats>`. Use unique IDs from `elements.md` or `--no-heroes` for an explicitly empty inventory. Capture six fixed views and wireframe per hero. `reference_compare.png` puts each hero beside its reference from the matching side. Write `manifest.json` with [manifest.py](../scripts/manifest.py).
 
-Review: Reviewer, the reference first, then two passes: scene completeness blind, then model quality per use against the reference. Then [the gate](../references/gates.md#run-a-gate).
+[Review](../references/review.md#independent-model-review) in order. Require exact subjects before the colon: `reference`, blind `completeness`, then each planned ID. Verify coverage before [audit](../references/gates.md#run-a-gate).

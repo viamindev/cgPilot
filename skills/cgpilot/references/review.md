@@ -26,7 +26,7 @@ Report completeness separately from quality per distinct use. Give the view, obs
 
 - **KEEP** clears only the assessed aspect and stage. Geometry alone cannot clear lighting, materials or motion.
 - **FIX** requires correction and independent recheck. Prioritize up to three fixes and keep other issues open.
-- **NEEDS EVIDENCE** leaves an unresolved judgment pending. Request the smallest decisive view or measurement.
+- **NEEDS EVIDENCE** leaves an unresolved judgment pending. Get a decisive view or measurement before seeking a second opinion.
 
 A score cannot override a defect or replace artist approval. Return the same view and relevant crop to the same reviewer. Verify the fix in context and check for regressions. Trace shared changes across affected shots and cuts. Reassess changed cameras or newly prominent uses. Retain prior decisions only where the evidence still applies.
 
@@ -48,7 +48,7 @@ with project.review(scope="shots") as batch:
     copyfile(checked_movie, batch.path("SH020", "A"))
 ```
 
-Check pose, orientation, legibility, duration and decoding before publication. Report separately.
+Match scene version, contents, camera, frame and size to the report. Check pose, orientation, legibility, duration and decoding before publication. Report separately.
 
 - **FILE PRESENT** — batch confirmed expected nonempty files.
 - **METADATA VERIFIED** — dimensions, FPS, frame count and tracks match.
