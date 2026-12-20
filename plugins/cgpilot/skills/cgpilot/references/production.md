@@ -34,7 +34,7 @@ Report the worst frame, part and deviation. Fix and recheck the travel before pr
 
 ## Skin weights
 
-On new, imported or edited rigs, inspect bone influences and corrective masks around affected joints, including skinned clothing. Check for unweighted vertices, stray influences and abrupt falloff. Verify normalization where required. Follow soft tissue transitions and preserve rigid attachments.
+On new, imported or edited rigs, inspect bone influences and corrective masks around affected joints, including skinned clothing. Check for unweighted vertices, stray influences and abrupt falloff. Where normalization applies, run [preflight.weights](../scripts/preflight.py) on active deform weights. Use `ranges` for measured joint angles and signed gaps against approved tolerances. Report sample coverage. Follow soft tissue transitions and preserve rigid attachments.
 
 Compare base skinning with the final surface up close at rest, through combined bend and twist, and on release. Check both views between keys for pinching, sliding and lost volume. Isolate the responsible layer, adjust locally and recheck adjacent poses and loaded contacts.
 

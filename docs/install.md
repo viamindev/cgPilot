@@ -6,35 +6,39 @@ Requires [Windows](#windows), macOS or Linux, Python 3.11+ and a Blender MCP con
 
 ## Windows
 
-Use native PowerShell in the same Windows account as Blender. Install Git and Python 3.11+ with the Python launcher. If only `python` is available, use it in place of `py -3` after checking its version. Use a short local NTFS path for project files, hard links and previews.
+Open PowerShell with [Python 3.11+](https://www.python.org/downloads/windows/) in the same account as Blender. Copy **one** command. If you use the Python launcher, replace `python` with `py -3`. Choose one installation method per client.
+
+**Codex**
 
 ```powershell
-py -3 --version
-$Repo = Join-Path $HOME 'developer\cgPilot'
-git clone https://github.com/viamindev/cgPilot.git "$Repo"
-Set-Location -LiteralPath $Repo
-py -3 install.py codex
+python -I -c "import hashlib,sys,tempfile,runpy,urllib.request as u; from pathlib import Path; b=u.urlopen('https://github.com/viamindev/cgPilot/releases/download/v0.4.1/cgpilot.pyz',timeout=30).read(); hashlib.sha256(b).hexdigest()=='6b4a192528914c33e3b56d6e9c7bf80cb9122af8e52cbeed66355b0369051f68' or sys.exit('SHA-256 mismatch'); d=tempfile.TemporaryDirectory(); p=Path(d.name)/'cgpilot.pyz'; p.write_bytes(b); runpy.run_path(str(p),run_name='__main__'); d.cleanup()" codex
 ```
 
-For Claude Code use `py -3 install.py claude`. Each command copies the skill and four roles into the current user's folders. No symlinks, elevation or execution policy changes. Choose this or a plugin per client. Use the current `main` checkout for Windows. Start a fresh session and check `$cgpilot` in Codex or `/cgpilot` in Claude Code and the [four roles](#roles).
+**Claude Code**
 
-To update, run `git pull --ff-only` in the same checkout and repeat the install command. Keep the `cgpilot-install.json` receipt in the client's configuration folder. The installer stops on conflicting files. Back up and reconcile edits before retrying.
+```powershell
+python -I -c "import hashlib,sys,tempfile,runpy,urllib.request as u; from pathlib import Path; b=u.urlopen('https://github.com/viamindev/cgPilot/releases/download/v0.4.1/cgpilot.pyz',timeout=30).read(); hashlib.sha256(b).hexdigest()=='6b4a192528914c33e3b56d6e9c7bf80cb9122af8e52cbeed66355b0369051f68' or sys.exit('SHA-256 mismatch'); d=tempfile.TemporaryDirectory(); p=Path(d.name)/'cgpilot.pyz'; p.write_bytes(b); runpy.run_path(str(p),run_name='__main__'); d.cleanup()" claude
+```
+
+The command downloads the release installer, checks SHA-256 and installs the skill and all four roles for your user. No Git, elevation or policy change required. Start a new session and check `$cgpilot` in Codex or `/cgpilot` in Claude Code and the [four roles](#roles). Connect Blender separately.
+
+To update, copy the new release's command. Keep `cgpilot-install.json` in the client configuration folder. Reconcile conflicting edits before retrying. For offline installation, verify the release asset against the hash above and run `python -I cgpilot.pyz codex` or `python -I cgpilot.pyz claude`. From a checkout use `python install.py codex` or `python install.py claude`.
 
 ### Windows project and Blender
 
-From the checkout, try a new project in an unused directory.
+Try a new project in an unused local directory. For Claude Code, change `.agents` to `.claude` or use your configured skill directory.
 
 ```powershell
 $env:PYTHONUTF8 = '1'
 $Root = Join-Path $HOME 'Projects\First shot'
-$Scripts = Join-Path $Repo 'skills\cgpilot\scripts'
-py -3 "$Scripts\project.py" init "$Root"
-py -3 "$Scripts\project.py" shot "$Root" SH010 --include Renders Comp Cache
-py -3 "$Scripts\stage.py" init "$Root"
-py -3 "$Scripts\stage.py" status "$Root"
+$Scripts = Join-Path $HOME '.agents\skills\cgpilot\scripts'
+python "$Scripts\project.py" init "$Root"
+python "$Scripts\project.py" shot "$Root" SH010 --include Renders Comp Cache
+python "$Scripts\stage.py" init "$Root"
+python "$Scripts\stage.py" status "$Root"
 ```
 
-Connect [MCP for Blender](https://pypi.org/project/mcp-for-blender/) in your client and enable its add-on in Blender. With the add-on listening, run `py -3 "$Scripts\blender_batch.py" ping`. Launch checks `BLENDER_BIN`, then PATH, then the newest numbered Blender installation under Program Files. To select a portable build, set `$env:BLENDER_BIN` to the full path of `blender.exe` before launch.
+Connect [MCP for Blender](https://pypi.org/project/mcp-for-blender/) in your client and enable its add-on in Blender. With the add-on listening, run `python "$Scripts\blender_batch.py" ping`. Launch checks `BLENDER_BIN`, then PATH, then the newest numbered Blender installation under Program Files. To select a portable build, set `$env:BLENDER_BIN` to the full path of `blender.exe` before launch.
 
 For previews, check `Get-Command ffmpeg, ffprobe` and libx264 support. Check each [Craft connection](../skills/cgpilot/references/craft.md#mcp-connection) separately. The offline suite uses a simulated Blender connection. Live app integration and GPU rendering need a local check.
 
@@ -87,7 +91,7 @@ $skill-installer install https://github.com/viamindev/cgPilot/tree/main/skills/c
 Use the pinned commands once the release tag exists. Until then use the local checkout. The repository is also a Codex plugin marketplace. The plugin installs the same skill, listed as `cgpilot:cgpilot`. Plugins carry no agent roles, so add the role links from the [full setup](#full-setup-with-all-roles) for stage gates.
 
 ```sh
-codex plugin marketplace add viamindev/cgPilot@v0.4.0
+codex plugin marketplace add viamindev/cgPilot@v0.4.1
 codex plugin add cgpilot@cgpilot
 ```
 
@@ -163,4 +167,4 @@ To try cgPilot for one Claude Code session without personal links, use `claude -
 
 ## Update
 
-Start a fresh session after installing. The Anatomy Reviewer is now the Motion Reviewer and also covers mechanisms. If you linked `cgpilot_anatomy_reviewer.toml` or `cgpilot-anatomy-reviewer.md`, remove those links and add the Motion Reviewer links above. Both linked installations read from the same checkout. Review incoming changes and update with `git pull --ff-only`. To pin a release in a clean checkout, use `git switch --detach v0.4.0`. In Codex, install `https://github.com/viamindev/cgPilot/tree/v0.4.0/skills/cgpilot`. Switch back with `git switch main`. `stage.py status` warns when a project was started with an incompatible version.
+Start a fresh session after installing. The Anatomy Reviewer is now the Motion Reviewer and also covers mechanisms. If you linked `cgpilot_anatomy_reviewer.toml` or `cgpilot-anatomy-reviewer.md`, remove those links and add the Motion Reviewer links above. Both linked installations read from the same checkout. Review incoming changes and update with `git pull --ff-only`. To pin a release in a clean checkout, use `git switch --detach v0.4.1`. In Codex, install `https://github.com/viamindev/cgPilot/tree/v0.4.1/skills/cgpilot`. Switch back with `git switch main`. `stage.py status` warns when a project was started with an incompatible version.

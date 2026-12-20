@@ -1,5 +1,17 @@
 # Checking changes
 
+## Context budget
+
+Run `python -m pip install tiktoken==0.14.0` and `python -B tests/context_budget.py` in a development environment. Windows CI runs this separately. The first run downloads the o200k_base vocabulary. Production helpers need no tokenizer.
+
+Count the entry file including metadata (limit 390 tokens) plus one focused guide response. Each lookup must save at least 30% against v0.4.0 reading the entry file and both full references. This compares instruction text only. Follow-up reads, agent prompts, tools and media cost extra. Inspect coverage before accepting shorter instructions.
+
+## Windows release asset
+
+From a clean checkout run `python plugins/windows.py cgpilot.pyz` with a fresh output path. Update the version and printed SHA-256 in both READMEs and docs/install.md before testing. Attach the exact tested file as `cgpilot.pyz` to that GitHub release. Compare the downloaded digest before announcing it. Keep the binary out of Git.
+
+The quick-start tests substitute a local URL for the release URL and use temporary profiles. Windows runs the command through PowerShell. Other systems check its Python payload. The tests cover valid and tampered downloads, reinstallation and conflicting edits. They do not check GitHub availability.
+
 ## Automated tests
 
 From the repository root, use Python 3.11+ with PyYAML in a development environment. The helper scripts themselves use the standard library. Install FFmpeg with libx264 and ffprobe to include the MP4 test. CI runs that test on Windows and Linux.
@@ -13,7 +25,7 @@ Follow the [installation instructions](../docs/install.md) with one fresh checko
 
 The tests use temporary files, synthetic frames and simulated network responses. Project tests cover initialization, expanding a project without overwriting files, moving the root, using scene-relative links and keeping one shared review version. Native extensions in these tests are fixtures. They do not prove that the corresponding application is installed. They exercise metadata, local links, glTF dependencies, interrupted downloads, file integrity, versioned reviews and video encoding. Journal tests use an in-memory GitHub substitute and two temporary device folders to check opt-in, private destinations, concurrent edits and exclusions. They need no GitHub credentials. Live Blender saves, real asset availability and artistic quality need separate checks.
 
-Stage tests cover stage order, Lookdev and Rig opening together, skipped stages, the fixed evidence list, refused gates without evidence, a reference decision, reviewer decisions or a Gatekeeper PASS, frame sheets for every video, refused media copied unchanged into a recheck or after a reopen, artist-only waivers and approvals, escalation after three rounds and stale propagation on reopen. The manifest test uses stand-in Blender objects. Run `manifest.py` inside Blender before relying on it.
+Stage tests cover stage order, Lookdev and Rig opening together, skipped stages, the fixed evidence list, refused gates without evidence, a reference decision, reviewer decisions or a Gatekeeper PASS, frame sheets for every video, refused media copied unchanged into a recheck or after a reopen, artist-only waivers and approvals, escalation after two rounds for new projects and stale propagation on reopen. The manifest test uses stand-in Blender objects. Run `manifest.py` inside Blender before relying on it.
 
 Repository tests compare every Codex and Claude Code role, check that the Codex plugin copy and pinned install tags match the skill version, validate `behavior.yaml` and check that every relative link and heading anchor resolves.
 

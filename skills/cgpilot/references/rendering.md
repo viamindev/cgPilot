@@ -21,7 +21,7 @@ Write one multilayer OpenEXR per frame with lossless ZIP compression. Store ever
 - Post blur — Sharp beauty, vectors and depth. Check units, direction, moving camera, occlusions and shutter. Avoid double blur.
 - Add depth for depth effects and emission for glow as needed.
 
-Inspect the test frame’s header for HALF on every channel. Check range and precision in comp, especially distant depth and fast motion. Resolve overflow, banding or forced full precision before queueing. Verify alpha, dimensions, aspect, numbering, FPS and handles.
+Run [preflight.channels](../scripts/preflight.py) on measured header types and planned names. Check expected frame paths with `missing_files` before decoding. Check range and precision in comp, especially distant depth and fast motion. Resolve overflow, banding or forced full precision before queueing. Verify alpha, dimensions, aspect, numbering, FPS and handles.
 
 ## Check each shot
 

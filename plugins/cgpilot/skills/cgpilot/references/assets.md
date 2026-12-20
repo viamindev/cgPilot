@@ -20,6 +20,8 @@ In Lookdev trace the active shader from its render output to each map. Check mis
 
 ## Selective map upgrades
 
+Compare actual pixel dimensions with shot requirements via [preflight.maps](../scripts/preflight.py).
+
 Read actual pixel dimensions per connected map. Compare the texels covering the feature after UV scaling and tiling with its pixel span in the closest shot. Check filtering and render limits. In a delivery-size beauty crop inspect highlights, seams and fine marks. Fix mapping or upgrade only the limiting channel, then recheck the same crop, shared users, boundaries, displacement and contact.
 
 ## Local commands

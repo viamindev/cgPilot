@@ -36,7 +36,7 @@ jobs:
           persist-credentials: false
       - name: Install test dependencies
         run: |
-          python -m pip install PyYAML
+          python -m pip install PyYAML tiktoken==0.14.0
           if (-not (Get-Command ffmpeg -ErrorAction SilentlyContinue)) {
             choco install ffmpeg --yes --no-progress
             if ($LASTEXITCODE) { exit $LASTEXITCODE }
@@ -44,6 +44,8 @@ jobs:
           Get-Command ffmpeg, ffprobe
       - name: Test installation and production helpers in PowerShell
         run: python -B -m unittest discover -s tests -v
+      - name: Check focused context budgets
+        run: python -B tests/context_budget.py
       - name: Smoke test native project commands
         run: |
           $Root = Join-Path $env:RUNNER_TEMP 'Тест Windows'

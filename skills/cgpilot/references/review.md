@@ -22,7 +22,7 @@ For standalone models, review the available views and leave scene integration op
 2. **Reconcile the findings.** Compare the findings with the [intended composition](modeling.md#define-what-matters). Distinguish an absent element from one lost to framing, overlap or lighting. If a required cue cannot be seen in the shot, fix its visibility even when the model exists.
 3. **Model quality.** Now share the list and closest relevant views. Cover each important sourced or custom model. Group identical uses at their most demanding placement. Judge [visible form and physical fit](modeling.md#build-and-verify) separately. A convincing silhouette leaves hidden contacts unverified. Request a reverse view or measurement when fit matters. Assess surfaces in [final-quality stills](#standalone-asset-stills) and motion over time. Route significant poses, rigs and movement of bodies or mechanisms to the [Motion Reviewer](team.md#motion-review).
 
-Report completeness separately from quality per distinct use. Give the view, observation, visible quality /10 and decision. Leave unsupported scores blank. 5 indicates distracting defects, 7 credible with weaknesses, 9 convincing at intended distance.
+Keep completeness separate from per-use quality. Preserve scores and observations in the original decision lines. Leave unsupported scores blank.
 
 - **KEEP** clears only the assessed aspect and stage. Geometry alone cannot clear lighting, materials or motion.
 - **FIX** requires correction and independent recheck. Prioritize up to three fixes and keep other issues open.
