@@ -26,8 +26,8 @@
 ## Как собирали шот
 
 <p align="center">
-  <a href="docs/images/alder-creek-breakdown.webp"><img src="docs/images/alder-creek-breakdown.webp" width="100%" alt="Сначала в кадре появляются модели. Затем видна их сетка, а в финале — сцена со светом и материалами до и после цветокоррекции."></a><br>
-  <sub><strong>Разбор шота</strong> &nbsp; · &nbsp; От блокинга до цветокоррекции</sub>
+  <a href="https://raw.githubusercontent.com/viamindev/cgPilot/main/docs/images/alder-creek-breakdown.mp4"><img src="docs/images/alder-creek-breakdown.webp" width="100%" alt="Сборка сцены, сетка, анимация машины, глубина, свечение и маска мокрого асфальта. В конце — готовый шот."></a><br>
+  <sub><strong>Разбор шота</strong> &nbsp; · &nbsp; <a href="https://raw.githubusercontent.com/viamindev/cgPilot/main/docs/images/alder-creek-breakdown.mp4">Смотреть со звуком · MP4 · 34 с</a></sub>
 </p>
 
 На переднем плане — отражения задних фонарей, дальше — машины, вывеска и фасад мотеля. За крышей в дымке теряются ряды деревьев. Чтобы мокрый асфальт, дерево и черепица по-разному отражали свет, для каждой поверхности подобрали свои PBR-карты. Цветокоррекцию сделали в EffectCraft.

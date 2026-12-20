@@ -26,8 +26,8 @@ AI helps find models and textures, check licenses, organize files and flag missi
 ## Built with cgPilot
 
 <p align="center">
-  <a href="docs/images/alder-creek-breakdown.webp"><img src="docs/images/alder-creek-breakdown.webp" width="100%" alt="The motel, trees and cars drop into place. A wireframe reveals the geometry before shading and the final grade."></a><br>
-  <sub><strong>Shot breakdown</strong> &nbsp; · &nbsp; From layout to final grade</sub>
+  <a href="https://raw.githubusercontent.com/viamindev/cgPilot/main/docs/images/alder-creek-breakdown.mp4"><img src="docs/images/alder-creek-breakdown.webp" width="100%" alt="Scene assembly, wireframe, car animation, depth, emission and wet road mask, followed by the finished shot."></a><br>
+  <sub><strong>Shot breakdown</strong> &nbsp; · &nbsp; <a href="https://raw.githubusercontent.com/viamindev/cgPilot/main/docs/images/alder-creek-breakdown.mp4">Watch with sound · MP4 · 34 s</a></sub>
 </p>
 
 Cars, roadside props and layers of trees give the shot depth. PBR maps shape the reflections on wet asphalt, timber and roof tiles. EffectCraft handles the final grade.
