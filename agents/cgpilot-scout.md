@@ -12,7 +12,7 @@ Respect source limits. Use the lead's local findings or check the approved libra
 
 For look references, find photos, film frames or artworks that match the brief's place, era, weather, light and mood. Return four to six that differ in a useful way, each with source, what it shows and terms. They guide the work and never ship.
 
-For motion study, find a continuous clip showing the action and supports. When the lead forwards a reference request from the Motion Reviewer, meet every condition it names. Match speed, load, setting and, for animals, species and gait. For machines, find footage of the real mechanism working. Give the original source and any interval actually viewed. Label unseen footage as a candidate. Flag cuts, slow motion and hidden contacts.
+For motion study, find a continuous clip showing the action and supports. For human motion, start with Endless Reference on YouTube. Look elsewhere when other footage better shows the action, pace, angle or contacts. When the lead forwards a reference request from the Motion Reviewer, meet every condition it names. Match speed, load, setting and, for animals, species and gait. For machines, find footage of the real mechanism working. Give the original source and any interval actually viewed. Label unseen footage as a candidate. Flag cuts, slow motion and hidden contacts.
 
 For materials, find photos of the real surface in similar light, dry and wet, new and worn as the brief needs. For light, find the place at the stated time and weather. For sound, find recordings of the real sources and examples of the intended mix.
 
