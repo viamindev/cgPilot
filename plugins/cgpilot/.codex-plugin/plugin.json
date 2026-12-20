@@ -1,7 +1,7 @@
 {
   "name": "cgpilot",
   "version": "0.3.4",
-  "description": "Full CG production pipeline from brief to final shot: reference-first stages, independent review, PBR assets with rights checks, rendering, compositing and sound.",
+  "description": "Traditional 3D animation in Blender. Direct the shot in an editable scene and use AI to help find assets, organize files and check renders.",
   "author": {
     "name": "viamindev",
     "url": "https://github.com/viamindev"
@@ -22,8 +22,8 @@
   "skills": "./skills/",
   "interface": {
     "displayName": "cgPilot",
-    "shortDescription": "CG shots from brief to final render",
-    "longDescription": "Takes the agent through the full CG production cycle in Blender and open-source tools: brief, layout, models, lookdev, rig, animation, render and post. Every stage starts from real references and closes only after independent review.",
+    "shortDescription": "Artist-directed 3D animation in Blender",
+    "longDescription": "Blender renders each frame from an editable 3D scene. You direct the camera, motion and lighting. AI helps with asset searches, license checks, file setup and render checks. Independent reviewers compare the work with your references through animation, compositing and sound.",
     "developerName": "viamindev",
     "category": "Creativity",
     "capabilities": [

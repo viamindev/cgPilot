@@ -1,6 +1,6 @@
 {
   "name": "cgpilot",
-  "description": "cgPilot: a full CG production pipeline for Claude Code, from brief to final shot.",
+  "description": "Artist-directed 3D animation in Blender with Claude Code.",
   "owner": {
     "name": "viamindev",
     "url": "https://github.com/viamindev"
@@ -9,7 +9,7 @@
     {
       "name": "cgPilot",
       "source": "./",
-      "description": "Full CG production pipeline from brief to final shot: reference-first stages, independent review agents, PBR assets with rights checks, rendering, compositing and sound.",
+      "description": "Traditional 3D animation in Blender. Direct the shot in an editable scene and use AI to help find assets, organize files and check renders.",
       "version": "0.3.4",
       "author": {
         "name": "viamindev",

@@ -1,8 +1,8 @@
 <h1 align="center">cgPilot</h1>
 
 <p align="center">
-  <strong>Build cinematics with open-source tools.</strong><br>
-  A skill for Codex and Claude Code.
+  <strong>Traditional 3D animation with open-source tools.</strong><br>
+  You direct the shot. AI helps with the routine work.
 </p>
 
 <p align="center">
@@ -17,20 +17,11 @@
   <sub><strong>Alder Creek Motel</strong> &nbsp; · &nbsp; Blender Cycles + EffectCraft</sub>
 </p>
 
-<p align="center"><strong>cgPilot takes an AI agent through the full CG production cycle,<br>from brief to finished shot.</strong></p>
+**cgPilot is a skill for Codex and Claude Code.** No video generator is involved. Blender renders each frame from an editable 3D scene. You can move the camera, adjust a hand pose or relight the shot while keeping the rest of the work intact.
+
+AI helps find models and textures, check licenses, organize files and flag missing frames. You set the creative direction and approve the result.
 
 <p align="center"><sub>Brief &nbsp;→&nbsp; Layout &nbsp;→&nbsp; Models &nbsp;→&nbsp; Lookdev &nbsp;→&nbsp; Rig &nbsp;→&nbsp; Animation &nbsp;→&nbsp; Render and post &nbsp;→&nbsp; Final review</sub></p>
-
-Each stage starts from real references and closes only after independent review: reviewers compare the result with the reference, and the Gatekeeper checks that every render and report is in place. Assets are sourced with their usage rights checked.
-
-An AI agent can do a lot in Blender, but on its own it works in one pass and decides for itself when to stop. cgPilot adds what every CG studio relies on: **references before work, independent review and sign-off at each stage.** A mistake is caught at the stage where it appeared, before it reaches the final render.
-
-| | Agent alone | Agent with cgPilot |
-|---|---|---|
-| **What things look like** | From memory | From photos, footage and dimensions |
-| **Who checks the work** | The agent itself | Independent reviewers |
-| **When it is done** | When it looks fine | When renders and reference comparisons back it up |
-| **Asset rights** | Not checked | Checked for each asset |
 
 ## Built with cgPilot
 
