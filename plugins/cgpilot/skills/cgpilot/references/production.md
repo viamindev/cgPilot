@@ -38,6 +38,8 @@ On new, imported or edited rigs, inspect bone influences and corrective masks ar
 
 Compare base skinning with the final surface up close at rest, through combined bend and twist, and on release. Check both views between keys for pinching, sliding and lost volume. Isolate the responsible layer, adjust locally and recheck adjacent poses and loaded contacts.
 
+For stiff clothing, check fit, bending room, weights and mesh density before adding dynamics or detail. Separate anchors from free panels.
+
 ## Weight and inertia
 
 Check each moving subject and attachment during blocking, after changes and before sign-off. Sample the most demanding repeated use. Respect stylization.
@@ -45,6 +47,8 @@ Check each moving subject and attachment during blocking, after changes and befo
 1. Locate drive, load, pivot, grip and free end. Decide what stays rigid, yields, transfers contact or releases. Predict response to acceleration, impact, braking and recovery. A passive load may lag. A performer can anticipate.
 2. Sample the evaluated support point in world space including rotation. Measure the free end relative to that support, removing rigid travel and camera motion. Preserve anchors and intentional gestures. Tune stiffness, damping, friction and travel limits. Add rebound only where justified.
 3. Compare rest, strongest change and recovery at delivery speed. Check direction, time to peak, displacement, drift, residual velocity and several settled samples. Investigate reactions before their cause and oscillation during steady motion. A still establishes pose only.
+
+For cloth, match fold travel, depth and settling to footage under load and release. Isolate lag in matched Solid playback by switching only that layer to instant response. Track the same surface points in support space.
 
 ### Estimate mass and rotation
 
@@ -56,10 +60,11 @@ Optional [motion_check.py](../scripts/motion_check.py) uses SI units. Call `mass
 
 ## Contact that survives revisions
 
-Derive reactions from the moving footprint and current surface. Separate solid support from responsive layers. Keep live controls where practical. For stateful simulations record cache inputs and restart comparisons consistently.
+Derive reactions from the moving footprint and current surface. Separate solid support from responsive layers. Keep live controls where practical. For bakes record inputs, FPS, vertex order, relative path and rebuild steps. Verify the evaluated surface after moving and reloading the cache.
 
 - Test hit, clean miss, moved hit and restored path. On a miss, existing trails can decay while independent motion continues. Recheck after load, path, support, timing or FPS changes through the final hold, including dependent sound.
 - Vehicles — Measure wheelbase, track and radius. Steer by curvature, turn the inner wheel more and roll each wheel by its travel. Sample support per wheel. Limit suspension and check slip, clearance and drift.
+- Cloth — Profile one demanding frame with all modifiers and thickness. If memory spikes, revert and test locally. Check self-contact, inner layers and surroundings through every cycle and settling. Sample fast passes at subframes, report sampling limits and fix recurring faults at their source.
 - Wind — Share a spatially delayed field. Anchor roots and vary response with exposure, mass, stiffness and drag. Prefer simple controls until simulation earns its cost.
 
-Test off, peak, seeks and repeat evaluation. Use measurements and the shortest approved playback at target FPS. For viewport-only work honor engine restrictions. Document display approximations and open shading or motion checks.
+Test off/on, peak, seeks and repeat evaluation. Use measurements and the shortest approved playback at target FPS. For viewport-only work honor engine restrictions. Document display approximations and open shading or motion checks.
