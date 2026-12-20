@@ -226,7 +226,9 @@ Follow the code at the end of each arrow. For example, a missing highlight at fi
 
 ## Quick start
 
-macOS or Linux, Python 3.11+, Blender connected through MCP.
+Windows, macOS and Linux · Python 3.11+ · Blender via MCP.
+
+**[Windows · PowerShell](docs/install.md#windows)** — install the skill and four roles without admin rights. From the checkout, run `py -3 install.py codex` or `py -3 install.py claude`. Choose one install method per client.
 
 **Claude Code** · skill and all four roles, version 2.1.275 or later
 
@@ -258,7 +260,6 @@ In a new session, type `$`, pick cgpilot and add your brief. For stage gates, ad
 - **Rendering**: cloud and batch rendering of long sequences with time and cost estimates.
 - **Sequences**: several shots with shared assets, continuity between shots, storyboards and animatics.
 - **DaVinci Resolve**: working rules for editing, color grading and compositing.
-- **Windows**: support alongside macOS and Linux.
 - **Examples**: more sample projects in other genres, with video breakdowns.
 
 ## Documentation

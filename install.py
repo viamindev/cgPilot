@@ -1,9 +1,9 @@
 """Install cgPilot and its four roles as regular files, without admin rights."""
 import argparse
-import os
-from pathlib import Path
 import hashlib
 import json
+import os
+from pathlib import Path
 import tempfile
 
 ROOT = Path(__file__).resolve().parent

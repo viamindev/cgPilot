@@ -24,4 +24,4 @@ python3 -m pip install PyYAML
 python3 -B -m unittest discover -s tests -v
 ```
 
-CI runs the same suite on Linux with FFmpeg. For instruction changes, run the relevant entries of [tests/behavior.yaml](tests/behavior.yaml) against the previous revision. [tests/README.md](tests/README.md) covers the Blender and EffectCraft checks that need the real applications.
+CI runs the same suite on Windows and Linux with FFmpeg. For instruction changes, run the relevant entries of [tests/behavior.yaml](tests/behavior.yaml) against the previous revision. [tests/README.md](tests/README.md) covers the Blender and EffectCraft checks that need the real applications.

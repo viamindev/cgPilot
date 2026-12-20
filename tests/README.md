@@ -2,7 +2,7 @@
 
 ## Automated tests
 
-From the repository root, use Python 3.11+ with PyYAML in a development environment. The helper scripts themselves use the standard library. Install FFmpeg with libx264 and ffprobe to include the MP4 test. CI runs that test on Linux.
+From the repository root, use Python 3.11+ with PyYAML in a development environment. The helper scripts themselves use the standard library. Install FFmpeg with libx264 and ffprobe to include the MP4 test. CI runs that test on Windows and Linux.
 
 ```sh
 python3 -m pip install PyYAML

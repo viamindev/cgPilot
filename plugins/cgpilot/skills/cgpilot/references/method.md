@@ -8,6 +8,8 @@ Compare before extending the change. If it works, continue through the requested
 
 ## Run local
 
+On Windows use native PowerShell and `py -3 -X utf8` (or Python 3.11+ on PATH) for `python3` examples. Quote absolute paths, set variables with `$env:NAME`, and keep the client, MCP and apps on the same host. Prefer local NTFS for hard links. Check each app before use.
+
 Run the lead on the machine that runs the production apps: Claude Code in its terminal or desktop app, a Remote Control session there, or a local Codex. The local session edits Blender, Craft apps and project files, renders and compares, and searches the web for references and assets itself.
 
 A cloud session reaches that machine through a relay, pays a network round trip on every call and copies every render before anyone sees it. Use one only by choice for long research, reference gathering, planning or review, for example while the machine renders. Before the first edit in a production app, hand the task to a local session with the project path, active stage and open findings.

@@ -2,7 +2,41 @@
 
 [README](../README.md) · [Roles](#roles) · [Claude Code quick start](#quick-start-in-claude-code) · [Codex quick start](#quick-start-in-codex) · [Full setup](#full-setup-with-all-roles) · [Update](#update) · [Stages](stages.md)
 
-Requires macOS or Linux, Python 3.11+ and a Blender MCP connection for 3D work. [ArtCraft](https://getartcraft.dev/apps) apps handle comp, edit and sound. FFmpeg with libx264 and ffprobe encodes previews. [GitHub CLI](https://cli.github.com/) is needed only for optional journal sync.
+Requires [Windows](#windows), macOS or Linux, Python 3.11+ and a Blender MCP connection for 3D work. [ArtCraft](https://getartcraft.dev/apps) apps handle comp, edit and sound. FFmpeg with libx264 and ffprobe encodes previews. [GitHub CLI](https://cli.github.com/) is needed only for optional journal sync.
+
+## Windows
+
+Use native PowerShell in the same Windows account as Blender. Install Git and Python 3.11+ with the Python launcher. If only `python` is available, use it in place of `py -3` after checking its version. Use a short local NTFS path for project files, hard links and previews.
+
+```powershell
+py -3 --version
+$Repo = Join-Path $HOME 'developer\cgPilot'
+git clone https://github.com/viamindev/cgPilot.git "$Repo"
+Set-Location -LiteralPath $Repo
+py -3 install.py codex
+```
+
+For Claude Code use `py -3 install.py claude`. Each command copies the skill and four roles into the current user's folders. No symlinks, elevation or execution policy changes. Choose this or a plugin per client. Use the current `main` checkout for Windows. Start a fresh session and check `$cgpilot` in Codex or `/cgpilot` in Claude Code and the [four roles](#roles).
+
+To update, run `git pull --ff-only` in the same checkout and repeat the install command. Keep the `cgpilot-install.json` receipt in the client's configuration folder. The installer stops on conflicting files. Back up and reconcile edits before retrying.
+
+### Windows project and Blender
+
+From the checkout, try a new project in an unused directory.
+
+```powershell
+$env:PYTHONUTF8 = '1'
+$Root = Join-Path $HOME 'Projects\First shot'
+$Scripts = Join-Path $Repo 'skills\cgpilot\scripts'
+py -3 "$Scripts\project.py" init "$Root"
+py -3 "$Scripts\project.py" shot "$Root" SH010 --include Renders Comp Cache
+py -3 "$Scripts\stage.py" init "$Root"
+py -3 "$Scripts\stage.py" status "$Root"
+```
+
+Connect [MCP for Blender](https://pypi.org/project/mcp-for-blender/) in your client and enable its add-on in Blender. With the add-on listening, run `py -3 "$Scripts\blender_batch.py" ping`. Launch checks `BLENDER_BIN`, then PATH, then the newest numbered Blender installation under Program Files. To select a portable build, set `$env:BLENDER_BIN` to the full path of `blender.exe` before launch.
+
+For previews, check `Get-Command ffmpeg, ffprobe` and libx264 support. Check each [Craft connection](../skills/cgpilot/references/craft.md#mcp-connection) separately. The offline suite uses a simulated Blender connection. Live app integration and GPU rendering need a local check.
 
 ## Roles
 

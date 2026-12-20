@@ -1,7 +1,7 @@
 name: Check cgPilot
 on:
   push:
-    branches: [main, "codex/windows-support"]
+    branches: [main, "codex/windows-*"]
   pull_request:
 
 permissions:
@@ -44,3 +44,15 @@ jobs:
           Get-Command ffmpeg, ffprobe
       - name: Test installation and production helpers in PowerShell
         run: python -B -m unittest discover -s tests -v
+      - name: Smoke test native project commands
+        run: |
+          $Root = Join-Path $env:RUNNER_TEMP 'Тест Windows'
+          $Scripts = Join-Path $PWD 'skills\cgpilot\scripts'
+          python "$Scripts\project.py" init "$Root"
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python "$Scripts\project.py" shot "$Root" SH010 --include Renders Comp Cache
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python "$Scripts\stage.py" init "$Root"
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python "$Scripts\stage.py" status "$Root"
+          if (-not (Test-Path -LiteralPath "$Root\Renders\SH010\Passes")) { throw "Shot layout missing" }

@@ -2,6 +2,7 @@
 from contextlib import contextmanager
 from fractions import Fraction
 from pathlib import Path
+import errno
 import json
 import os
 import subprocess as sp
@@ -71,7 +72,9 @@ def preview(path, width, height, fps, count, *, bottom_up=True):
             if not proc.stdin.closed:
                 try:
                     proc.stdin.close()
-                except BrokenPipeError:
-                    pass
+                except OSError as exc:
+                    # Windows may report EINVAL while flushing a pipe after cancellation.
+                    if exc.errno not in (errno.EPIPE, errno.EINVAL):
+                        raise
         verify_preview(movie, width, height, rate, count)
         os.link(movie,target)
