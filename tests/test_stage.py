@@ -61,7 +61,7 @@ class Gates(unittest.TestCase):
         self.prod.plan(name, **plan)
         folder = self.round_folder(name)
         for f in json.loads((folder / "evidence/plan.json").read_text())["files"]:
-            (folder / "evidence" / f).write_bytes(b"x")
+            (folder / "evidence" / f).write_bytes(b'{"objects":[]}' if f == "manifest.json" else b"x")
         return folder
 
     def review(self, name, text=None, gate=PASS):
@@ -128,6 +128,37 @@ class Gates(unittest.TestCase):
         self.prod.waive("rig", "arm: limit", "artist accepts limit")
         self.prod.passed("rig")
 
+    def test_motion_brief_starts_blind_then_routes_one_specialty_without_a_gate(self):
+        self.open_through_models()
+        self.run_stage("rig", heroes=["sedan"])
+        self.prod.enter("animation")
+        folder = self.capture("animation", dynamics=True)
+        before = self.prod.load()
+        (folder / "evidence/dynamics.json").write_text("private measurements")
+        first = self.prod.motion_brief("walk")
+        self.assertIn("First look", first)
+        self.assertNotIn("private measurements", first)
+        self.assertNotIn("weight", first)
+        self.assertNotIn("toe-off", first)
+        name = re.search(r"first-look-[0-9a-f]+[.]md", first)
+        self.assertIsNotNone(name)
+        note = folder / name.group()
+        note.write_text("   ")
+        self.assertEqual(self.prod.motion_brief("walk"), first)
+        note.write_text("Visible hitch on the second step.")
+        targeted = self.prod.motion_brief("walk")
+        self.assertIn("toe-off", targeted)
+        clip = folder / "evidence/playblast_camera.mp4"
+        clip.write_bytes(b"y")
+        self.assertIn("First look", self.prod.motion_brief("walk"))
+        clip.write_bytes(b"x")
+        self.assertEqual(self.prod.motion_brief("walk"), targeted)
+        self.assertNotIn("opposition", targeted)
+        self.assertIn("weight", targeted)
+        self.assertIn("inertia", targeted)
+        self.assertEqual(self.prod.load(), before)
+        self.assertTrue(self.prod.check("animation")[0])
+
     def test_animation_requires_both_roles_to_review_the_work(self):
         self.open_through_models()
         self.run_stage("rig", heroes=["sedan"])
@@ -150,6 +181,180 @@ class Gates(unittest.TestCase):
         with self.assertRaisesRegex(Refused, "Open NEEDS EVIDENCE"):
             self.prod.passed("animation")
         (reports / "cgpilot_motion_reviewer-recheck1.md").write_text("KEEP | timing: hold")
+        self.prod.passed("animation")
+
+    def begin_skin_review(self, *, skinned=True):
+        self.open_through_models()
+        self.prod.enter("rig")
+        folder = self.capture("rig", heroes=["sedan"])
+        manifest_data = {"objects": [
+            {"type": "ARMATURE", "name": "Controls"},
+            {"name": "Outfit", "type": "MESH", "modifiers": ["ARMATURE:Pose"] if skinned else []},
+        ]}
+        (folder / "evidence/manifest.json").write_text(json.dumps(manifest_data))
+        self.review("rig")
+        self.prod.passed("rig")
+        self.prod.enter("animation")
+        folder = self.capture("animation")
+        manifest_data.update(frames=[4, 6], fps=24)
+        (folder / "evidence/manifest.json").write_text(json.dumps(manifest_data))
+        if skinned:
+            import motion_check
+            trace = motion_check.dynamics([(1, [(0, 0, 1)]*3), (1, [(0, 0, 2)]*3)],
+                                          [["foot"], ["foot", "seat"], ["seat"]],
+                                          first=4, fps=24, gravity_m_s2=(0, 0, -9.81),
+                                          basis="Two equal test masses, stationary transfer")
+            (folder / "evidence/dynamics.json").write_text(json.dumps(trace))
+        self.review("animation")
+        (folder / "reviews/motion-reviewer-reference.md").write_text("KEEP | reference: verified")
+        report = folder / "reviews/motion-reviewer.md"
+        report.write_text("KEEP | clearance: room clear throughout\n")
+        return folder / "evidence", report
+
+    def test_external_clearance_cannot_clear_self_contact(self):
+        evidence, report = self.begin_skin_review()
+        plan = json.loads((evidence / "plan.json").read_text())
+        self.assertIn("self_contact.json", plan["files"])
+        self.assertIn("self_contact_sheet.png", plan["files"])
+        # A previous plan or a hand-edited list must not bypass a known skin.
+        plan["files"] = [f for f in plan["files"] if not f.startswith("self_contact")]
+        (evidence / "plan.json").write_text(json.dumps(plan))
+        (evidence / "self_contact.json").unlink()
+        with self.assertRaisesRegex(Refused, "self_contact.json"):
+            self.prod.passed("animation")
+        self.prod.plan("animation")
+        scan = dict(scene_frames=[4, 6], frames=[4, 6], substeps=2, samples=5,
+                    meshes=["Outfit"], intervals=[
+                        dict(a=["Outfit", "Top", "chest"], b=["Outfit", "Jeans", "thigh"],
+                             first=4.5, last=5.5, peak=5, triangles=3, faces=[7, 42])])
+        (evidence / "self_contact.json").write_text(json.dumps(scan))
+        with self.assertRaisesRegex(Refused, "self-contact"):
+            self.prod.passed("animation")
+        report.write_text("KEEP | self-contact: sampled\nKEEP | weight: f5 load checked\nKEEP | inertia: settling f6\n")
+        with self.assertRaisesRegex(Refused, "crossings"):
+            self.prod.passed("animation")
+        report.write_text(report.read_text() + "FIX | crossings: thigh through top at f5\n")
+        (report.parent / "motion-reviewer-recheck1.md").write_text("KEEP | clearance: floor clear")
+        with self.assertRaisesRegex(Refused, "Open FIX"):
+            self.prod.passed("animation")
+        scan["intervals"] = []
+        (evidence / "self_contact.json").write_text(json.dumps(scan))
+        with self.assertRaisesRegex(Refused, "Open FIX"):
+            self.prod.passed("animation")
+        (report.parent / "motion-reviewer-recheck2.md").write_text("KEEP | crossings: f4–6 rechecked")
+        self.prod.passed("animation")
+
+    def test_partial_or_empty_skin_check_stays_open(self):
+        evidence, report = self.begin_skin_review()
+        report.write_text("KEEP | self-contact: checked\nKEEP | weight: foot planted f4\nKEEP | inertia: recovered f6\n")
+        scan = dict(scene_frames=[4, 6], frames=[4, 6], substeps=1, samples=3,
+                    meshes=["Outfit"], intervals=[])
+        for bad in (None, {}, dict(scan, meshes=[]), dict(scan, meshes=["Prop"]),
+                    dict(scan, samples=1), dict(scan, substeps=0), dict(scan, intervals=[{}]),
+                    dict(scan, frames=[5, 5], samples=1)):
+            with self.subTest(bad=bad):
+                (evidence / "self_contact.json").write_text(json.dumps(bad))
+                with self.assertRaisesRegex(Refused, "self_contact.json"):
+                    self.prod.passed("animation")
+        (evidence / "self_contact.json").write_text(json.dumps(scan))
+        (evidence / "self_contact_sheet.png").write_bytes(b"")
+        with self.assertRaisesRegex(Refused, "self_contact_sheet.png"):
+            self.prod.passed("animation")
+        (evidence / "self_contact_sheet.png").write_bytes(b"numbered isolates")
+        self.prod.passed("animation")
+
+    def test_custom_deformation_can_opt_in_and_rigid_work_stays_unchanged(self):
+        evidence, _ = self.begin_skin_review(skinned=False)
+        self.assertNotIn("self_contact.json", json.loads((evidence / "plan.json").read_text())["files"])
+        self.prod.plan("animation", self_contact=True)
+        with self.assertRaisesRegex(Refused, "self_contact.json"):
+            self.prod.passed("animation")
+
+    def test_no_pass_for_geometry_only_or_missing_inertia(self):
+        evidence, report = self.begin_skin_review()
+        (evidence / "self_contact.json").write_text(json.dumps(dict(
+            scene_frames=[4, 6], frames=[4, 6], meshes=["Outfit"], samples=3, substeps=1, intervals=[])))
+        report.write_text("KEEP | self-contact: isolated pose clear\nKEEP | weight: f4 to f6 foot to seat\n")
+        with self.assertRaisesRegex(Refused, "inertia"):
+            self.prod.passed("animation")
+        (report.parent / "reviewer.md").write_text(REFERENCE_KEEP + "KEEP | inertia: braking")
+        with self.assertRaisesRegex(Refused, "inertia"):
+            self.prod.passed("animation")
+        report.write_text(report.read_text() + "KEEP | inertia: braking f5 and settling checked")
+        trace = json.loads((evidence / "dynamics.json").read_text())
+        for bad in (None, {}, dict(trace, samples=[]), dict(trace, frames=[2, 4]),
+                    dict(trace, basis=""), dict(trace, fps=0), dict(trace, segments=1)):
+            (evidence / "dynamics.json").write_text(json.dumps(bad))
+            with self.assertRaisesRegex(Refused, "dynamics.json"):
+                self.prod.passed("animation")
+        (evidence / "dynamics.json").write_text(json.dumps(trace))
+        self.prod.passed("animation")
+
+    def test_dynamics_must_cover_the_current_shot_and_delivery_rate(self):
+        evidence, report = self.begin_skin_review()
+        self.assertIn("manifest.json", json.loads((evidence / "plan.json").read_text())["files"])
+        (evidence / "self_contact.json").write_text(json.dumps(dict(
+            scene_frames=[4, 6], frames=[4, 6], meshes=["Outfit"], samples=3, substeps=1, intervals=[])))
+        report.write_text("KEEP | self-contact: inspected\nKEEP | weight: frame 4 planted\nKEEP | inertia: rest f6\n")
+        manifest = evidence / "manifest.json"
+        current = json.loads(manifest.read_text())
+        for other in (dict(current, fps=30), dict(current, frames=[1, 10]), {}, None):
+            manifest.write_text(json.dumps(other))
+            with self.assertRaisesRegex(Refused, "manifest.json"):
+                self.prod.passed("animation")
+        manifest.write_text(json.dumps(current))
+        self.prod.passed("animation")
+
+    def test_driven_rigid_motion_needs_weight_and_inertia_without_a_skin(self):
+        evidence, report = self.begin_skin_review(skinned=False)
+        self.prod.plan("animation", dynamics=True)
+        plan = json.loads((evidence / "plan.json").read_text())
+        self.assertNotIn("self_contact.json", plan["files"])
+        self.assertIn("dynamics.json", plan["files"])
+        self.assertIn("manifest.json", plan["files"])
+        import motion_check
+        trace = motion_check.dynamics([(1, [(0, 0, 1), (1, 0, 1), (2, 0, 1)])], [["track"]]*3,
+                                      first=4, fps=24, gravity_m_s2=(0, 0, -9.81), basis="Rail carriage")
+        (evidence / "dynamics.json").write_text(json.dumps(trace))
+        with self.assertRaisesRegex(Refused, "weight"):
+            self.prod.passed("animation")
+        report.write_text("KEEP | weight: f4 track carries load\nKEEP | inertia: steady travel f5\n")
+        self.prod.passed("animation")
+
+    def test_generic_motion_signoff_and_wrong_shot_do_not_clear_the_load(self):
+        evidence, report = self.begin_skin_review()
+        (evidence / "self_contact.json").write_text(json.dumps(dict(
+            scene_frames=[4, 6], frames=[4, 6], meshes=["Outfit"], samples=3, substeps=1, intervals=[])))
+        for note in ("ok", "f280", "24 fps"):
+            report.write_text(f"KEEP | self-contact: clear\nKEEP | weight: {note}\nKEEP | inertia: settled")
+            problems, _ = self.prod.check("animation")
+            for key in ("weight", "inertia"):
+                self.assertTrue(any(key in p and "frame" in p for p in problems), problems)
+
+    def test_articulated_mechanism_triggers_dynamics_without_a_skin(self):
+        evidence, report = self.begin_skin_review(skinned=False)
+        path = self.round_folder("rig") / "evidence/manifest.json"
+        path.write_text(json.dumps({"objects": [{"type": "ARMATURE", "name": "Jib", "bones": 3}]}))
+        with self.assertRaisesRegex(Refused, "dynamics.json"):
+            self.prod.passed("animation")
+        self.prod.plan("animation")
+        files = json.loads((evidence / "plan.json").read_text())["files"]
+        self.assertIn("dynamics.json", files)
+        self.assertNotIn("self_contact.json", files)
+
+    def test_motion_reference_belongs_to_specialist(self):
+        self.open_through_models()
+        self.run_stage("rig", heroes=["sedan"])
+        self.prod.enter("animation")
+        folder = self.capture("animation")
+        self.review("animation")
+        reports = folder / "reviews"
+        (reports / "motion-reviewer.md").write_text("KEEP | timing: verified")
+        before = self.prod.load()
+        with self.assertRaisesRegex(Refused, "Motion Reviewer reference"):
+            self.prod.passed("animation")
+        self.assertEqual(self.prod.load(), before)
+        (reports / "cgpilot_motion_reviewer-reference.md").write_text("KEEP | reference: verified")
         self.prod.passed("animation")
 
     def test_motion_gates_need_a_reference_decision(self):

@@ -7,11 +7,27 @@ from pathlib import Path
 REFERENCES = Path(__file__).resolve().parents[1] / "references"
 
 
+LEGACY = {
+    "walking": "locomotion", "motion-evidence": "validation", "mechanisms": "mechanisms",
+    "hands-and-loaded-actions": "hands", "anatomy-and-joint-limits": "human", "skin-weights": "human",
+}
+
+FOCUS = {
+    "walk": "locomotion#walking", "body": "human#anatomy-and-joint-limits",
+    "hands": "hands#hands-and-loaded-actions", "animal": "animals#gait",
+    "machine": "mechanisms#mechanisms", "cloth": "cloth#cloth",
+    "general": "fundamentals#weight-and-inertia",
+}
+
+
 def select(topics):
-    files = {p.stem: p for p in REFERENCES.glob("*.md")}
+    files = {p.relative_to(REFERENCES).with_suffix("").as_posix(): p
+             for p in REFERENCES.rglob("*.md")}
     requests = {}
     for topic in topics:
         name, _, anchor = topic.partition("#")
+        if name == "production":  # 0.4.x links
+            name = "motion/" + LEGACY.get(anchor, "fundamentals")
         if name not in files or not anchor:
             raise ValueError(f"Unknown reference: {topic}. Use file#section.")
         requests.setdefault(name, set()).add(anchor)

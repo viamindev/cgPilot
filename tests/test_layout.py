@@ -46,7 +46,7 @@ class Layout(unittest.TestCase):
         self.assertEqual(legacy.read_bytes(), b"approved")
         self.assertIn("SH020 uses Scenes/Final.blend", note.read_text())
         self.assertEqual(sorted(p.name for p in self.root.iterdir()),
-                         ["Assets", "PROJECT.md", "Previews", "Scenes"])
+                         [".gitignore", "Assets", "PROJECT.md", "Previews", "Scenes"])
 
     def test_shot_creates_role_first_paths_without_inventing_versions(self):
         self.shot("SH010", "SH020", "--include", "References", "Renders", "Comp")
@@ -205,7 +205,7 @@ class Layout(unittest.TestCase):
     def test_minimal_project_and_repeatable_expansion(self):
         self.init()
         self.assertEqual(sorted(p.name for p in self.root.iterdir()),
-                         ["Assets", "PROJECT.md", "Previews", "Scenes"])
+                         [".gitignore", "Assets", "PROJECT.md", "Previews", "Scenes"])
         note = self.root / "PROJECT.md"
         self.assertIn("Scenes/", note.read_text())
         note.write_text(note.read_text() + "\nKeep the warm key.\n")

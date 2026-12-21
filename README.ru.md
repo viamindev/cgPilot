@@ -142,13 +142,13 @@ Windows, macOS или Linux, Python 3.11+ и [подключение Blender ч�
 **Codex**
 
 ```powershell
-python -I -c "import hashlib,sys,tempfile,runpy,urllib.request as u; from pathlib import Path; b=u.urlopen('https://github.com/viamindev/cgPilot/releases/download/v0.4.1/cgpilot.pyz',timeout=30).read(); hashlib.sha256(b).hexdigest()=='a85ff6c9d322b140083748e155965a6c50fe86c72638a09d0b6c9bf3bfe68fb8' or sys.exit('SHA-256 mismatch'); d=tempfile.TemporaryDirectory(); p=Path(d.name)/'cgpilot.pyz'; p.write_bytes(b); runpy.run_path(str(p),run_name='__main__'); d.cleanup()" codex
+python -I -c "import hashlib,sys,tempfile,runpy,urllib.request as u; from pathlib import Path; b=u.urlopen('https://github.com/viamindev/cgPilot/releases/download/v0.5.2/cgpilot.pyz',timeout=30).read(); hashlib.sha256(b).hexdigest()=='f86c19f3d46e7b985f0fd63b218a4f1fac74b8483926d11c57c318c33f9bc15b' or sys.exit('SHA-256 mismatch'); d=tempfile.TemporaryDirectory(); p=Path(d.name)/'cgpilot.pyz'; p.write_bytes(b); runpy.run_path(str(p),run_name='__main__'); d.cleanup()" codex
 ```
 
 **Claude Code**
 
 ```powershell
-python -I -c "import hashlib,sys,tempfile,runpy,urllib.request as u; from pathlib import Path; b=u.urlopen('https://github.com/viamindev/cgPilot/releases/download/v0.4.1/cgpilot.pyz',timeout=30).read(); hashlib.sha256(b).hexdigest()=='a85ff6c9d322b140083748e155965a6c50fe86c72638a09d0b6c9bf3bfe68fb8' or sys.exit('SHA-256 mismatch'); d=tempfile.TemporaryDirectory(); p=Path(d.name)/'cgpilot.pyz'; p.write_bytes(b); runpy.run_path(str(p),run_name='__main__'); d.cleanup()" claude
+python -I -c "import hashlib,sys,tempfile,runpy,urllib.request as u; from pathlib import Path; b=u.urlopen('https://github.com/viamindev/cgPilot/releases/download/v0.5.2/cgpilot.pyz',timeout=30).read(); hashlib.sha256(b).hexdigest()=='f86c19f3d46e7b985f0fd63b218a4f1fac74b8483926d11c57c318c33f9bc15b' or sys.exit('SHA-256 mismatch'); d=tempfile.TemporaryDirectory(); p=Path(d.name)/'cgpilot.pyz'; p.write_bytes(b); runpy.run_path(str(p),run_name='__main__'); d.cleanup()" claude
 ```
 
 Начните новый сеанс. [Установка, обновления и подключение Blender](docs/install.md#windows)

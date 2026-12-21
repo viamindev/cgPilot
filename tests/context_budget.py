@@ -1,4 +1,4 @@
-"""Dev-only token guard for the entry point and three focused lookups."""
+"""Dev-only token guard for the entry point and focused lookups."""
 from pathlib import Path
 import subprocess
 import sys
@@ -9,6 +9,8 @@ SKILL = Path(__file__).resolve().parents[1] / "skills/cgpilot"
 ENC = tiktoken.get_encoding("o200k_base")
 # v0.4.0 entry point + whole matching references, counted separately.
 CASES = {
+    # Local pre-split entry + production#walking.
+    "walking": (1301, "motion/locomotion#walking"),
     "inertia": (3235, "production#weight-and-inertia team#motion-review"),
     "model review": (2610, "review#independent-model-review team#independent-review"),
     "comp handoff": (1752, "rendering#passes craft#effectcraft"),

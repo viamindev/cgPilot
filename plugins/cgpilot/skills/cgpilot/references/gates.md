@@ -38,7 +38,7 @@ When the artist chose to start from text only, `reference.md` records the approv
 ## Run a gate
 
 1. **Evidence.** `stage.py plan "$ROOT" <stage> --hero ... --frames ...` writes the required file list to `Stages/<stage>/r<N>/evidence/plan.json`. Capture every listed file with the shot camera at delivery size. The list is fixed per stage, so every hero gets the same six angles whether it looks good from them or not. Reviewers see stills, not video, so every video comes with `<name>_sheet.png`: frames at a fixed step with frame numbers burned in, denser around contacts. For example, `ffmpeg -i playblast_camera.mp4 -vf "select='not(mod(n,2))',scale=320:-1,tile=8x6" -frames:v 1 playblast_camera_sheet.png` from a playblast with the frame number in its metadata stamp.
-2. **Blind review.** Give each reviewer the brief, intent and the evidence folder before the build list or your conclusions. Share the list afterwards for per-item decisions. Send evidence, never your reasoning about it. Save each reply verbatim as `reviews/<role>.md` in the round folder.
+2. **Blind review.** For Animation refresh the first look before diagnostics when footage changes. Give each reviewer the brief, intent and the evidence folder before the build list or your conclusions. Share the list afterwards for per-item decisions. Send evidence, never your reasoning about it. Save each reply verbatim as `reviews/<role>.md` in the round folder.
 3. **Fix.** For a small fix inside the round, recapture the affected views and ask the same reviewer for a recheck. Save it as `reviews/<role>-recheck1.md`, then `-recheck2.md`. Send only changed subjects, affected contacts and enough of the frame to catch regressions. A recheck replaces that role's earlier decisions on each subject it judges, the text before the colon, so it restates every check on that subject. Each FIX or NEEDS EVIDENCE line otherwise stays open. Prioritize up to three fixes. Check [round limits](#rounds-and-artist-decisions) before running `stage.py next-round "$ROOT" <stage>`. Recapture and return the same views to the same reviewer. `stage.py` refuses media copied unchanged from the previous round for anything that round left open, and shot views copied unchanged into the first round after a reopen.
 4. **Audit only where marked.** When only the verdict is missing, give the Gatekeeper the group's active steps, latest round folders and `Stages/state.json`. Save its reply verbatim as `gatekeeper.md` at the audit step. Resolve BLOCK before passing.
 5. **Advance.** Run `stage.py pass "$ROOT" <stage>`. Between audits keep the planned evidence and reviewer checks. Ask the artist to approve brief and camera together at Layout, then delivery at Final.
@@ -52,7 +52,7 @@ FIX | part_a: unsupported edge at f48
 NEEDS EVIDENCE | part_b: underside hidden
 ```
 
-Every build stage's reviewer opens with a decision on the [reference](#references-first), such as `KEEP | reference: left hand releases the wheel`. Without one, `stage.py` refuses the gate.
+Every build stage's reviewer opens with a decision on the [reference](#references-first), such as `KEEP | reference: left hand releases the wheel`. Rig and Animation require Motion Reviewer attribution.
 
 The Gatekeeper ends with `VERDICT | PASS` or `VERDICT | BLOCK`.
 

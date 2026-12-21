@@ -47,6 +47,10 @@ blender -b --factory-startup --disable-autoexec -t 1 --python-exit-code 1 -P tes
 
 These checks use disposable scenes in memory. They cover identical quality from different inputs, repeat application, resource limits, protected shot settings and rejection of locked shots and other engines. They never render or save. An actual production image, render cost and compatibility with other hosts require separate evidence.
 
+## Deformation
+
+Run `blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P tests/blender_self_contact.py` from the repository root. Disposable meshes exercise a skinned fold between keys, adjacent faces, cross-object world transforms, subframes and restoration of the original time. Stage tests cover the independent review of weight, inertia and intersections.
+
 ## Behavior checks
 
 The offline [motion tests](test_motion_check.py) check the numbers. [behavior.yaml](behavior.yaml) checks how the lead acts: each entry gives a prompt or setup and the expected behavior, including the stage gates.

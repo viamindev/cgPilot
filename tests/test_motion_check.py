@@ -63,6 +63,107 @@ class MassProperties(unittest.TestCase):
             mass_properties([dict(mass_kg=1)], gravity_m_s2=9.81, pivot_m=(0, 0, 0), axis=(1, 0, 0))
 
 
+
+class Dynamics(unittest.TestCase):
+    def trace(self, parts, supports, **kw):
+        from motion_check import dynamics
+        return dynamics(parts, supports, first=4, fps=kw.pop('fps', 2),
+                        gravity_m_s2=(0, 0, -10), basis="Fixture with measured point paths", **kw)
+
+    def test_support_transfer_and_braking(self):
+        parts = [(3, [(0, 0, 1), (1, 0, 1), (1.5, 0, 1)]),
+                 (1, [(0, 0, 3), (1, 0, 3), (1.5, 0, 3)])]
+        result = self.trace(parts, [["foot"], ["foot", "seat"], ["seat"]])
+        self.assertEqual(result["frames"], [4, 6])
+        first, mid, last = result["samples"]
+        self.assertEqual(tuple(mid["center_m"]), (1, 0, 1.5))
+        self.assertEqual(tuple(mid["velocity_m_s"]), (1.5, 0, 0))
+        self.assertEqual(tuple(mid["force_n_kg"]), (-2, 0, 10))
+        self.assertEqual(mid["supports"], ["foot", "seat"])
+        self.assertIsNone(first["force_n_kg"])
+        self.assertIsNone(last["force_n_kg"])
+        fast = self.trace(parts, [["foot"]] * 3, fps=4)
+        self.assertEqual(tuple(fast["samples"][1]["force_n_kg"]), (-8, 0, 10))
+
+    def test_ballistic_flight_and_an_unexplained_hover(self):
+        free = self.trace([(1, [(0, 0, h) for h in [1, 2.25, 1]])], [[], [], []])
+        self.assertEqual(tuple(free["samples"][1]["force_n_kg"]), (0, 0, 0))
+        paused = self.trace([(1, [(0, 0, 1)] * 3)], [[], [], []])
+        self.assertEqual(tuple(paused["samples"][1]["force_n_kg"]), (0, 0, 10))
+        self.assertIsNone(paused["samples"][1]["torque_nm_kg"])
+
+    def test_counter_motion_can_require_a_couple_at_a_stationary_center(self):
+        parts = [(1, [(1, 0, 0), (1, 0, 0), (1, 1, 0)]),
+                 (1, [(-1, 0, 0), (-1, 0, 0), (-1, -1, 0)])]
+        q = self.trace(parts, [["pivot"]] * 3)["samples"][1]
+        self.assertEqual(tuple(q["center_m"]), (0, 0, 0))
+        self.assertEqual(tuple(q["torque_nm_kg"]), (0, 0, 4))
+        self.assertEqual(tuple(q["angular_momentum_m2_s"]), (0, 0, 1))
+
+    def test_balance_includes_acceleration_and_change_in_angular_momentum(self):
+        from motion_check import support_point
+        row = dict(center_m=(1, 2, 1), force_n_kg=(2, -3, 10), torque_nm_kg=(1, 1, 0))
+        point = support_point(row, plane_z_m=0)
+        self.assertAlmostEqual(point[0], .7)
+        self.assertAlmostEqual(point[1], 2.4)
+        self.assertAlmostEqual(point[2], 0)
+        for change in (dict(force_n_kg=(0, 0, 0)), dict(torque_nm_kg=None), dict(force_n_kg=None)):
+            self.assertIsNone(support_point(dict(row, **change), plane_z_m=0))
+
+    def test_contact_patch_uses_dynamic_reaction_not_static_projection(self):
+        from motion_check import support_gap
+        row = dict(center_m=(1, 0, 1), force_n_kg=(10, 0, 10), torque_nm_kg=(0, 0, 0))
+        patch = [(0, .1), (.1, 0), (0, -.1), (0, 0), (-.1, 0), (0, .1)]
+        self.assertAlmostEqual(support_gap(row, patch, plane_z_m=0), 0)
+        still = dict(row, force_n_kg=(0, 0, 10))
+        self.assertAlmostEqual(support_gap(still, patch, plane_z_m=0), .9)
+        self.assertAlmostEqual(support_gap(still, [(0, 0)], plane_z_m=0), 1)
+        self.assertAlmostEqual(support_gap(still, [(0, -1), (0, 1)], plane_z_m=0), 1)
+        corner = dict(still, center_m=(.1, .1, 1))
+        self.assertAlmostEqual(support_gap(corner, patch, plane_z_m=0), .1/math.sqrt(2))
+        self.assertIsNone(support_gap(dict(row, force_n_kg=(0, 0, 0)), patch, plane_z_m=0))
+        for bad in [[], [(0,)], [(0, 0, 0)], [(0, None)]]:
+            with self.assertRaises(ValueError):
+                support_gap(row, bad, plane_z_m=0)
+
+    def test_support_intervals_localize_drift_braking_and_flight(self):
+        from motion_check import dynamics, validate_dynamics
+        parts = [(1, [(x, y, 1) for x in (0, 0, 1, 1, 1, 1, 1)]) for y in (-.5, .5)]
+        patches = [(0, [(0, -.2), (0, .2)])]*3 + [None]*4
+        args = dict(first=20, fps=2, gravity_m_s2=(0, 0, -10), basis="Foot and flight")
+        supports = [["sole"]]*3 + [[]]*4
+        trace = dynamics(parts, supports, patches=patches, **args)
+        stance, flight = trace["intervals"]
+        self.assertEqual((stance["first"], stance["last"]), (20, 22))
+        self.assertEqual(stance["braking_m_s2"]["frame"], 22)
+        self.assertEqual(stance["gap_m"]["frame"], 22)
+        self.assertAlmostEqual(stance["gap_m"]["value"], 1.4)
+        self.assertEqual(flight["supports"], [])
+        self.assertEqual(flight["force_n_kg"]["value"], 10)
+        self.assertNotIn("gap_m", flight)
+        validate_dynamics(trace)
+        for bad in [patches[:3], patches[:3]+[patches[0]]*4]:
+            with self.assertRaises(ValueError):
+                dynamics(parts, supports, patches=bad, **args)
+
+    def test_inconsistent_acceleration_cannot_clear_a_weight_review(self):
+        from motion_check import validate_dynamics
+        detail = self.trace([(1, [(0, 0, 1)]*3)], [["ground"]]*3)
+        detail["samples"][1]["force_n_kg"] = (0, 0, 0)
+        with self.assertRaises(ValueError):
+            validate_dynamics(detail)
+
+    def test_missing_support_coverage_and_invalid_segments(self):
+        points = [(0, 0, 1)] * 3
+        for parts, supports in [([], [[]]*3), ([(0, points)], [[]]*3),
+                                ([(1, points[:2])], [[], []]), ([(1, points)], [[]]),
+                                ([(1, points)], [[], None, []]), ([(1, points)], ["toe"]*3),
+                                ([(1, points), (1, points[:2])], [[]]*3),
+                                ([(1, points+[(math.nan, 0, 0)])], [[]]*4)]:
+            with self.subTest(parts=parts, supports=supports), self.assertRaises(ValueError):
+                self.trace(parts, supports)
+
+
 class Response(unittest.TestCase):
     def test_off_center_support_and_compliant_end(self):
         # One vertical impulse at sample 2. Response peaks two samples later.
@@ -111,3 +212,16 @@ class Response(unittest.TestCase):
                                     ([0, 1, 2], [0, math.inf, 0], 24), ([0] * 3, [0] * 3, 0)]:
             with self.subTest(rate=rate), self.assertRaises(ValueError):
                 response(first, second, fps=rate)
+
+class Trajectories(unittest.TestCase):
+    def test_partial_repair_exposes_lost_swing(self):
+        from motion_check import compare_tracks
+        ref = [(0, 0, 0), (2, 0, 0), (0, 0, 0)]
+        result = compare_tracks(ref, [(0, 0, 0), (1, 0, 0), (0, 0, 0)], first=7)
+        self.assertAlmostEqual(result["rms"], math.sqrt(1/3))
+        self.assertEqual(result["peak_frame"], 8)
+        self.assertEqual(result["span_delta"], [-1, 0, 0])
+        self.assertEqual(compare_tracks(ref, ref)["rms"], 0)
+        for bad in ([], ref[:2], [(math.inf, 0, 0)]*3):
+            with self.assertRaises(ValueError):
+                compare_tracks(ref, bad)

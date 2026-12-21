@@ -4,27 +4,30 @@
 
 ## New projects
 
-From the checkout, initialize an approved new project with Python 3. Use your own destination.
+Run from the checkout. A bare name creates a separate project under your home directory in `developer/`. Supply an absolute path for another location or an existing project. Use `./Name` for an explicit relative path. The helper leaves Git initialization to you.
 
 ```sh
-python3 skills/cgpilot/scripts/project.py init "$HOME/Projects/MyProject"
+python3 skills/cgpilot/scripts/project.py init MyProject
 ```
 
 ```text
-MyProject/
+~/developer/MyProject/
+  .gitignore
   PROJECT.md
   Scenes/
   Assets/
   Previews/
 ```
 
+The [storage rules](../skills/cgpilot/references/layout.md#local-storage) precede media creation. Existing ignore rules stay last so local overrides apply. In a Git project run `python3 skills/cgpilot/scripts/project.py audit MyProject` to see object storage, tracked exclusions and the largest indexed files. Compare reports over time. The audit never cleans files or history.
+
 [PROJECT.md](../skills/cgpilot/assets/PROJECT.md) holds working paths, decisions and handoff notes. The [layout guide](../skills/cgpilot/references/layout.md) covers relative links, optional folders and existing projects. Keep one native master per editable scene. Publish one number per review, including A/B variants. Initialization never opens the scene application.
 
 For [independent shots](../skills/cgpilot/references/layout.md#multiple-shots), organize by section, then shot ID. The first command below prepares two shots for rendering and [compositing](../skills/cgpilot/references/layout.md#render-and-compositing-handoff). The second adds a cache and scripts for one shot. Assets, review numbering and the project record stay shared.
 
 ```sh
-python3 skills/cgpilot/scripts/project.py shot "$HOME/Projects/MyProject" SH010 SH020 --include Renders Comp
-python3 skills/cgpilot/scripts/project.py shot "$HOME/Projects/MyProject" SH020 --include Cache Scripts
+python3 skills/cgpilot/scripts/project.py shot MyProject SH010 SH020 --include Renders Comp
+python3 skills/cgpilot/scripts/project.py shot MyProject SH020 --include Cache Scripts
 ```
 
 | Project section | Example after production starts |
@@ -84,6 +87,10 @@ Restricted assets remain useful within their permitted scope. Flag noncommercial
 
 ## Focused review
 
+For walking, [choose a tracking method](motion-research.md) and check the contact, release and recovery against footage.
+
 From the skill folder, run `python scripts/guide.py production#weight-and-inertia team#motion-review`. Use a reference filename without its extension and the linked heading slug. Multiple sections share one introduction. Read unanchored documents directly.
+
+For physical animation, [trace the load and momentum](../skills/cgpilot/references/motion/validation.md#motion-evidence) before refining poses. Plan Animation with `--dynamics` or use `--self-contact` for deforming meshes. The second option includes both checks. A skinned mesh in the upstream manifest triggers them automatically. Review weight transfer, inertia and surface intersections separately.
 
 Use [preflight](../skills/cgpilot/scripts/preflight.py) with measured data from the host. For example, `weights({12: [0.3, 0.6]})` flags a vertex whose deform weights total 0.9. Pass signed distances or local angles and matching bounds to `ranges`. Use `maps` for actual and minimum dimensions, `channels` for measured EXR types and required names, and `missing_files` for expected paths. Report scope, missing data and affected IDs. Empty inputs prove nothing. Use `overlaps` on selected, nondegenerate XYZ triangle pairs in the same space. Touching counts as a candidate. The optional tolerance pads projected intervals. Check penetration separately. These samples cannot certify full meshes, decode frames or judge the shot.

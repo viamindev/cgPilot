@@ -11,13 +11,13 @@ Open PowerShell with [Python 3.11+](https://www.python.org/downloads/windows/) i
 **Codex**
 
 ```powershell
-python -I -c "import hashlib,sys,tempfile,runpy,urllib.request as u; from pathlib import Path; b=u.urlopen('https://github.com/viamindev/cgPilot/releases/download/v0.4.1/cgpilot.pyz',timeout=30).read(); hashlib.sha256(b).hexdigest()=='a85ff6c9d322b140083748e155965a6c50fe86c72638a09d0b6c9bf3bfe68fb8' or sys.exit('SHA-256 mismatch'); d=tempfile.TemporaryDirectory(); p=Path(d.name)/'cgpilot.pyz'; p.write_bytes(b); runpy.run_path(str(p),run_name='__main__'); d.cleanup()" codex
+python -I -c "import hashlib,sys,tempfile,runpy,urllib.request as u; from pathlib import Path; b=u.urlopen('https://github.com/viamindev/cgPilot/releases/download/v0.5.2/cgpilot.pyz',timeout=30).read(); hashlib.sha256(b).hexdigest()=='f86c19f3d46e7b985f0fd63b218a4f1fac74b8483926d11c57c318c33f9bc15b' or sys.exit('SHA-256 mismatch'); d=tempfile.TemporaryDirectory(); p=Path(d.name)/'cgpilot.pyz'; p.write_bytes(b); runpy.run_path(str(p),run_name='__main__'); d.cleanup()" codex
 ```
 
 **Claude Code**
 
 ```powershell
-python -I -c "import hashlib,sys,tempfile,runpy,urllib.request as u; from pathlib import Path; b=u.urlopen('https://github.com/viamindev/cgPilot/releases/download/v0.4.1/cgpilot.pyz',timeout=30).read(); hashlib.sha256(b).hexdigest()=='a85ff6c9d322b140083748e155965a6c50fe86c72638a09d0b6c9bf3bfe68fb8' or sys.exit('SHA-256 mismatch'); d=tempfile.TemporaryDirectory(); p=Path(d.name)/'cgpilot.pyz'; p.write_bytes(b); runpy.run_path(str(p),run_name='__main__'); d.cleanup()" claude
+python -I -c "import hashlib,sys,tempfile,runpy,urllib.request as u; from pathlib import Path; b=u.urlopen('https://github.com/viamindev/cgPilot/releases/download/v0.5.2/cgpilot.pyz',timeout=30).read(); hashlib.sha256(b).hexdigest()=='f86c19f3d46e7b985f0fd63b218a4f1fac74b8483926d11c57c318c33f9bc15b' or sys.exit('SHA-256 mismatch'); d=tempfile.TemporaryDirectory(); p=Path(d.name)/'cgpilot.pyz'; p.write_bytes(b); runpy.run_path(str(p),run_name='__main__'); d.cleanup()" claude
 ```
 
 The command downloads the release installer, checks SHA-256 and installs the skill and all four roles for your user. No Git, elevation or policy change required. Start a new session and check `$cgpilot` in Codex or `/cgpilot` in Claude Code and the [four roles](#roles). Connect Blender separately.
@@ -91,7 +91,7 @@ $skill-installer install https://github.com/viamindev/cgPilot/tree/main/skills/c
 Use the pinned commands once the release tag exists. Until then use the local checkout. The repository is also a Codex plugin marketplace. The plugin installs the same skill, listed as `cgpilot:cgpilot`. Plugins carry no agent roles, so add the role links from the [full setup](#full-setup-with-all-roles) for stage gates.
 
 ```sh
-codex plugin marketplace add viamindev/cgPilot@v0.4.1
+codex plugin marketplace add viamindev/cgPilot@v0.5.2
 codex plugin add cgpilot@cgpilot
 ```
 
@@ -167,4 +167,4 @@ To try cgPilot for one Claude Code session without personal links, use `claude -
 
 ## Update
 
-Start a fresh session after installing. The Anatomy Reviewer is now the Motion Reviewer and also covers mechanisms. If you linked `cgpilot_anatomy_reviewer.toml` or `cgpilot-anatomy-reviewer.md`, remove those links and add the Motion Reviewer links above. Both linked installations read from the same checkout. Review incoming changes and update with `git pull --ff-only`. To pin a release in a clean checkout, use `git switch --detach v0.4.1`. In Codex, install `https://github.com/viamindev/cgPilot/tree/v0.4.1/skills/cgpilot`. Switch back with `git switch main`. `stage.py status` warns when a project was started with an incompatible version.
+Start a fresh session after installing. The Anatomy Reviewer is now the Motion Reviewer and also covers mechanisms. If you linked `cgpilot_anatomy_reviewer.toml` or `cgpilot-anatomy-reviewer.md`, remove those links and add the Motion Reviewer links above. Both linked installations read from the same checkout. Review incoming changes and update with `git pull --ff-only`. To pin a release in a clean checkout, use `git switch --detach v0.5.2`. In Codex, install `https://github.com/viamindev/cgPilot/tree/v0.5.2/skills/cgpilot`. Switch back with `git switch main`. `stage.py status` warns when a project was started with an incompatible version.

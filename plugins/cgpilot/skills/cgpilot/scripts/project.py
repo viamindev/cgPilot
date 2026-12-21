@@ -3,6 +3,7 @@ from contextlib import contextmanager
 from pathlib import Path
 import os
 import re
+import subprocess
 import tempfile
 
 
@@ -26,14 +27,59 @@ def _managed(root):
         return b"<!-- cgPilot project layout v1 -->" in file.read(1024)
 
 
+def project_root(value):
+    """A name starts in the developer workspace. Use explicit paths to resume elsewhere."""
+    path = Path(value).expanduser()
+    if str(value) == path.name and path.name not in ("", ".."):
+        workspace = Path.home() / "developer"
+        if workspace.resolve() != Path.home().resolve() / "developer":
+            raise ValueError(f"Redirected workspace. Supply the intended real path: {workspace}")
+        path = workspace / path
+    if path.is_symlink() or getattr(path, "is_junction", lambda: False)():
+        raise ValueError(f"Linked project root: {path}")
+    return path.resolve()
+
+
+def _check_destination(root):
+    if root.is_relative_to(TEMPLATE.parents[1]):
+        raise ValueError(f"Keep production outside the skill: {root}")
+    if _managed(root):
+        return
+    if root == Path.cwd().resolve():
+        raise ValueError(f"Choose a separate production directory: {root}")
+    for parent in (root, *root.parents):
+        git = parent / ".git"
+        if git.exists() or git.is_symlink() or _managed(parent):
+            raise ValueError(f"Choose a location outside the existing repository or project: {parent}")
+
+
+def _protect(root):
+    ignore = root / ".gitignore"
+    if ignore.is_symlink() or (ignore.exists() and not ignore.is_file()):
+        raise ValueError(f"Unexpected ignore file: {ignore}")
+    rules = TEMPLATE.with_name("project-ignore.txt").read_bytes()
+    existing = ignore.read_bytes() if ignore.exists() else b""
+    markers = set(existing.splitlines())
+    blocks = re.split(rb"(?m)(?=^# cgPilot )", rules)
+    rules = b"".join(block for block in blocks if block and block.splitlines()[0] not in markers)
+    if not rules:
+        return
+    # Personal overrides stay last. Replace atomically without following hard links.
+    with tempfile.TemporaryDirectory(dir=root) as tmp:
+        staged = Path(tmp) / "rules"
+        staged.write_bytes(rules + b"\n" + existing)
+        staged.replace(ignore)
+
+
 def prepare(root, include=(), *, shots=()):
     """Initialize a new project or extend a layout created by this helper."""
-    root = Path(root).expanduser().absolute()
+    root = project_root(root)
+    _check_destination(root)
     note = root / "PROJECT.md"
     template = TEMPLATE.read_text(encoding="utf-8")
     if root.is_symlink() or note.is_symlink() or not set(include) <= set(OPTIONAL):
         raise ValueError("Use a local project root and supported sections.")
-    if root.exists() and not _managed(root) and any(p.name != ".DS_Store" for p in root.iterdir()):
+    if root.exists() and not _managed(root) and any(p.name not in (".DS_Store", ".gitignore") for p in root.iterdir()):
         raise ValueError("Existing project. Inspect its layout and keep its current paths.")
     directories = [*BASE, *include]
     if shots:
@@ -49,15 +95,42 @@ def prepare(root, include=(), *, shots=()):
                 directories.extend(folder / part for part in SHOT_PARTS.get(section, ()))
     for name in directories:
         path = root / name
-        if path.is_symlink() or (path.exists() and not path.is_dir()):
+        if path.resolve() != path or (path.exists() and not path.is_dir()):
             raise ValueError(f"Unexpected directory target: {path}")
     root.mkdir(exist_ok=True, parents=True)
+    _protect(root)
     if not note.exists():
         with note.open("x", encoding="utf-8") as out:
             out.write(template)
     for name in directories:
         (root / name).mkdir(parents=True, exist_ok=True)
     return root
+
+
+def audit(root):
+    """Report Git object storage and tracked production data without touching the index."""
+    root = project_root(root)
+    if not root.is_dir():
+        raise ValueError(f"Unknown project: {root}")
+    env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
+
+    def git(*args):
+        return subprocess.check_output(["git", "--no-optional-locks", "-C", root, *args],
+                                       env=env, encoding="utf-8", errors="replace")
+
+    repo = git("rev-parse", "--show-toplevel").strip()
+    ignored = git("ls-files", "-ci", "--exclude-standard", "-z", "--", ".").split("\0")[:-1]
+    tracked = git("ls-files", "--format=%(objectsize) %(path)", "-z", "--", ".")
+    largest = []
+    for entry in tracked.split("\0"):
+        size, _, name = entry.partition(" ")
+        if size.isdigit():
+            largest.append((int(size), name))
+    lines = [f"Git root: {repo}", git("count-objects", "-vH").strip(),
+             f"Tracked despite ignore rules: {len(ignored)}", *ignored[:10],
+             "Largest indexed files (bytes):"]
+    lines.extend(f"{size} {name}" for size, name in sorted(largest, reverse=True)[:10])
+    return "\n".join(lines)
 
 
 def _stamp(path):
@@ -248,14 +321,19 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
     init = commands.add_parser("init", help="Prepare one CG project root")
-    init.add_argument("root", type=Path)
+    init.add_argument("root", help="Project name or explicit path")
     init.add_argument("--include", nargs="+", choices=OPTIONAL, default=())
     shot = commands.add_parser("shot", help="Prepare shot folders under one project root")
-    shot.add_argument("root", type=Path)
+    shot.add_argument("root", help="Project name or explicit path")
     shot.add_argument("shots", nargs="+", metavar="ID")
     shot.add_argument("--include", nargs="+", choices=SHOT_SECTIONS, default=())
+    report = commands.add_parser("audit", help="Inspect Git storage and tracked files")
+    report.add_argument("root")
     args = parser.parse_args()
     try:
-        print(prepare(args.root, args.include, shots=getattr(args, "shots", ())))
-    except (OSError, ValueError) as exc:
+        if args.command == "audit":
+            print(audit(args.root))
+        else:
+            print(prepare(args.root, args.include, shots=getattr(args, "shots", ())))
+    except (OSError, ValueError, subprocess.CalledProcessError) as exc:
         parser.error(str(exc))

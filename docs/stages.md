@@ -16,7 +16,7 @@ Brief → Layout → Models ─┬→ Lookdev ───────────�
 | Models | References per hero, then sourced and modeled geometry, rough light, locked topology | Reviewer: the reference, completeness blind, then each hero against its reference |
 | Lookdev | Material and light references, then materials and final light | Reviewer: the reference, then light and materials separately |
 | Rig | Sourced ranges and travel, then controls, joint limits, pivots, skin weights, range of motion | Motion Reviewer: the reference, then bodies and mechanisms |
-| Animation | Motion reference, then blocking to final motion | Motion Reviewer: the reference, then motion. Reviewer: framing |
+| Animation | Motion reference, load transfer, inertia and [surface checks](../skills/cgpilot/references/motion/validation.md#motion-evidence) from blocking to final motion | Motion Reviewer: the reference, then motion. Reviewer: framing |
 | Finish | Grade target and sound references, then render, comp, edit, sound | Reviewer: the reference, then matched frames |
 | Final review | The whole piece at delivery speed against the brief references | Reviewer, Motion Reviewer, artist |
 
@@ -28,6 +28,8 @@ Brief → Layout → Models ─┬→ Lookdev ───────────�
 4. Recheck the affected views. After two rounds carry only a repeated cosmetic `MINOR` from the same role with identical text. Escalate unresolved blockers to the artist.
 5. The Gatekeeper audits the process: every planned file present, the right roles, a decision per hero, earlier findings rechecked, no work from a later stage. It returns `VERDICT | PASS` or `BLOCK`.
 6. Run `stage.py pass` for each step. The marked steps need the group verdict. Layout and Final also need artist approval.
+
+In Animation, run `stage.py motion "$ROOT" walk` before sharing diagnostics. Save the first impression in the printed `first-look-<digest>.md` beside reviews and rerun for the focused check. This note grants no approval. Refresh it for new footage. Use `motion --help` for other subjects.
 
 A failed check in a later stage goes back to the stage that owns its cause. `stage.py reopen` marks every dependent stage stale, so a topology fix reopens Lookdev and Rig while a material fix leaves Rig and Animation valid. The skill's [gate reference](../skills/cgpilot/references/gates.md) lists every command.
 
@@ -43,8 +45,8 @@ Editing requires a working MCP connection to [Blender](../skills/cgpilot/referen
 | Layout | [Camera and light](../skills/cgpilot/references/cinematography.md), [reference matching](../skills/cgpilot/references/direction.md#match-the-camera), [shot count](../skills/cgpilot/references/sequence.md) |
 | Models | [Modeling for the shot](../skills/cgpilot/references/modeling.md), [asset source order](../skills/cgpilot/references/assets.md#source-order), [Scout](../skills/cgpilot/references/team.md#sourcing-assignment), [rights](../skills/cgpilot/references/rights.md) |
 | Lookdev | [Render quality](../skills/cgpilot/references/rendering.md), [beauty frames](../skills/cgpilot/references/review.md#shot-previews), [asset stills](../skills/cgpilot/references/review.md#standalone-asset-stills) |
-| Rig | [Joint limits](../skills/cgpilot/references/production.md#anatomy-and-joint-limits), [mechanisms](../skills/cgpilot/references/production.md#mechanisms), [skin weights](../skills/cgpilot/references/production.md#skin-weights), [Motion Reviewer](../skills/cgpilot/references/team.md#motion-review) |
-| Animation | [Motion references](../skills/cgpilot/references/production.md#motion-references), [weight and inertia](../skills/cgpilot/references/production.md#weight-and-inertia), [contact](../skills/cgpilot/references/production.md#contact-that-survives-revisions) |
+| Rig | [Joint limits](../skills/cgpilot/references/motion/human.md#anatomy-and-joint-limits), [mechanisms](../skills/cgpilot/references/motion/mechanisms.md#mechanisms), [skin weights](../skills/cgpilot/references/motion/human.md#skin-weights), [Motion Reviewer](../skills/cgpilot/references/team.md#motion-review) |
+| Animation | [Motion references](../skills/cgpilot/references/motion/fundamentals.md#motion-references), [weight and inertia](../skills/cgpilot/references/motion/fundamentals.md#weight-and-inertia), [contact](../skills/cgpilot/references/motion/fundamentals.md#contact-that-survives-revisions) |
 | Finish | [Passes](../skills/cgpilot/references/rendering.md#passes), [EffectCraft](../skills/cgpilot/references/craft.md#effectcraft), [SoundCraft](../skills/cgpilot/references/craft.md#soundcraft), [shared review versions](../skills/cgpilot/references/review.md#one-version-per-shared-review) |
 
 Blender saves and capture follow [its native workflow](../skills/cgpilot/references/blender.md). The optional viewport encoder needs FFmpeg with libx264 and ffprobe.

@@ -2,13 +2,18 @@
 
 Before writing, confirm the real root, active master, unsaved work and locks. Keep inherited paths and conventions. For migrations check collisions and recovery first. A move-only request preserves file contents and settings. Map old to new paths and report broken links or stale outputs.
 
-For new work use one root outside the skill, library and journal. Run [project.py](../scripts/project.py) from the skill folder. Add only needed sections. Keep the layout marker in the local [project record](../assets/PROJECT.md). Reruns preserve existing work.
+Before downloads, generation or snapshots, run [project.py](../scripts/project.py) from the skill folder. A name selects `~/developer/<name>` on every platform. Use the printed absolute root for subsequent commands and app output. Honor explicit locations outside the chat, skill and other repositories. Resume existing projects in place by real path. Keep the [record](../assets/PROJECT.md) marker.
 
 ```sh
-python3 scripts/project.py init "$ROOT" --include Assets/Textures
+ROOT=$(python3 scripts/project.py init "My Project" --include Cache Assets/Textures)
 python3 scripts/project.py shot "$ROOT" SH010 SH020 --include Renders Comp
-python3 scripts/project.py shot "$ROOT" SH020 --include Cache Scripts
 ```
+
+## Local storage
+
+Confirm [ignore rules](../assets/project-ignore.txt) before writing media. Use project output folders for renders, sequences, reviews and exports. Keep stage captures beside their decisions in `Stages/`. Use ignored `Cache/`, `Build/` or system temporary storage for simulations, scratch scenes, duplicate assets, audio intermediates, environments and builds. Never stage production in the chat or skill.
+
+Track lightweight sources, settings, decisions and relative manifests. Version binaries by explicit choice. Preserve approved scenes, originals, references and required caches even when ignored. Verify with `git check-ignore -v`, `git status` and `git ls-files`. Ignore rules cannot untrack files or guarantee snapshot exclusions. Compare `project.py audit "$ROOT"` reports for tracked outputs and Git object growth. Report concerns without deleting work, snapshots or history.
 
 ## Multiple shots
 
@@ -20,7 +25,7 @@ Share scenes across related angles. Separate independent, locked or heavy shots.
 | `Assets/` | Shared originals, [credits](rights.md) and dependencies. Pin revisions used by locked shots. Keep references separate from plates. |
 | `Previews/v###/` | `review(scope="shared")` for the whole cut. |
 | `Previews/<ID>/v###/` | `review(scope="shots")` for [registered shots](review.md#one-version-per-shared-review). Both use Stills and Shots. |
-| `Cache/<ID>/` | Rebuildable data by effect. Record range, inputs and rebuild method. |
+| `Cache/<ID>/` | Simulation data by effect. Mark required caches. Record range, inputs and rebuild method. |
 | `Audio/<ID>/` | [SoundCraft](craft.md#soundcraft) session and linked media. Put mix WAVs in `Assets/Audio/<ID>/`. Substitute `Edits` for shared cuts. Add these folders manually as needed. |
 | `Delivery/v###/` | Agreed finals, permitted sources and credits. |
 | `Stages/` | [Stage gates](gates.md): `state.json` and one folder per stage and round with evidence, reviews and the Gatekeeper audit. Created by `stage.py init`. |

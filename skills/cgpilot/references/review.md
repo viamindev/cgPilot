@@ -1,8 +1,8 @@
 # Creative review
 
-Start at delivery size. Name what works, locate the largest visible issue and recommend a correction with a decisive test. Compare one variable at a time in matched conditions. Keep A/B labels stable. Show requested milestones. Wait at explicit approval points.
+At delivery size, does the shot feel convincing for its intent? What breaks the illusion first? Pick one high-impact fix. Preserve successful choices. Compare matched A/B views changing one variable. Keep gains, revert regressions and retest combined changes in context. Keep labels stable. Show requested milestones. Wait at approval points.
 
-After each major shot review, [read the scene](direction.md#read-the-scene). Separate required fixes from optional ideas. Propose up to three additions, changes or cuts ranked by visible benefit against effort and compute cost. Give each a quick test. If none earns its cost, say so.
+[Read the scene](direction.md#read-the-scene). Separate fixes from optional ideas. Rank up to three suggestions by visible benefit against cost. Give each a quick test. Skip low-value changes.
 
 ## Shot previews
 

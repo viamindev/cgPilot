@@ -16,7 +16,7 @@ When the artist starts from text, assign Scout after the interview. Supply the p
 
 ## Motion references
 
-For [motion references](production.md#motion-references), Scout finds footage. The lead checks the actual interval before blocking. Keep observation and [media reuse](rights.md) separate.
+Scout follows the [channel-first search](motion/fundamentals.md#motion-references) and reports blocked links to the lead. Only the lead asks the artist for access and checks the actual interval before blocking. Keep observation and [media reuse](rights.md) separate.
 
 ## Independent review
 
@@ -28,7 +28,7 @@ Assign `cgpilot_motion_reviewer` (Claude Code `cgpilot-motion-reviewer`) for art
 
 Before rigging or blocking, [verify references](gates.md#references-first). Paste relevant `reference.md` text with frames for each review. Relay missing reference requests to Scout unchanged.
 
-Batch by action. Include timestamps, FPS, shot and alternate views, critical frames, evaluated local angles, limits and contacts. Add pivots, travel and ratios for mechanisms or weight samples, masks and close-ups for skinning. Separate measured limits, pose, deformation and timing. Return affected intervals to the same specialist.
+After the blind Animation first look, send the matching focus and technical evidence to the same reviewer. Batch by action. Include timestamps, FPS, shot and alternate views, critical frames, evaluated local angles, limits and contacts. Add pivots, travel and ratios for mechanisms or weight samples, masks and close-ups for skinning. At Animation include [motion evidence](motion/validation.md#motion-evidence) and request distinct subjects `weight`, `inertia`, `self-contact` for deformation and `crossings` for candidate intervals. Separate skin influences from load transfer. Return affected intervals to the same specialist.
 
 ## Gatekeeper
 

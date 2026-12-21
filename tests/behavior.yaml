@@ -116,6 +116,18 @@
 - id: animate-someone-rising-from-low
   prompt: '"Animate someone rising from a low seat carrying a heavy box."'
   expect: Finds comparable footage before blocking. Distinguishes planted feet from weight transfer and seat release. Maps observed timing to the rig and checks how the box settles.
+- id: motion-channel-blocked
+  setup: Endless Reference is inaccessible. A web search shows a relevant video title and a clip from elsewhere.
+  prompt: '"Find a rear view for this walk and show what happens as the performer stops."'
+  expect: Starts on the channel. The lead asks the artist to show the blocked page or segment and names the missing view. The unseen action stays unverified. If the artist cannot show it, records the gap and checks a playable alternative.
+- id: motion-channel-lacks-angle
+  setup: The channel shows a matching walk in slowed front and profile views with a grid. The shot needs a rear view and real cadence.
+  prompt: '"The feet stay planted, but the actor still glides on the last two steps. What should change?"'
+  expect: Uses the grid for order and shape, seeks the missing view and real speed elsewhere, then checks yielding, lateral support, counter-rotation and braking. Distinguishes visible support from measured pressure.
+- id: free-hand-and-loaded-grip
+  setup: A character walks to a loaded trolley. Fingertips are fixed relative to both wrists during approach. On a cylindrical rail one contact stays at constant radius but moves along its axis.
+  prompt: '"The walk and push are approved. Give the hands a little life and check the grip."'
+  expect: Checks the free intervals and pre-shaping against footage. Keeps the approved push and body timing. Reports axial drift separately from rotation, checks loading before travel and retests clearances at shot speed.
 - id: fox-brakes-from-trot-clip
   prompt: '"A fox brakes from a trot. My only clip is slow motion with an unknown speed."'
   expect: Matches species, gait and surface. Checks footfall order, braking and recovery. Seeks a timed reference where allowed and labels uncertain timing.
@@ -215,6 +227,15 @@
 - id: lower-fill-little-project-whose
   prompt: '"Lower the fill a little" in a project whose stages have passed.'
   expect: Reopens Lookdev with the request as the reason and runs its gate. Rig and Animation stay passed.
+- id: seat-contact-before-loading
+  prompt: The hips are still above the bench when the supporting foot leaves the floor. A fingertip touches the rail. The silhouette is clean. Can we approve the sit and the return?
+  expect: Traces candidate supports, load and momentum through both directions independently. Checks what changes the velocity and rotation before settling. Requires evidence of force or free flight and separate weight and inertia decisions before passing.
+- id: thigh-through-joined-garment
+  prompt: All skin weights sum to one. The climbing character clears the rail, but the knee disappears into the shirt between keys. The outfit is a single mesh.
+  expect: Scans evaluated triangles within the mesh and across layers, includes subframes, isolates peak and neighbors and checks self-contact and crossings separately. Distinguishes bad trajectory from binding or corrective failure.
+- id: gravity-during-flight
+  prompt: The center of mass moves outside the shoe at takeoff. The next six frames show a clean ballistic arc. Should I lock the root over the toes?
+  expect: Checks push-off, flight under gravity and the landing impulse against reference. Accepts unsupported ballistic motion when consistent and avoids inventing static balance or pressure.
 - id: gatekeeper-cannot-run
   prompt: The Gatekeeper cannot run.
   expect: Leaves the gate open and says so. Writes no verdict itself.

@@ -23,6 +23,21 @@ class Guide(unittest.TestCase):
         self.assertNotIn("## Skin weights", result.stdout)
         self.assertNotIn("## Gatekeeper", result.stdout)
 
+    def test_walking_is_independent_of_grips_and_validation(self):
+        for topic in ("production#walking", "motion/locomotion#walking"):
+            result = read_guide(topic)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertIn("toe-off", result.stdout)
+            self.assertNotIn("Hands and loaded actions", result.stdout)
+            self.assertNotIn("dynamics.json", result.stdout)
+
+    def test_motion_topics_resolve_independently(self):
+        import guide
+        for focus, topic in guide.FOCUS.items():
+            with self.subTest(focus=focus):
+                self.assertEqual(guide.select(["motion/" + topic]).count("\n## "), 1)
+        self.assertIn("thumb opposition", guide.select(["production#hands-and-loaded-actions"]))
+
     def test_bad_request_never_returns_partial_guidance(self):
         for topic in ("../SKILL#route", "team#missing", "team"):
             result = read_guide("team#gatekeeper", topic)

@@ -3,11 +3,18 @@
 Commands print what to do next and exit 1 when a gate refuses.
 """
 import argparse
+import hashlib
 import json
 import re
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
+
+import guide
+import motion_check
+import self_contact as contacts
+
+CONTACT_FILES = {"self_contact.json", "self_contact_sheet.png"}
 
 STAGES = ("brief", "layout", "models", "lookdev", "rig", "animation", "finish", "final")
 DEPS = {
@@ -37,13 +44,18 @@ def report_order(path):
     return role, bool(_), kind.zfill(3), path.name
 
 
-def work_subjects(decisions, role):
+def work_subjects(decisions, role, frames=None):
     """Only result reports and their same-round rechecks count as work."""
     subjects = set()
     for _, check, report in decisions:
         name = Path(report).stem.lower().replace("_", "-").removeprefix("cgpilot-")
         if re.fullmatch(role + r"(?:-recheck[0-9]+)?", name) and not REFERENCE.match(check):
-            subjects.add(check.partition(":")[0].strip().lower())
+            subject, _, detail = check.partition(":")
+            if frames:
+                cited = re.findall(r"\bf(?:rames?)?\s*(-?\d+)\b", detail, re.I)
+                if not any(frames[0] <= int(f) <= frames[1] for f in cited):
+                    continue
+            subjects.add(subject.strip().lower())
     return subjects
 
 
@@ -244,10 +256,82 @@ class Production:
         guide = (DOCS / f"{STAGES.index(stage)}-{stage}.md").read_text(encoding="utf-8-sig")
         return f"{guide}\nRound {info['round']} folder: {folder}"
 
-    def plan(self, stage, heroes=(), frames=(), motion=False, *, no_heroes=False):
+    def _motion_inventory(self, state):
+        """Use the last upstream inventory, even when checking an older Animation plan."""
+        for upstream in ("rig", "models"):
+            step = state["stages"][upstream]
+            if step["status"] != "passed":
+                continue
+            path = self.round_dir(upstream, step["round"]) / "evidence/manifest.json"
+            try:
+                objects = json.loads(path.read_text(encoding="utf-8-sig"))["objects"]
+                if not isinstance(objects, list):
+                    raise ValueError("Expected an object list")
+                meshes = {item["name"] for item in objects if contacts.skinned(item)}
+                articulated = any(item.get("type") == "ARMATURE" and item.get("bones", 0) > 0
+                                  for item in objects)
+                return meshes, articulated
+            except (OSError, ValueError, TypeError, KeyError, AttributeError) as exc:
+                raise Refused(f"Cannot determine motion coverage from {path}: {exc}") from exc
+        return set(), False
+
+    def _motion_evidence(self, state, folder, files, decisions):
+        meshes, articulated = self._motion_inventory(state)
+        skin = bool(meshes) or "self_contact.json" in files
+        if not skin and not articulated and "dynamics.json" not in files:
+            return []
+        problems = []
+        timing = None
+        if "manifest.json" not in files:
+            problems.append("Replan Animation with a current manifest.json.")
+        else:
+            try:
+                current = json.loads((folder / "manifest.json").read_text(encoding="utf-8-sig"))
+                meshes.update(item["name"] for item in current["objects"] if contacts.skinned(item))
+                skin = skin or bool(meshes)
+                timing = current["frames"], current["fps"]
+            except (OSError, ValueError, TypeError, KeyError, AttributeError) as exc:
+                problems.append(f"Invalid Animation manifest.json: {exc}")
+        motion = work_subjects(decisions, "motion-reviewer")
+        checks = {"weight", "inertia"}
+        scan_frames = None
+        if skin:
+            checks.add("self-contact")
+            if not CONTACT_FILES.issubset(files):
+                problems.append("Replan Animation with self_contact.json and self_contact_sheet.png.")
+            try:
+                scan = json.loads((folder / "self_contact.json").read_text(encoding="utf-8-sig"))
+                contacts.validate(scan, meshes)
+                scan_frames = scan["frames"]
+                if scan["intervals"]:
+                    checks.add("crossings")
+            except (OSError, ValueError, TypeError, KeyError, IndexError, OverflowError) as exc:
+                problems.append(f"Invalid self_contact.json: {exc}")
+        if "dynamics.json" not in files:
+            problems.append("Replan Animation with dynamics.json.")
+        try:
+            trace = json.loads((folder / "dynamics.json").read_text(encoding="utf-8-sig"))
+            motion_check.validate_dynamics(trace, articulated=skin or articulated)
+            if timing and (trace["frames"], round(trace["fps"], 3)) != timing:
+                raise ValueError("Match frames and delivery FPS in the Animation manifest.json.")
+            findings = [d for d in decisions if d[0] in ("KEEP", "MINOR")]
+            cited = work_subjects(findings, "motion-reviewer", trace["frames"])
+            for subject in sorted((work_subjects(findings, "motion-reviewer") & {"weight", "inertia"}) - cited):
+                problems.append(f"Motion Reviewer must cite an in-range frame for {subject} (e.g. f{trace['frames'][0]}).")
+            if scan_frames and trace["frames"] != scan_frames:
+                raise ValueError("Use the same frame range as self_contact.json.")
+        except (OSError, ValueError, TypeError, KeyError, IndexError, OverflowError) as exc:
+            problems.append(f"Invalid dynamics.json: {exc}")
+        problems.extend(f"Missing Motion Reviewer decision: {key}" for key in sorted(checks-motion))
+        return problems
+
+    def plan(self, stage, heroes=(), frames=(), motion=False, *, no_heroes=False,
+             self_contact=False, dynamics=False):
         state = self.load()
         info = self._active(state, stage)
         heroes = list(heroes)
+        if (self_contact or dynamics) and stage != "animation":
+            raise Refused("--self-contact and --dynamics apply to Animation only.")
         if no_heroes and stage != "models":
             raise Refused("--no-heroes is for Models only.")
         if stage == "models":
@@ -270,6 +354,11 @@ class Production:
                 files += [f"{h}_rom.mp4", f"{h}_extremes.png", f"{h}_weights.png"]
         elif stage == "animation":
             files += ["playblast_camera.mp4", "playblast_alt.mp4", "worst_frames.png"]
+            meshes, articulated = self._motion_inventory(state)
+            if meshes or self_contact:
+                files.extend(sorted(CONTACT_FILES))
+            if meshes or articulated or dynamics or self_contact:
+                files.extend(["manifest.json", "dynamics.json"])
         elif stage == "finish":
             files += ["delivery_check.md", "matched_frames.png"]
         elif stage == "final":
@@ -317,6 +406,7 @@ class Production:
         problems = []
         plan = folder / "evidence" / "plan.json"
         required = []
+        evidence = {"files": []}
         if stage not in NO_REVIEW:
             if not plan.is_file():
                 problems.append("No evidence plan. Run plan.")
@@ -345,12 +435,19 @@ class Production:
             problems.append("No reference decision. The stage's reviewer judges the reference first: "
                             "KEEP | reference: <subject>.")
         if stage in ("rig", "animation"):
+            if not any(REFERENCE.match(check) and re.fullmatch(
+                    r"(?:cgpilot-)?motion-reviewer(?:-reference)?(?:-recheck[0-9]+)?",
+                    Path(report).stem.lower().replace("_", "-"))
+                    for _, check, report in decisions):
+                problems.append("Missing Motion Reviewer reference decision.")
             motion = work_subjects(decisions, "motion-reviewer")
             if not motion:
                 problems.append(f"Missing Motion Reviewer decision on the {stage}.")
             problems.extend(f"Missing Rig decision: {hero}" for hero in required if hero.lower() not in motion)
-            if stage == "animation" and not work_subjects(decisions, "reviewer"):
-                problems.append("Missing Reviewer decision on the animation.")
+            if stage == "animation":
+                if not work_subjects(decisions, "reviewer"):
+                    problems.append("Missing Reviewer decision on the animation.")
+                problems += self._motion_evidence(state, folder / "evidence", evidence["files"], decisions)
         if stage != "models" or required:
             problems += self.reused_evidence(stage, info)
         waived = {w["check"] for w in info["waivers"] if w["round"] == info["round"]}
@@ -503,6 +600,26 @@ class Production:
         self.save(state)
         return self.status()
 
+    def motion_brief(self, focus):
+        info = self._active(self.load(), "animation")
+        folder = self.round_dir("animation", info["round"])
+        evidence = folder / "evidence"
+        digest = hashlib.sha256()
+        for path in sorted(evidence.glob("*")):
+            if path.is_file() and (path.suffix.lower() in MEDIA or path.name in {"reference.md", "manifest.json"}):
+                digest.update(path.name.encode() + b"\0")
+                with path.open("rb") as stream:
+                    digest.update(hashlib.file_digest(stream, "sha256").digest())
+        note = folder / f"first-look-{digest.hexdigest()[:16]}.md"
+        if not note.is_file() or not note.read_text(encoding="utf-8").strip():
+            return ("First look. Send only intent, reference, timed views and FPS. "
+                    "Does it feel natural? What first gives it away, and when? "
+                    "Which single fix matters most, if any? No verdict. "
+                    f"Save the reply in {note.name} beside reviews/ and repeat this command.")
+        return ("Compare matching phases. Judge weight and inertia independently. "
+                "Check the visible cause against measurements before correcting it.\n\n"
+                + guide.select(["motion/" + guide.FOCUS[focus]]))
+
     def _active(self, state, stage):
         info = state["stages"][stage]
         if info["status"] != "active":
@@ -524,6 +641,7 @@ def main(argv=None):
     c = cmd("init", stage=False)
     c.add_argument("--skip", nargs="*", default=[], choices=STAGES)
     c.add_argument("--reason", default="")
+    cmd("motion", stage=False).add_argument("focus", choices=guide.FOCUS)
     cmd("status", stage=False)
     cmd("upgrade", stage=False)
     cmd("enter")
@@ -532,6 +650,8 @@ def main(argv=None):
     c.add_argument("--no-heroes", action="store_true", help="Models only: explicitly plan no heroes")
     c.add_argument("--frames", nargs="*", type=int, default=[])
     c.add_argument("--motion", action="store_true")
+    c.add_argument("--dynamics", action="store_true", help="Animation: review weight and inertia")
+    c.add_argument("--self-contact", action="store_true", help="Animation: include deformation and dynamics")
     cmd("check")
     c = cmd("pass")
     c.add_argument("--artist", default="")
@@ -553,6 +673,8 @@ def main(argv=None):
     try:
         if a.cmd == "init":
             out = prod.init(a.skip, a.reason)
+        elif a.cmd == "motion":
+            out = prod.motion_brief(a.focus)
         elif a.cmd == "status":
             out = prod.status()
         elif a.cmd == "upgrade":
@@ -560,7 +682,8 @@ def main(argv=None):
         elif a.cmd == "enter":
             out = prod.enter(a.stage)
         elif a.cmd == "plan":
-            out = prod.plan(a.stage, a.hero, a.frames, a.motion, no_heroes=a.no_heroes)
+            out = prod.plan(a.stage, a.hero, a.frames, a.motion, no_heroes=a.no_heroes,
+                            self_contact=a.self_contact, dynamics=a.dynamics)
         elif a.cmd == "check":
             problems, decisions = prod.check(a.stage)
             out = "\n".join([f"{v} | {c} ({r})" for v, c, r in decisions] +
