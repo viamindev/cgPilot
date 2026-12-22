@@ -75,21 +75,27 @@ sc = bpy.context.scene
 r = sc.render
 cam = bpy.data.objects.get({camera!r}) if {camera!r} else sc.camera
 assert cam is not None, "No scene camera"
+img = r.image_settings
 saved = dict(engine=r.engine, x=r.resolution_x, y=r.resolution_y, pct=r.resolution_percentage,
-             path=r.filepath, fmt=r.image_settings.file_format, cam=sc.camera)
+             path=r.filepath, cam=sc.camera)
+# media_type comes first: Blender 5 offers only the formats of the current type.
+saved_image = [(k, getattr(img, k)) for k in ("media_type", "file_format", "color_mode", "color_depth") if hasattr(img, k)]
 cyc = getattr(sc, "cycles", None)
 saved_samples = cyc.samples if cyc else None
 try:
     if {engine!r}:
-        r.engine = {{"cycles": "CYCLES", "eevee": "BLENDER_EEVEE_NEXT", "workbench": "BLENDER_WORKBENCH"}}.get({engine!r}, {engine!r})
-        if r.engine == "BLENDER_EEVEE_NEXT" and "BLENDER_EEVEE_NEXT" not in {{e.identifier for e in r.bl_rna.properties["engine"].enum_items}}:
-            r.engine = "BLENDER_EEVEE"
+        # Blender 4.2 to 4.5 call EEVEE BLENDER_EEVEE_NEXT.
+        known = {{e.identifier for e in r.bl_rna.properties["engine"].enum_items}}
+        eevee = "BLENDER_EEVEE_NEXT" if "BLENDER_EEVEE_NEXT" in known else "BLENDER_EEVEE"
+        r.engine = {{"cycles": "CYCLES", "eevee": eevee, "workbench": "BLENDER_WORKBENCH"}}.get({engine!r}, {engine!r})
     if cyc and {samples!r}:
         cyc.samples = {samples!r}
     longest = max(r.resolution_x, r.resolution_y)
     r.resolution_percentage = max(1, min(100, round(100 * {size} / longest)))
     sc.camera = cam
-    r.image_settings.file_format = "PNG"
+    if hasattr(img, "media_type"):
+        img.media_type = "IMAGE"
+    img.file_format = "PNG"
     r.filepath = os.path.abspath(bpy.path.abspath({str(out)!r}))
     os.makedirs(os.path.dirname(r.filepath), exist_ok=True)
     bpy.ops.render.render(write_still=True)
@@ -98,7 +104,9 @@ try:
 finally:
     r.engine, r.resolution_x, r.resolution_y = saved["engine"], saved["x"], saved["y"]
     r.resolution_percentage, r.filepath = saved["pct"], saved["path"]
-    r.image_settings.file_format, sc.camera = saved["fmt"], saved["cam"]
+    sc.camera = saved["cam"]
+    for key, value in saved_image:
+        setattr(img, key, value)
     if cyc and saved_samples is not None:
         cyc.samples = saved_samples
 """

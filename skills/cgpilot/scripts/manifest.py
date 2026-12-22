@@ -57,6 +57,13 @@ def _animation(obj):
 
 
 def scene_manifest(scene, depsgraph=None):
+    if depsgraph is None:
+        try:
+            import bpy
+            if scene == bpy.context.scene:
+                depsgraph = bpy.context.evaluated_depsgraph_get()
+        except ImportError:
+            pass
     objects = []
     visible = render_visible(scene)
     for obj in scene.objects:
@@ -73,6 +80,11 @@ def scene_manifest(scene, depsgraph=None):
         }
         if getattr(obj, "instance_type", None) == "COLLECTION" and obj.instance_collection:
             item["instances"] = obj.instance_collection.name
+        # evaluated_faces follows the viewport. Name modifiers that render at another subdivision level.
+        levels = {m.name: [m.levels, m.render_levels] for m in getattr(obj, "modifiers", ())
+                  if getattr(m, "levels", None) != getattr(m, "render_levels", None)}
+        if levels:
+            item["viewport_and_render_levels"] = levels
         counts = _mesh_counts(obj, depsgraph)
         if counts:
             item["mesh"] = counts

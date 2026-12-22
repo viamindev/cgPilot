@@ -85,7 +85,7 @@ class Distribution(unittest.TestCase):
         self.assertEqual((codex["name"], codex["model"], codex["model_reasoning_effort"]),
                          ("cgpilot_motion_reviewer", "gpt-6.3-astra", "high"))
         self.assertEqual((claude["name"], claude["model"], claude["effort"], claude["tools"]),
-                         ("cgpilot-motion-reviewer", "opus", "high", "Read, WebSearch, WebFetch"))
+                         ("cgpilot-motion-reviewer", "claude-opus-5-6", "high", "Read, WebSearch, WebFetch"))
         self.assertEqual(codex["description"], claude["description"])
         self.assertTrue(brief.strip())
         self.assertEqual(codex["developer_instructions"].strip(), brief.strip())

@@ -24,7 +24,7 @@ Every build stage starts from real references and builds only after they hold. K
 1. **Gather** what the stage needs, starting from the approved brief references. Assign [Scout](team.md#sourcing-assignment) for gaps.
 2. **Record** `reference.md` in the round's evidence folder: each source, what it shows, what must match and what is only mood. For movement add the interval, real playback speed and events mapped to shot frames.
 3. **Check** before building. Send `reference.md` and the reference images to the stage's reviewer. Save the reply as `reviews/<role>-reference.md` and replace it on each recheck. Build only after `KEEP | reference: <subject>`. A NEEDS EVIDENCE reply names what to find.
-4. **Compare** at the gate. Models, Lookdev and Animation show the work beside its reference in `reference_compare.png`.
+4. **Compare** at the gate. Layout, Models, Lookdev and Animation show the work beside its reference in `reference_compare.png`.
 
 | Stage | References before building | Checked by |
 | --- | --- | --- |
@@ -37,9 +37,21 @@ Every build stage starts from real references and builds only after they hold. K
 
 When the artist chose to start from text only, `reference.md` records the approved look assumptions instead of look references. Real objects, materials and motion still need real references.
 
+## Look frame
+
+`look_frame.png` is the shot camera's most telling frame from the final renderer with light, sky and materials, at delivery size with preview samples. Layout makes the first one on proxies, Models repeats it after each batch of assets, Lookdev replaces it with beauties and Finish shows the graded frame. Put it beside the reference in `reference_compare.png` and judge it the way a viewer would: value structure, light direction, atmosphere, density, then detail. Show it to the artist at Layout, Models and Lookdev and keep working while they look.
+
+## Zones
+
+A zone is a noticeable area outside the heroes, such as sky, ground, hills, water or a far plane. An object that needs several sides is a hero. List every zone the look frame shows with `--zone sky ground hills`, or `--no-zones` for a subject on a plain backdrop. Each zone needs `zone_<ID>.png`, a full-density crop beside the same area of the reference, and its own scored decision.
+
+## Quality floor
+
+Layout, Models, Lookdev, Finish and Final need a scored `frame` decision on the whole look frame. Models adds every hero and zone, Lookdev adds `light`, `materials` and every zone. The score opens the text: `KEEP | hills: 8/10, ridges and scree match`. `stage.py` refuses anything below 7/10, an unscored required subject and unusable captures, such as blank or undersized images. Below the floor, improve the work, then recheck. Only the artist can accept less, with `waive` on that exact check text. Rounds planned before 0.6.1 keep their earlier rules.
+
 ## Run a gate
 
-1. **Evidence.** `stage.py plan "$ROOT" <stage> --hero ... --frames ...` writes the required file list to `Stages/<stage>/r<N>/evidence/plan.json`. Capture every listed file with the shot camera at delivery size. The list is fixed per stage, so every hero gets the same six angles whether it looks good from them or not. Reviewers see stills, not video, so every video comes with `<name>_sheet.png`: frames at a fixed step with frame numbers burned in, denser around contacts. For example, `ffmpeg -i playblast_camera.mp4 -vf "select='not(mod(n,2))',scale=320:-1,tile=8x6" -frames:v 1 playblast_camera_sheet.png` from a playblast with the frame number in its metadata stamp.
+1. **Evidence.** `stage.py plan "$ROOT" <stage> --hero ... --frames ...` with [zones](#zones) at Models and Lookdev writes the required file list to `Stages/<stage>/r<N>/evidence/plan.json`. Capture every listed file with the shot camera at delivery size. The list is fixed per stage, so every hero gets the same six angles whether it looks good from them or not. Reviewers see stills, not video, so every video comes with `<name>_sheet.png`: frames at a fixed step with frame numbers burned in, denser around contacts. For example, `ffmpeg -i playblast_camera.mp4 -vf "select='not(mod(n,2))',scale=320:-1,tile=8x6" -frames:v 1 playblast_camera_sheet.png` from a playblast with the frame number in its metadata stamp.
    At Models run `stage.py sheets "$ROOT" models` and send each `<hero>_sheet.png` first. The reviewer opens a single view only to settle a doubt.
 2. **Blind review.** For Animation refresh the first look before diagnostics when footage changes. Give each reviewer the brief, intent and the evidence folder before the build list or your conclusions. Share the list afterwards for per-item decisions. Send evidence, never your reasoning about it. Save each reply verbatim as `reviews/<role>.md` in the round folder.
 3. **Fix.** For a small fix inside the round, recapture the affected views and ask the same reviewer for a recheck. Save it as `reviews/<role>-recheck1.md`, then `-recheck2.md`. Send only changed subjects, affected contacts and enough of the frame to catch regressions. A recheck replaces that role's earlier decisions on each subject it judges, the text before the colon, so it restates every check on that subject and omits the others. After three rechecks with open findings start a new round. Each FIX or NEEDS EVIDENCE line otherwise stays open. Prioritize up to three fixes. Check [round limits](#rounds-and-artist-decisions) before running `stage.py next-round "$ROOT" <stage>`. In the new round add `--carry <IDs>` to `plan` for `reference` or Models and Rig heroes that stayed unchanged and hold only KEEP. Their evidence and decisions come along, so capture and review the rest. `completeness` always gets a fresh look, as does a hero whose defect reopened Models. A new finding on a carried ID reopens it. Recapture and return the same views to the same reviewer. `stage.py` refuses media copied unchanged from the previous round for anything that round left open, and shot views copied unchanged into the first round after a reopen.
@@ -50,6 +62,7 @@ Reviewers end their report with one line per check, which `stage.py` reads:
 
 ```text
 KEEP | completeness: all required cues read
+KEEP | frame: 8/10, light and depth match the reference
 MINOR | trim: slight variation outside focus
 FIX | part_a: unsupported edge at f48
 NEEDS EVIDENCE | part_b: underside hidden
@@ -67,7 +80,7 @@ At major shot milestones, include [creative feedback](review.md#creative-review)
 
 | Depth | Stages | Evidence |
 | --- | --- | --- |
-| Light | Layout | Solid stills through the shot camera, proxy playblast |
+| Light | Layout | Solid stills through the shot camera, lit look frame beside the reference, proxy playblast |
 | Full | Models, Lookdev, Rig, Animation, Finish | Fixed angles, crops, final renderer or timed playback, specialist reviewer |
 | Final | Final review | Delivery files at delivery speed, every cut and hold |
 

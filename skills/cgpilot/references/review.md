@@ -20,7 +20,8 @@ For standalone models, review the available views and leave scene integration op
 
 1. **Scene completeness.** Give the [independent Reviewer](team.md#independent-review) the intent, full frame and any approved reference before sharing the build list. Ask what is missing, misplaced, distracting or hard to read across the frame and depth planes. Respect deliberate simplicity. For dense scenes or repeated misses, follow with matched crops.
 2. **Reconcile the findings.** Compare the findings with the [intended composition](modeling.md#define-what-matters). Distinguish an absent element from one lost to framing, overlap or lighting. If a required cue cannot be seen in the shot, fix its visibility even when the model exists.
-3. **Model quality.** Now share the list and closest relevant views. Cover each important sourced or custom model. Group identical uses at their most demanding placement. Judge [visible form and physical fit](modeling.md#build-and-verify) separately. A convincing silhouette leaves hidden contacts unverified. Request a reverse view or measurement when fit matters. Assess surfaces in [final-quality stills](#standalone-asset-stills) and motion over time. Route significant poses, rigs and movement of bodies or mechanisms to the [Motion Reviewer](team.md#motion-review).
+3. **Whole frame and zones.** Score `frame` on the look frame beside its reference, then each [zone](gates.md#zones) on its crop. Smooth, empty or repeated areas a viewer would notice score below 7.
+4. **Model quality.** Now share the list and closest relevant views. Cover each important sourced or custom model. Group identical uses at their most demanding placement. Judge [visible form and physical fit](modeling.md#build-and-verify) separately. A convincing silhouette leaves hidden contacts unverified. Request a reverse view or measurement when fit matters. Assess surfaces in [final-quality stills](#standalone-asset-stills) and motion over time. Route significant poses, rigs and movement of bodies or mechanisms to the [Motion Reviewer](team.md#motion-review).
 
 Keep completeness separate from per-use quality. Preserve scores and observations in the original decision lines. Leave unsupported scores blank.
 
@@ -28,7 +29,7 @@ Keep completeness separate from per-use quality. Preserve scores and observation
 - **FIX** requires correction and independent recheck. Prioritize up to three fixes and keep other issues open.
 - **NEEDS EVIDENCE** leaves an unresolved judgment pending. Get a decisive view or measurement before seeking a second opinion.
 
-A score cannot override a defect or replace artist approval. Return the same view and relevant crop to the same reviewer. Verify the fix in context and check for regressions. Trace shared changes across affected shots and cuts. Reassess changed cameras or newly prominent uses. Retain prior decisions only where the evidence still applies.
+Scores below the [floor](gates.md#quality-floor) keep the gate open. A score cannot override a defect or replace artist approval. Return the same view and relevant crop to the same reviewer. Verify the fix in context and check for regressions. Trace shared changes across affected shots and cuts. Reassess changed cameras or newly prominent uses. Retain prior decisions only where the evidence still applies.
 
 ## Standalone asset stills
 

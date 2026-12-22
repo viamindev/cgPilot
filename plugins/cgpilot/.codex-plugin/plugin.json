@@ -1,6 +1,6 @@
 {
   "name": "cgpilot",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "description": "Traditional 3D animation in Blender. Direct the shot in an editable scene and use AI to help find assets, organize files and check renders.",
   "author": {
     "name": "viamindev",

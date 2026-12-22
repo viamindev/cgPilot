@@ -32,11 +32,13 @@
 | Этап | Что проверяют на ревью |
 | --- | --- |
 | Brief | Задачу, референсы и допущения |
-| Layout | Камеру, масштаб прокси, тайминг и состав кадра |
-| Models | Шесть фиксированных ракурсов и сетку каждого ключевого объекта |
+| Layout | Камеру, масштаб прокси, тайминг, состав кадра и черновой кадр со светом рядом с референсом |
+| Models | Шесть фиксированных ракурсов и сетку каждого ключевого объекта, новый кадр со светом и кропы зон, например неба и земли |
 | Lookdev | Материалы и свет по отдельности в финальном рендерере |
 | Rig и Animation | Оси вращения, пределы хода, веса скиннинга и контакты на всём диапазоне движения |
 | Finish и Final review | Одинаковые кадры до и после композа, затем весь шот на скорости воспроизведения |
+
+Весь кадр, ключевые объекты, зоны, свет и материалы должны набрать не меньше 7/10. Согласиться на меньшее может только автор проекта.
 
 В каждой группе одна итоговая проверка. Ненужные шаги можно пропустить, указав причину. Для остальных сохраняются материалы и решения ревьюеров.
 
@@ -69,10 +71,10 @@
 
 | Роль | Codex | Claude Code |
 | --- | --- | --- |
-| <sub>Lead</sub> | GPT-6.3 Astra<br><sub>persistent</sub> | Opus<br><sub>medium или high</sub> |
+| <sub>Lead</sub> | GPT-6.3 Astra<br><sub>persistent</sub> | Opus 5.6<br><sub>medium или high</sub> |
 | <sub>Scout</sub> | [Astra · medium](agents/cgpilot_scout.toml) | [Sonnet · medium](agents/cgpilot-scout.md) |
-| <sub>Reviewer</sub> | [Astra · medium](agents/cgpilot_reviewer.toml) | [Opus · medium](agents/cgpilot-reviewer.md) |
-| <sub>Motion Reviewer</sub> | [Astra · high](agents/cgpilot_motion_reviewer.toml) | [Opus · high](agents/cgpilot-motion-reviewer.md) |
+| <sub>Reviewer</sub> | [Astra · medium](agents/cgpilot_reviewer.toml) | [Opus 5.6 · medium](agents/cgpilot-reviewer.md) |
+| <sub>Motion Reviewer</sub> | [Astra · high](agents/cgpilot_motion_reviewer.toml) | [Opus 5.6 · high](agents/cgpilot-motion-reviewer.md) |
 | <sub>Gatekeeper</sub> | [Astra · medium](agents/cgpilot_gatekeeper.toml) | [Sonnet · medium](agents/cgpilot-gatekeeper.md) |
 
 [Имена ролей и команды](docs/install.md#roles) · [Выбор и замена моделей](skills/cgpilot/references/models.md)
@@ -142,13 +144,13 @@ Windows, macOS или Linux, Python 3.11+ и [подключение Blender ч�
 **Codex**
 
 ```powershell
-python -I -c "import hashlib,sys,tempfile,runpy,urllib.request as u; from pathlib import Path; b=u.urlopen('https://github.com/viamindev/cgPilot/releases/download/v0.6.0/cgpilot.pyz',timeout=30).read(); hashlib.sha256(b).hexdigest()=='cbcad5f3740e9099d19d7d4a1c59d7c60f3564db264069521a26d426268484dc' or sys.exit('SHA-256 mismatch'); d=tempfile.TemporaryDirectory(); p=Path(d.name)/'cgpilot.pyz'; p.write_bytes(b); runpy.run_path(str(p),run_name='__main__'); d.cleanup()" codex
+python -I -c "import hashlib,sys,tempfile,runpy,urllib.request as u; from pathlib import Path; b=u.urlopen('https://github.com/viamindev/cgPilot/releases/download/v0.6.1/cgpilot.pyz',timeout=30).read(); hashlib.sha256(b).hexdigest()=='73199e1d9b1682f445590c741ca52ec3ceb534c9cf0cc21fc25b39a8ea82aad3' or sys.exit('SHA-256 mismatch'); d=tempfile.TemporaryDirectory(); p=Path(d.name)/'cgpilot.pyz'; p.write_bytes(b); runpy.run_path(str(p),run_name='__main__'); d.cleanup()" codex
 ```
 
 **Claude Code**
 
 ```powershell
-python -I -c "import hashlib,sys,tempfile,runpy,urllib.request as u; from pathlib import Path; b=u.urlopen('https://github.com/viamindev/cgPilot/releases/download/v0.6.0/cgpilot.pyz',timeout=30).read(); hashlib.sha256(b).hexdigest()=='cbcad5f3740e9099d19d7d4a1c59d7c60f3564db264069521a26d426268484dc' or sys.exit('SHA-256 mismatch'); d=tempfile.TemporaryDirectory(); p=Path(d.name)/'cgpilot.pyz'; p.write_bytes(b); runpy.run_path(str(p),run_name='__main__'); d.cleanup()" claude
+python -I -c "import hashlib,sys,tempfile,runpy,urllib.request as u; from pathlib import Path; b=u.urlopen('https://github.com/viamindev/cgPilot/releases/download/v0.6.1/cgpilot.pyz',timeout=30).read(); hashlib.sha256(b).hexdigest()=='73199e1d9b1682f445590c741ca52ec3ceb534c9cf0cc21fc25b39a8ea82aad3' or sys.exit('SHA-256 mismatch'); d=tempfile.TemporaryDirectory(); p=Path(d.name)/'cgpilot.pyz'; p.write_bytes(b); runpy.run_path(str(p),run_name='__main__'); d.cleanup()" claude
 ```
 
 Начните новый сеанс. [Установка, обновления и подключение Blender](docs/install.md#windows)
@@ -172,7 +174,7 @@ codex plugin add cgpilot@cgpilot
 <details>
 <summary><strong>Claude Code</strong></summary>
 
-Выполните в Claude Code версии 2.1.275 или новее. Плагин включает все четыре роли.
+Выполните в Claude Code версии 2.1.354 или новее. Плагин включает все четыре роли.
 
 ```text
 /plugin install cgPilot --marketplace viamindev/cgPilot

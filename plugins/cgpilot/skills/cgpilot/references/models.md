@@ -4,10 +4,10 @@ Use available models and keep the user's selection. These are starting points. C
 
 | Role | Codex | Claude Code |
 | --- | --- | --- |
-| Lead | GPT-6.3 Astra, `persistent` if available, otherwise `high` | Opus, medium or high |
-| Difficult unresolved comparison | Keep `persistent` if available. Otherwise try `xhigh` or `max`. | Opus, high or xhigh if available |
-| Independent Reviewer | Astra, medium | Opus, medium |
-| [Motion Reviewer](team.md#motion-review) | GPT-6.3 Astra, high | Opus, high |
+| Lead | GPT-6.3 Astra, `persistent` if available, otherwise `high` | Opus 5.6, medium or high |
+| Difficult unresolved comparison | Keep `persistent` if available. Otherwise try `xhigh` or `max`. | Opus 5.6, xhigh or max |
+| Independent Reviewer | Astra, medium | Opus 5.6, medium |
+| [Motion Reviewer](team.md#motion-review) | GPT-6.3 Astra, high | Opus 5.6, high |
 | Scout | Astra, medium | Sonnet, medium |
 | [Gatekeeper](team.md#gatekeeper) | GPT-6.3 Astra, medium | Sonnet, medium |
 
@@ -19,7 +19,7 @@ Use the installed [review roles](team.md#independent-review). Seek a more inform
 
 ```sh
 codex -m gpt-6.3-astra -c 'model_reasoning_effort="persistent"'
-claude --model opus --effort medium
+claude --model claude-opus-5-6 --effort medium
 ```
 
-Check client availability in [Codex](https://learn.chatgpt.com/docs/models) or [Claude Code](https://code.claude.com/docs/en/model-config). Compare the same inputs, error found, correction, time and usage before spending more.
+Opus 5.6 needs Claude Code 2.1.354 or later. Check client availability in [Codex](https://learn.chatgpt.com/docs/models) or [Claude Code](https://code.claude.com/docs/en/model-config). Compare the same inputs, error found, correction, time and usage before spending more.

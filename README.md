@@ -32,11 +32,13 @@ The Lead edits the Blender scene. Scout researches assets and rights. Two review
 | Stage | Review material |
 | --- | --- |
 | Brief | Scope, references and assumptions |
-| Layout | Camera, proxies at scale, timing beats and a shot element list |
-| Models | Six fixed views and a wireframe per hero asset |
+| Layout | Camera, proxies at scale, timing beats, a shot element list and a rough lit frame beside the reference |
+| Models | Six fixed views and a wireframe per hero asset, the lit frame again, plus a crop per zone such as sky or ground |
 | Lookdev | Separate material and lighting checks in the final renderer |
 | Rig & animation | Pivots, travel limits, skin weights and contact through the full action |
 | Finish & final review | Matched render and comp frames, then playback at delivery speed |
+
+The whole frame, heroes, zones, light and materials need at least 7/10. Only the artist can accept less.
 
 Each group gets one audit at its last active step. Skip optional steps with a reason. Keep the evidence and reviewer decisions for each active build step.
 
@@ -67,10 +69,10 @@ Return a `FIX` to its cause. Supply missing views for `NEEDS EVIDENCE`. After tw
 
 | Role | Codex | Claude Code |
 | --- | --- | --- |
-| <sub>Lead</sub> | GPT-6.3 Astra<br><sub>persistent</sub> | Opus<br><sub>medium or high</sub> |
+| <sub>Lead</sub> | GPT-6.3 Astra<br><sub>persistent</sub> | Opus 5.6<br><sub>medium or high</sub> |
 | <sub>Scout</sub> | [Astra · medium](agents/cgpilot_scout.toml) | [Sonnet · medium](agents/cgpilot-scout.md) |
-| <sub>Reviewer</sub> | [Astra · medium](agents/cgpilot_reviewer.toml) | [Opus · medium](agents/cgpilot-reviewer.md) |
-| <sub>Motion Reviewer</sub> | [Astra · high](agents/cgpilot_motion_reviewer.toml) | [Opus · high](agents/cgpilot-motion-reviewer.md) |
+| <sub>Reviewer</sub> | [Astra · medium](agents/cgpilot_reviewer.toml) | [Opus 5.6 · medium](agents/cgpilot-reviewer.md) |
+| <sub>Motion Reviewer</sub> | [Astra · high](agents/cgpilot_motion_reviewer.toml) | [Opus 5.6 · high](agents/cgpilot-motion-reviewer.md) |
 | <sub>Gatekeeper</sub> | [Astra · medium](agents/cgpilot_gatekeeper.toml) | [Sonnet · medium](agents/cgpilot-gatekeeper.md) |
 
 [Role names and commands](docs/install.md#roles) · [Model choices and fallbacks](skills/cgpilot/references/models.md)
@@ -140,13 +142,13 @@ With Python 3.11+, copy one line for your client. Includes all four roles. No Gi
 **Codex**
 
 ```powershell
-python -I -c "import hashlib,sys,tempfile,runpy,urllib.request as u; from pathlib import Path; b=u.urlopen('https://github.com/viamindev/cgPilot/releases/download/v0.6.0/cgpilot.pyz',timeout=30).read(); hashlib.sha256(b).hexdigest()=='cbcad5f3740e9099d19d7d4a1c59d7c60f3564db264069521a26d426268484dc' or sys.exit('SHA-256 mismatch'); d=tempfile.TemporaryDirectory(); p=Path(d.name)/'cgpilot.pyz'; p.write_bytes(b); runpy.run_path(str(p),run_name='__main__'); d.cleanup()" codex
+python -I -c "import hashlib,sys,tempfile,runpy,urllib.request as u; from pathlib import Path; b=u.urlopen('https://github.com/viamindev/cgPilot/releases/download/v0.6.1/cgpilot.pyz',timeout=30).read(); hashlib.sha256(b).hexdigest()=='73199e1d9b1682f445590c741ca52ec3ceb534c9cf0cc21fc25b39a8ea82aad3' or sys.exit('SHA-256 mismatch'); d=tempfile.TemporaryDirectory(); p=Path(d.name)/'cgpilot.pyz'; p.write_bytes(b); runpy.run_path(str(p),run_name='__main__'); d.cleanup()" codex
 ```
 
 **Claude Code**
 
 ```powershell
-python -I -c "import hashlib,sys,tempfile,runpy,urllib.request as u; from pathlib import Path; b=u.urlopen('https://github.com/viamindev/cgPilot/releases/download/v0.6.0/cgpilot.pyz',timeout=30).read(); hashlib.sha256(b).hexdigest()=='cbcad5f3740e9099d19d7d4a1c59d7c60f3564db264069521a26d426268484dc' or sys.exit('SHA-256 mismatch'); d=tempfile.TemporaryDirectory(); p=Path(d.name)/'cgpilot.pyz'; p.write_bytes(b); runpy.run_path(str(p),run_name='__main__'); d.cleanup()" claude
+python -I -c "import hashlib,sys,tempfile,runpy,urllib.request as u; from pathlib import Path; b=u.urlopen('https://github.com/viamindev/cgPilot/releases/download/v0.6.1/cgpilot.pyz',timeout=30).read(); hashlib.sha256(b).hexdigest()=='73199e1d9b1682f445590c741ca52ec3ceb534c9cf0cc21fc25b39a8ea82aad3' or sys.exit('SHA-256 mismatch'); d=tempfile.TemporaryDirectory(); p=Path(d.name)/'cgpilot.pyz'; p.write_bytes(b); runpy.run_path(str(p),run_name='__main__'); d.cleanup()" claude
 ```
 
 Restart your session. [Setup, updates and Blender](docs/install.md#windows)
@@ -170,7 +172,7 @@ In a new session, type `$`, choose **cgpilot** and add your shot brief. The plug
 <details>
 <summary><strong>Claude Code</strong></summary>
 
-Run in Claude Code 2.1.275 or later. This includes all four roles.
+Run in Claude Code 2.1.354 or later. This includes all four roles.
 
 ```text
 /plugin install cgPilot --marketplace viamindev/cgPilot

@@ -84,6 +84,10 @@ class BlenderBatch(unittest.TestCase):
         self.assertIn("finally:", code)
         for restored in ("saved[\"engine\"]", "saved[\"pct\"]", "saved[\"path\"]", "saved[\"cam\"]", "saved_samples"):
             self.assertIn(restored, code)
+        # Blender 5 refuses PNG while the scene saves multilayer or video, and calls EEVEE by its old name.
+        self.assertLess(code.index('img.media_type = "IMAGE"'), code.index('img.file_format = "PNG"'))
+        self.assertIn("setattr(img, key, value)", code)
+        self.assertIn('else "BLENDER_EEVEE"', code)
 
     def test_cli_run_then_snap(self):
         env = dict(os.environ, BLENDER_PORT=str(self.addon.port))

@@ -15,7 +15,10 @@ Terms used across the skill, agents and docs. One definition each.
 | Audit packet | `audit.md`, the file facts, decisions and events `stage.py audit` collects for the Gatekeeper. |
 | Evidence plan | The file list `stage.py plan` writes for a round. Every listed file must exist before the gate can pass. |
 | Hero | A model that carries the shot. Heroes get six fixed angles and a wireframe at Models. |
-| Elements list | `elements.md` from Layout: every element the frame needs, marked hero, support or background. |
+| Look frame | `look_frame.png`: the shot in the final renderer with light, sky and materials, rough at Layout and graded at Finish. Judged beside the reference. |
+| Zone | A noticeable area outside the heroes, such as sky, ground or hills. Gets its own crop and scored decision. |
+| Quality floor | The 7/10 minimum for the whole frame, heroes, zones, light and materials. Only the artist can waive it. |
+| Elements list | `elements.md` from Layout: every element the frame needs, marked hero, support or zone. |
 | OpenEXR | Image format that can store multiple render passes in one file. |
 | HALF | A 16-bit floating-point channel in OpenEXR. |
 | Cryptomatte | Selection data with 32-bit identifiers. Store it as 32-bit float. Use ordinary mattes when the comp host cannot read it. |

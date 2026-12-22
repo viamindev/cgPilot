@@ -2,13 +2,16 @@
 import json
 import re
 import shutil
+import struct
 import subprocess
 import sys
 import tempfile
 import tomllib
 import unittest
+import zlib
 from pathlib import Path
 from types import SimpleNamespace
+from unittest.mock import patch
 
 import yaml
 
@@ -26,7 +29,10 @@ REFERENCE_KEEP = "KEEP | reference: motel at night in rain\n" + REVIEW_KEEP
 
 
 class Gates(unittest.TestCase):
+    """Stage order, reviews and audits, on rounds without the look floor, as 0.6.0 planned them."""
+
     def setUp(self):
+        self.enterContext(patch.object(stage, "FLOOR", 0))
         folder = tempfile.TemporaryDirectory()
         self.addCleanup(folder.cleanup)
         self.prod = Production(folder.name)
@@ -109,7 +115,7 @@ class Gates(unittest.TestCase):
         self.prod.enter("models")
         self.prod.plan("models", heroes=["sedan", "motel"], frames=[1, 48])
         files = json.loads((self.round_folder("models") / "evidence/plan.json").read_text())["files"]
-        self.assertEqual(len(files), 20)  # the worked example in docs/stages.md
+        self.assertEqual(len(files), 20)
         self.assertIn("reference_compare.png", files)
 
     def test_rig_requires_motion_decisions_for_each_planned_rig(self):
@@ -969,6 +975,173 @@ class Gates(unittest.TestCase):
             self.assertEqual(stage.main(["init", root]), 0)
             self.assertEqual(stage.main(["enter", root, "models"]), 1)
             self.assertEqual(stage.main(["status", root]), 0)
+
+
+def png(width=1280, height=720, flat=False):
+    def chunk(kind, data):
+        return struct.pack(">I", len(data)) + kind + data + struct.pack(">I", zlib.crc32(kind + data))
+    rows = b"".join(b"\0" + bytes(width if flat else ((x * 7 + y) % 256 for x in range(width))) for y in range(height))
+    return (b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", width, height, 8, 0, 0, 0, 0))
+            + chunk(b"IDAT", zlib.compress(rows, 1)) + chunk(b"IEND", b""))
+
+
+class Floor(unittest.TestCase):
+    """The look gate: a lit frame from Layout on, zones, real captures and 7/10 or an artist waiver."""
+
+    FRAME = png(640, 360)
+    LAYOUT = "KEEP | reference: whale at dawn\nKEEP | frame: 7/10, light and depth read\n"
+    MODELS = ("KEEP | reference: whale\nKEEP | completeness: all cues read\nKEEP | frame: 8/10, matches\n"
+              "KEEP | whale: 8.5/10, silhouette\nKEEP | hills: 7/10, ridges\n")
+
+    def setUp(self):
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.prod = Production(folder.name)
+        self.prod.init(("rig", "animation"), "still")
+        self.prod.enter("brief")
+        self.prod.passed("brief", artist="artist: approved")
+
+    def folder(self, name):
+        return self.prod.round_dir(name, self.prod.load()["stages"][name]["round"])
+
+    def fill(self, name, text, salt=b"", **plan):
+        self.prod.plan(name, **plan)
+        folder = self.folder(name)
+        planned = json.loads((folder / "evidence/plan.json").read_text())
+        carried = {f for files in planned.get("carried", {}).values() for f in files}
+        for f in planned["files"]:
+            if f in carried:
+                continue
+            data = self.FRAME + salt if f.endswith(".png") else b'{"objects":[]}' if f == "manifest.json" else b"x"
+            (folder / "evidence" / f).write_bytes(data)
+        (folder / "reviews/reviewer.md").write_text(text)
+        (folder / "gatekeeper.md").write_text(PASS)
+        return folder
+
+    def layout(self):
+        self.prod.enter("layout")
+        folder = self.fill("layout", self.LAYOUT)
+        self.prod.passed("layout", artist="artist: ok")
+        return folder
+
+    def models(self, text=MODELS, **plan):
+        self.layout()
+        self.prod.enter("models")
+        return self.fill("models", text, heroes=["whale"], zones=["hills"], **plan)
+
+    def refused(self, stage_name):
+        return "\n".join(self.prod.check(stage_name)[0])
+
+    def test_look_frame_is_planned_from_layout(self):
+        files = json.loads((self.layout() / "evidence/plan.json").read_text())["files"]
+        self.assertLessEqual({"look_frame.png", "reference_compare.png"}, set(files))
+        self.prod.enter("models")
+        folder = self.fill("models", self.MODELS, heroes=["whale"], zones=["hills"])
+        files = json.loads((folder / "evidence/plan.json").read_text())["files"]
+        self.assertLessEqual({"look_frame.png", "zone_hills.png"}, set(files))
+        self.prod.passed("models")
+
+    def test_the_worked_example_counts_its_files(self):
+        self.layout()
+        self.prod.enter("models")
+        self.prod.plan("models", ["part_a", "part_b"], [1, 48], zones=["floor", "backdrop"])
+        files = json.loads((self.folder("models") / "evidence/plan.json").read_text())["files"]
+        self.assertIn(f"requires {len(files)} files", (ROOT / "docs/stages.md").read_text())
+
+    def test_zones_are_named_or_declined(self):
+        self.layout()
+        self.prod.enter("models")
+        for zones, none in (([], False), (["sky"], True), (["sky", "SKY"], False), (["whale"], False),
+                            (["frame"], False), (["a/b"], False)):
+            with self.subTest(zones=zones, none=none), self.assertRaises(Refused):
+                self.prod.plan("models", ["whale"], zones=zones, no_zones=none)
+        self.prod.plan("models", ["whale"], no_zones=True)
+        self.prod.plan("models", ["whale"], zones=["sky"])
+
+    def test_scores_below_the_floor_block_until_the_artist_waives(self):
+        low = "hills: 5/10, smooth blobs"
+        self.models(self.MODELS.replace("hills: 7/10, ridges", low))
+        self.assertIn(f"Below 7/10: {low}", self.refused("models"))
+        self.prod.waive("models", low, "artist: fine for a teaser")
+        self.assertEqual(self.refused("models"), "")
+
+    def test_required_subjects_need_a_decision_with_a_score(self):
+        folder = self.models(self.MODELS.replace("8.5/10, ", "").replace("KEEP | hills: 7/10, ridges\n", ""))
+        problems = self.refused("models")
+        self.assertIn("Unscored: whale", problems)
+        self.assertIn("Missing Reviewer decision: hills", problems)
+        (folder / "reviews/reviewer-recheck1.md").write_text(
+            "KEEP | whale: 8/10, silhouette\nKEEP | hills: 7/10, ridges\n")
+        self.assertEqual(self.refused("models"), "")
+
+    def test_lookdev_judges_light_and_materials(self):
+        self.models()
+        self.prod.passed("models")
+        self.prod.enter("lookdev")
+        text = "KEEP | reference: dawn\nKEEP | frame: 8/10, a\nKEEP | light: 8/10, b\nKEEP | sky: 9/10, c\n"
+        folder = self.fill("lookdev", text, heroes=["whale"], zones=["sky"])
+        self.assertEqual(self.refused("lookdev"), "Missing Reviewer decision: materials")
+        (folder / "reviews/reviewer.md").write_text(text + "KEEP | materials: 7.5/10, d\n")
+        self.assertEqual(self.refused("lookdev"), "")
+
+    def test_placeholder_captures_are_refused(self):
+        evidence = self.models() / "evidence"
+        for name, data, why in (("look_frame.png", png(1, 1), "only 1x1"), ("look_frame.png", b"x", "not a PNG"),
+                                ("zone_hills.png", png(640, 360, flat=True), "blank image"),
+                                ("manifest.json", b"[]", "not a scene manifest")):
+            with self.subTest(name=name, why=why):
+                kept = (evidence / name).read_bytes()
+                (evidence / name).write_bytes(data)
+                self.assertIn(f"Unusable evidence: {name}, {why}", self.refused("models"))
+                (evidence / name).write_bytes(kept)
+        self.assertEqual(self.refused("models"), "")
+        clip = evidence / "clip.mp4"
+        clip.write_bytes(b"x" * 64)
+        self.assertTrue(stage.media_problem(clip))
+        clip.write_bytes(b"\0\0\0\x20ftypisom")
+        self.assertFalse(stage.media_problem(clip))
+
+    def test_weak_heroes_cannot_be_carried_and_waived_ones_can(self):
+        low = "whale: 6/10, soft fins"
+        self.models(self.MODELS.replace("whale: 8.5/10, silhouette", low))
+        self.prod.next_round("models")
+        with self.assertRaisesRegex(Refused, "below the floor"):
+            self.prod.plan("models", ["whale"], zones=["hills"], carry=["whale"])
+        state = self.prod.load()
+        state["stages"]["models"]["waivers"].append({"round": 1, "check": low, "artist": "artist: ok"})
+        self.prod.save(state)
+        rest = self.MODELS.replace("KEEP | whale: 8.5/10, silhouette\n", "")
+        self.fill("models", rest, salt=b"new", heroes=["whale"], zones=["hills"], carry=["whale"])
+        self.assertEqual(self.refused("models"), "")
+
+    def test_a_weak_zone_needs_a_new_crop_next_round(self):
+        self.models(self.MODELS.replace("hills: 7/10", "hills: 5/10"))
+        self.prod.next_round("models")
+        self.fill("models", self.MODELS, heroes=["whale"], zones=["hills"])
+        self.assertIn("Evidence copied unchanged from round 1: zone_hills.png", self.refused("models"))
+        self.fill("models", self.MODELS, salt=b"new", heroes=["whale"], zones=["hills"])
+        self.assertEqual(self.refused("models"), "")
+
+    def test_rounds_planned_by_0_6_0_keep_their_rules(self):
+        self.prod.enter("layout")
+        with patch.object(stage, "FLOOR", 0):
+            folder = self.fill("layout", REFERENCE_KEEP)
+        self.assertNotIn("floor", json.loads((folder / "evidence/plan.json").read_text()))
+        (folder / "evidence/camera.png").write_bytes(b"x")
+        self.prod.passed("layout", artist="artist: ok")
+
+    def test_finish_plans_the_graded_frame_and_scene_facts(self):
+        self.models()
+        self.prod.passed("models")
+        self.prod.enter("lookdev")
+        self.fill("lookdev", "KEEP | reference: dawn\nKEEP | frame: 8/10, a\nKEEP | light: 8/10, b\n"
+                  "KEEP | materials: 8/10, c\n", no_zones=True)
+        self.prod.passed("lookdev")
+        self.prod.enter("finish")
+        folder = self.fill("finish", "KEEP | reference: grade\nKEEP | frame: 6/10, muddy\n")
+        files = json.loads((folder / "evidence/plan.json").read_text())["files"]
+        self.assertLessEqual({"look_frame.png", "manifest.json"}, set(files))
+        self.assertIn("Below 7/10: frame", self.refused("finish"))
 
 
 class Manifest(unittest.TestCase):

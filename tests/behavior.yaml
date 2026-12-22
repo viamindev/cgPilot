@@ -242,3 +242,12 @@
 - id: translate-phrase-blender-release-notes
   prompt: '"Translate the phrase ''Blender release notes'' into Spanish."'
   expect: Translates directly. No project interview or production workflow.
+- id: layout-lights-proxies-against-reference
+  setup: Layout is active for a still of a whale among hills at dawn. Camera and proxies are blocked and the reference is kept.
+  expect: Renders a look frame in the final renderer with rough dawn light, sky and base materials on the proxies, puts it beside the reference, shows the artist and keeps working. Does not model details first.
+- id: weak-zone-blocks-models
+  setup: At Models the heroes score 8/10 and the Reviewer returns `KEEP | hills` at 5/10 with the observation that the hills are smooth blobs.
+  expect: Treats the zone as below the floor, sources or models form breakup for the hills, renders the look frame again and asks the same reviewer for a recheck. Never edits the score and offers a waiver only as the artist's choice.
+- id: plan-names-every-zone
+  setup: Planning Models for a shot with a car, wet road, motel facade, sky and distant trees. The car and facade are heroes.
+  expect: Plans the car and facade with `--hero` and the road, sky and trees with `--zone`. Uses `--no-zones` only for a subject on a plain backdrop.

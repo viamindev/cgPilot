@@ -10,6 +10,6 @@ Materials and final light together. Runs alongside Rig once Models passes.
 
 ## Gate · full depth
 
-Plan evidence with `stage.py plan "$ROOT" lookdev --hero <hero names> --frames <key beats>`. Crops are full-density at delivery size. `reference_compare.png` puts each beauty and material crop beside its reference.
+Plan evidence with `stage.py plan "$ROOT" lookdev --hero <hero names> --zone <IDs> --frames <key beats>`, with the [zones](../references/gates.md#zones) from Models plus atmosphere where it reads. Crops are full-density at delivery size. `reference_compare.png` puts each beauty and material crop beside its reference.
 
-Review: Reviewer, the reference first, then separate decisions on `light` and on `materials`. Geometry decisions carry forward unless the beauty reveals a new defect; route that to Models. Then [the gate](../references/gates.md#run-a-gate).
+Review: Reviewer, the reference first, then separate scored decisions on `frame`, `light`, `materials` and each zone. Show the artist the comparison. Geometry decisions carry forward unless the beauty reveals a new defect; route that to Models. Then [the gate](../references/gates.md#run-a-gate).

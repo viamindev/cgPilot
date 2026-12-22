@@ -2,7 +2,7 @@
 name: cgpilot-motion-reviewer
 description: "Review rigs, poses and motion of anything that bends, turns or moves against real reference: people, animals, vehicles and machines. Judges the reference first, then joints and pivots, weights, contact, clearance and timing."
 tools: Read, WebSearch, WebFetch
-model: opus
+model: claude-opus-5-6
 effort: high
 ---
 

@@ -11,6 +11,6 @@ Render, comp, edit and sound. Starts after Lookdev and Animation pass or are ski
 
 ## Review
 
-Plan evidence with `stage.py plan "$ROOT" finish`: `reference.md`, `delivery_check.md` and matched frames. When anything moves, `matched_frames.png` includes consecutive crops. `delivery_check.md` holds the FILE PRESENT, METADATA VERIFIED and DECODE VERIFIED results from [shared review](../references/review.md#one-version-per-shared-review).
+Plan evidence with `stage.py plan "$ROOT" finish`: `reference.md`, `delivery_check.md`, `manifest.json` from the rendered scene, the final graded `look_frame.png` and matched frames. When anything moves, `matched_frames.png` includes consecutive crops. `delivery_check.md` holds the FILE PRESENT, METADATA VERIFIED and DECODE VERIFIED results from [shared review](../references/review.md#one-version-per-shared-review).
 
-Review: Reviewer, the reference first, then matched frames for noise, edges, color against the grade target and sync. Then [check and advance](../references/gates.md#run-a-gate).
+Review: Reviewer, the reference first, then matched frames for noise, edges, color against the grade target and sync, with a scored `frame` decision on the graded frame. Then [check and advance](../references/gates.md#run-a-gate).
