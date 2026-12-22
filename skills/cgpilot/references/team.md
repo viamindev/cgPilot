@@ -32,7 +32,7 @@ After the blind Animation first look, send the matching focus and technical evid
 
 ## Gatekeeper
 
-Use Codex `cgpilot_gatekeeper` or Claude Code `cgpilot-gatekeeper` only at [audits](gates.md#run-a-gate) marked by `status`. Include the whole group and, at Final, the project record with asset rights. It audits evidence, decision lines and stage order, never artistic quality. Save its reply verbatim as `gatekeeper.md`. On BLOCK, close the listed gaps and audit again with the same role.
+Use Codex `cgpilot_gatekeeper` or Claude Code `cgpilot-gatekeeper` only at [audits](gates.md#run-a-gate) marked by `status`. Supply [`audit.md`](gates.md#run-a-gate) first. Include the whole group and, at Final, the project record with asset rights. It audits evidence, decision lines and stage order, never artistic quality. Save its reply verbatim as `gatekeeper.md`. On BLOCK, close the listed gaps and audit again with the same role.
 
 ## Missing reviewers
 

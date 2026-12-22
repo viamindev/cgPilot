@@ -78,8 +78,11 @@ class Checks(unittest.TestCase):
         self.assertEqual(preflight.maps({"a": (2048, 512), "b": (2048, 1024)},
                                         {"a": (1024, 1024), "b": (1024, 1024), "c": (1, 1)}),
                          ["a", "c"])
-        self.assertEqual(preflight.channels({"R": "HALF", "Z": "FLOAT"}, ["R", "V"]),
-                         {"Z": "FLOAT", "V": "missing"})
+        self.assertEqual(preflight.channels({"R": "FLOAT", "G": "HALF", "Z": "FLOAT", "ViewLayer.Depth.Z": "FLOAT",
+                                             "ViewLayer.Vector.X": "HALF", "ViewLayer.Denoising Normal.X": "FLOAT",
+                                             "Composition.R": "FLOAT", "ViewLayer.CryptoObject00.r": "FLOAT",
+                                             "ViewLayer.CryptoObject01.r": "HALF"}, ["R", "V"]),
+                         {"R": "FLOAT", "Composition.R": "FLOAT", "ViewLayer.CryptoObject01.r": "HALF", "V": "missing"})
 
     def test_selected_triangle_contacts_include_coplanar_and_edge_cases(self):
         from preflight import overlaps

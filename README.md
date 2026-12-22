@@ -20,7 +20,7 @@ The Lead edits the Blender scene. Scout researches assets and rights. Two review
 
 [**Full decision tree**](docs/images/flow-en.svg) · [Review criteria](docs/stages.md) · [Decision paths](#decision-paths)
 
-**Direction** covers Brief and Layout. **Visual** covers Models and Lookdev. **Motion** covers Rig and Animation. **Delivery** covers Finish and Final review. Approve the brief and camera together at Layout, then the finished piece at Final.
+**Direction** covers Brief and Layout. **Visual** covers Models and Lookdev. **Motion** covers Rig and Animation. **Delivery** covers Finish and Final review. Approve the brief and camera together at Layout, light and animation before the full render, then the finished piece at Final.
 
 **What changes after a revision?** Reopening Lookdev for a shader fix invalidates completed Finish and Final review. Rig and Animation stay approved. Reopening Models affects both branches.
 
@@ -140,13 +140,13 @@ With Python 3.11+, copy one line for your client. Includes all four roles. No Gi
 **Codex**
 
 ```powershell
-python -I -c "import hashlib,sys,tempfile,runpy,urllib.request as u; from pathlib import Path; b=u.urlopen('https://github.com/viamindev/cgPilot/releases/download/v0.5.2/cgpilot.pyz',timeout=30).read(); hashlib.sha256(b).hexdigest()=='f86c19f3d46e7b985f0fd63b218a4f1fac74b8483926d11c57c318c33f9bc15b' or sys.exit('SHA-256 mismatch'); d=tempfile.TemporaryDirectory(); p=Path(d.name)/'cgpilot.pyz'; p.write_bytes(b); runpy.run_path(str(p),run_name='__main__'); d.cleanup()" codex
+python -I -c "import hashlib,sys,tempfile,runpy,urllib.request as u; from pathlib import Path; b=u.urlopen('https://github.com/viamindev/cgPilot/releases/download/v0.6.0/cgpilot.pyz',timeout=30).read(); hashlib.sha256(b).hexdigest()=='cbcad5f3740e9099d19d7d4a1c59d7c60f3564db264069521a26d426268484dc' or sys.exit('SHA-256 mismatch'); d=tempfile.TemporaryDirectory(); p=Path(d.name)/'cgpilot.pyz'; p.write_bytes(b); runpy.run_path(str(p),run_name='__main__'); d.cleanup()" codex
 ```
 
 **Claude Code**
 
 ```powershell
-python -I -c "import hashlib,sys,tempfile,runpy,urllib.request as u; from pathlib import Path; b=u.urlopen('https://github.com/viamindev/cgPilot/releases/download/v0.5.2/cgpilot.pyz',timeout=30).read(); hashlib.sha256(b).hexdigest()=='f86c19f3d46e7b985f0fd63b218a4f1fac74b8483926d11c57c318c33f9bc15b' or sys.exit('SHA-256 mismatch'); d=tempfile.TemporaryDirectory(); p=Path(d.name)/'cgpilot.pyz'; p.write_bytes(b); runpy.run_path(str(p),run_name='__main__'); d.cleanup()" claude
+python -I -c "import hashlib,sys,tempfile,runpy,urllib.request as u; from pathlib import Path; b=u.urlopen('https://github.com/viamindev/cgPilot/releases/download/v0.6.0/cgpilot.pyz',timeout=30).read(); hashlib.sha256(b).hexdigest()=='cbcad5f3740e9099d19d7d4a1c59d7c60f3564db264069521a26d426268484dc' or sys.exit('SHA-256 mismatch'); d=tempfile.TemporaryDirectory(); p=Path(d.name)/'cgpilot.pyz'; p.write_bytes(b); runpy.run_path(str(p),run_name='__main__'); d.cleanup()" claude
 ```
 
 Restart your session. [Setup, updates and Blender](docs/install.md#windows)

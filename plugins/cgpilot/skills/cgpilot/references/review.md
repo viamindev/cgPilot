@@ -51,6 +51,6 @@ with project.review(scope="shots") as batch:
 Match scene version, contents, camera, frame and size to the report. Check pose, orientation, legibility, duration and decoding before publication. Report separately.
 
 - **FILE PRESENT** — batch confirmed expected nonempty files.
-- **METADATA VERIFIED** — dimensions, FPS, frame count and tracks match.
+- **METADATA VERIFIED** — dimensions, FPS, frame count, tracks and color tags match.
 - **DECODE VERIFIED** — every expected frame decoded cleanly.
 - **PLAYBACK REVIEWED** — specify interval watched or heard.

@@ -15,13 +15,17 @@ On limited hardware use one job, instance repeated geometry, reduce distant deta
 
 Before queueing, [test](craft.md#compositing-and-editing) the [comp handoff](layout.md#render-and-compositing-handoff) from render through export. Start with beauty. Add only needed controls.
 
-Write one multilayer OpenEXR per frame with lossless ZIP compression. Store every channel as 16-bit float (HALF), including depth and motion vectors. Keep color scene-linear, data ungraded, native channel names and metadata intact.
+Write one multilayer OpenEXR per frame with lossless ZIP compression. Store light and color as 16-bit float (HALF). Keep depth, position, motion vectors and Cryptomatte at the renderer's native precision. Blender writes them as 32-bit float even when the file is set to half. Keep color scene-linear, data ungraded, native channel names and metadata intact.
 
-- Selection — Use named object or material mattes or stable unique colors representable in HALF. Test edges, transparency and persistence. Exclude Cryptomatte because its IDs require 32-bit precision. Omit light groups by default.
+- Selection — Use Cryptomatte in 32-bit float when the comp host reads it. Otherwise use named object or material mattes or stable unique colors. Test edges, transparency and persistence. Omit light groups by default.
 - Post blur — Sharp beauty, vectors and depth. Check units, direction, moving camera, occlusions and shutter. Avoid double blur.
 - Add depth for depth effects and emission for glow as needed.
 
-Run [preflight.channels](../scripts/preflight.py) on measured header types and planned names. Check expected frame paths with `missing_files` before decoding. Check range and precision in comp, especially distant depth and fast motion. Resolve overflow, banding or forced full precision before queueing. Verify alpha, dimensions, aspect, numbering, FPS and handles.
+Run [preflight.channels](../scripts/preflight.py) on measured header types and planned names. Check expected frame paths with `missing_files` before decoding. Check range and precision in comp, especially distant depth and fast motion. Resolve overflow, banding or an unreadable channel before queueing. Verify alpha, dimensions, aspect, numbering, FPS and handles.
+
+## Color
+
+Agree the delivery color space, then fix the view transform, look and exposure before judging light. Record them in the [project record](../assets/PROJECT.md#sequence-and-working-paths). Scene-linear EXR leaves the view transform out, so apply the recorded one once in comp and match it to the approved beauty on the test frame. Tag the delivery with its primaries, transfer, matrix and range.
 
 ## Check each shot
 

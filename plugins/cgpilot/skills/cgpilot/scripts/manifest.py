@@ -8,6 +8,23 @@ Reads evaluated geometry counts, materials, modifiers, rigs and animation. Chang
 """
 
 
+def render_visible(scene):
+    """Names of objects that reach the render, through object, collection and view layer switches."""
+    names = set()
+
+    def visit(layer):
+        if layer.exclude or layer.collection.hide_render:
+            return
+        names.update(o.name for o in layer.collection.objects if not o.hide_render)
+        for child in layer.children:
+            visit(child)
+
+    for view in scene.view_layers:
+        if view.use:
+            visit(view.layer_collection)
+    return names
+
+
 def _materials(obj):
     names = []
     for slot in getattr(obj, "material_slots", ()):
@@ -41,11 +58,12 @@ def _animation(obj):
 
 def scene_manifest(scene, depsgraph=None):
     objects = []
+    visible = render_visible(scene)
     for obj in scene.objects:
         item = {
             "name": obj.name,
             "type": obj.type,
-            "visible_render": not obj.hide_render,
+            "visible_render": obj.name in visible,
             "collection": [c.name for c in obj.users_collection],
             "dimensions_m": [round(v, 4) for v in obj.dimensions],
             "materials": _materials(obj),
@@ -53,6 +71,8 @@ def scene_manifest(scene, depsgraph=None):
             "parent": obj.parent.name if obj.parent else None,
             "action": _animation(obj),
         }
+        if getattr(obj, "instance_type", None) == "COLLECTION" and obj.instance_collection:
+            item["instances"] = obj.instance_collection.name
         counts = _mesh_counts(obj, depsgraph)
         if counts:
             item["mesh"] = counts
@@ -71,6 +91,10 @@ def scene_manifest(scene, depsgraph=None):
         "resolution": [render.resolution_x, render.resolution_y, render.resolution_percentage],
         "fps": round(render.fps / render.fps_base, 3),
         "frames": [scene.frame_start, scene.frame_end],
+        "display": scene.display_settings.display_device,
         "view_transform": scene.view_settings.view_transform,
+        "look": scene.view_settings.look,
+        "exposure": round(scene.view_settings.exposure, 3),
+        "gamma": round(scene.view_settings.gamma, 3),
         "objects": objects,
     }

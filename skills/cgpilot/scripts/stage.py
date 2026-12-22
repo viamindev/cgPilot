@@ -6,7 +6,11 @@ import argparse
 import hashlib
 import json
 import re
+import shutil
+import struct
+import subprocess
 import sys
+from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -27,6 +31,7 @@ GROUPS = {"Direction": ("brief", "layout"), "Visual": ("models", "lookdev"),
           "Motion": ("rig", "animation"), "Delivery": ("finish", "final")}
 NO_REVIEW = {"brief"}
 MAX_ROUNDS = 2
+MAX_RECHECKS = 3
 DOCS = Path(__file__).resolve().parents[1] / "stages"
 SKILL_FILE = Path(__file__).resolve().parents[1] / "SKILL.md"
 DECISION = re.compile(r"^\s*[-*]?\s*(KEEP|FIX|MINOR|NEEDS[ _]EVIDENCE)\s*\|\s*(.+?)\s*$", re.M)
@@ -107,6 +112,61 @@ def compatible(started, current):
     except (AttributeError, ValueError):
         return False
     return a == b if a[0] == 0 else a[0] == b[0]
+
+
+def hero_files(stage, hero):
+    """Evidence that belongs to one hero, without the frame sheets of its videos."""
+    if stage == "models":
+        return [f"{hero}_{v}.png" for v in VIEWS] + [f"{hero}_wire.png"]
+    if stage == "lookdev":
+        return [f"{hero}_beauty.png", f"{hero}_crop.png"]
+    if stage == "rig":
+        return [f"{hero}_rom.mp4", f"{hero}_extremes.png", f"{hero}_weights.png"]
+    return []
+
+
+def with_sheets(files):
+    return files + [f[:-4] + "_sheet.png" for f in files if f.endswith(".mp4")]
+
+
+def subject_of(check):
+    return check.partition(":")[0].strip().lower()
+
+
+def png_size(path):
+    with path.open("rb") as stream:
+        head = stream.read(24)
+    return struct.unpack(">II", head[16:24]) if head[:8] == b"\x89PNG\r\n\x1a\n" and len(head) == 24 else None
+
+
+def manifest_summary(path):
+    """The facts an audit needs from a manifest that can hold thousands of objects."""
+    try:
+        data = json.loads(path.read_text(encoding="utf-8-sig"))
+        objects = data["objects"]
+        types = Counter(o.get("type", "?") for o in objects)
+        materials = sorted({m for o in objects for m in o.get("materials", ())})
+        moving = sorted(o["name"] for o in objects if o.get("action"))
+        hidden = sum(o.get("visible_render") is False for o in objects)
+        largest = sorted((o for o in objects if o.get("mesh") and o.get("visible_render") is not False), reverse=True,
+                         key=lambda o: o["mesh"].get("evaluated_faces", o["mesh"].get("faces", 0)))[:12]
+    except (OSError, ValueError, TypeError, KeyError, AttributeError) as exc:
+        return [f"manifest.json unreadable: {exc}"]
+
+    def some(names, limit=20):
+        return ", ".join(names[:limit]) + (f" and {len(names) - limit} more" if len(names) > limit else "") or "none"
+
+    return [
+        f"scene: camera {data.get('camera')}, engine {data.get('engine')}, resolution {data.get('resolution')}, "
+        f"fps {data.get('fps')}, frames {data.get('frames')}",
+        "color: " + ", ".join(f"{k} {data[k]}" for k in ("display", "view_transform", "look", "exposure", "gamma")
+                               if k in data),
+        f"objects: {len(objects)} ({', '.join(f'{n} {t}' for t, n in types.most_common())}), {hidden} hidden in render",
+        "largest rendered meshes: " + some([f"{o['name']} {o['mesh'].get('evaluated_faces', o['mesh'].get('faces', 0))}"
+                                   for o in largest]),
+        f"materials ({len(materials)}): " + some(materials),
+        f"objects with actions ({len(moving)}): " + some(moving),
+    ]
 
 
 def grouped(state):
@@ -326,7 +386,7 @@ class Production:
         return problems
 
     def plan(self, stage, heroes=(), frames=(), motion=False, *, no_heroes=False,
-             self_contact=False, dynamics=False):
+             self_contact=False, dynamics=False, carry=()):
         state = self.load()
         info = self._active(state, stage)
         heroes = list(heroes)
@@ -336,22 +396,18 @@ class Production:
             raise Refused("--no-heroes is for Models only.")
         if stage == "models":
             validate_inventory(heroes, no_heroes)
+        if stage == "rig" and not heroes:
+            raise Refused("Rig requires --hero with every rigged name. Skip Rig when nothing deforms or articulates.")
         files = ["reference.md"] if stage in REFERENCE_STAGES else []
         cam = [f"camera_f{int(f):04d}.png" for f in frames] or ["camera.png"]
         if stage == "layout":
             files += cam + ["elements.md"] + (["playblast_camera.mp4"] if motion else [])
         elif stage == "models":
             files += cam + ["manifest.json", "elements.md"]
-            for h in heroes:
-                files += [f"{h}_{v}.png" for v in VIEWS] + [f"{h}_wire.png"]
         elif stage == "lookdev":
             files += [c.replace(".png", "_beauty.png") for c in cam] + ["manifest.json"]
-            for h in heroes:
-                files += [f"{h}_beauty.png", f"{h}_crop.png"]
         elif stage == "rig":
             files += ["manifest.json"]
-            for h in heroes:
-                files += [f"{h}_rom.mp4", f"{h}_extremes.png", f"{h}_weights.png"]
         elif stage == "animation":
             files += ["playblast_camera.mp4", "playblast_alt.mp4", "worst_frames.png"]
             meshes, articulated = self._motion_inventory(state)
@@ -363,7 +419,9 @@ class Production:
             files += ["delivery_check.md", "matched_frames.png"]
         elif stage == "final":
             files += ["delivery_check.md", "playback.md"]
-        files += [f[:-4] + "_sheet.png" for f in files if f.endswith(".mp4")]
+        for h in heroes:
+            files += hero_files(stage, h)
+        files = with_sheets(files)
         if stage in COMPARED:
             files.append("reference_compare.png")
         folder = self.round_dir(stage, info["round"]) / "evidence"
@@ -371,24 +429,248 @@ class Production:
         plan = {"stage": stage, "heroes": heroes, "files": files}
         if no_heroes:
             plan["no_heroes"] = True
+        copied = self._carry_forward(state, stage, heroes, carry, folder) if carry else []
+        if copied:
+            plan["carried"] = {name.lower(): files for name, files in copied}
+        done = {name for _, names in copied for name in names}
         (folder / "plan.json").write_text(json.dumps(plan, indent=2) + "\n", encoding="utf-8")
         self.log(state, stage, "plan", round=info["round"], files=len(files))
         self.save(state)
-        return "Capture into {}:\n{}".format(folder, "\n".join("  " + f for f in files))
+        note = f"\nCarried from round {info['round'] - 1}: " + ", ".join(n for n, _ in copied) if copied else ""
+        return "Capture into {}:\n{}".format(folder, "\n".join("  " + f for f in files if f not in done)) + note
+
+    def _carry_forward(self, state, stage, heroes, carry, folder):
+        """Copy evidence of unchanged subjects the previous round cleared, so only changed work is captured."""
+        info = state["stages"][stage]
+        if not grouped(state):
+            raise Refused("Run upgrade before using --carry.")
+        old = self.round_dir(stage, info["round"] - 1)
+        if not (old / "evidence" / "plan.json").is_file():
+            raise Refused("--carry needs a planned previous round.")
+        allowed = {"reference": "reference"} if stage in REFERENCE_STAGES else {}
+        if stage in ("models", "rig"):
+            allowed.update({h.lower(): h for h in heroes})
+        if stage == "rig" and info.get("changed") and info["round"] - 1 == info.get("base"):
+            allowed = {"reference": "reference"}  # a reopened Models step may have changed the topology
+        if stage == "models":
+            for name in self._reopened_heroes(state, info, heroes):
+                allowed.pop(name, None)
+        prior = self.decisions(stage, info["round"] - 1)
+        copied = []
+        for name in dict.fromkeys(n.lower() for n in carry):
+            if name not in allowed:
+                raise Refused(f"Cannot carry {name}. Carry reference, or a planned hero at Models and Rig "
+                              "that did not cause a reopen.")
+            verdicts = [v for v, check, _ in prior if subject_of(check) == name]
+            if not verdicts or set(verdicts) != {"KEEP"}:
+                raise Refused(f"Cannot carry {name}. Round {info['round'] - 1} must hold only KEEP decisions on it.")
+            names = ["reference.md"] if name == "reference" else with_sheets(hero_files(stage, allowed[name]))
+            for f in names:
+                source, target = old / "evidence" / f, folder / f
+                if not source.is_file():
+                    raise Refused(f"Cannot carry {name}. Round {info['round'] - 1} lacks {f}.")
+                if target.is_file() and target.read_bytes() != source.read_bytes():
+                    raise Refused(f"Cannot carry {name}. {f} already changed in this round. Review it instead.")
+            copied.append((name, names))
+        for _, names in copied:
+            for f in names:
+                shutil.copy2(old / "evidence" / f, folder / f)
+        return copied
+
+    def _reopened_heroes(self, state, info, heroes):
+        """Heroes a reopened Models step must review again: those its reasons name, or all when none is named."""
+        if not info.get("changed") or info["round"] - 1 != info.get("base"):
+            return set()
+        reasons = []
+        for event in state["history"]:
+            if event["stage"] == "models" and event["event"] == "passed":
+                reasons = []
+            elif event["stage"] == "models" and event["event"] == "reopen":
+                reasons.append(event["reason"])
+        if not reasons:
+            return set()  # an earlier stage reopened, the models themselves drew no finding
+        names = {h.lower() for h in heroes}
+        text = "\n".join(reasons)
+        return {n for n in names if re.search(rf"(?<![\w-]){re.escape(n)}(?![\w-])", text, re.I)} or names
+
+    def _carried(self, stage, number):
+        path = self.round_dir(stage, number) / "evidence" / "plan.json"
+        return json.loads(path.read_text(encoding="utf-8-sig")).get("carried", {}) if path.is_file() else {}
+
+    def decisions(self, stage, number):
+        """Decisions of a round, starting with those carried from the round before it."""
+        carried = self._carried(stage, number)
+        kept = []
+        if carried and number > 1:
+            for verdict, check, report in self.decisions(stage, number - 1):
+                if subject_of(check) in carried:
+                    kept.append((verdict, check, report.partition("-recheck")[0].removesuffix(".md") + ".md"))
+        return settle_rechecks(kept + self.raw_reports(self.round_dir(stage, number)))
+
+    def _stale_carries(self, stage, number):
+        """A carry holds only while its evidence and the earlier KEEP decisions stand."""
+        problems = []
+        now_dir, old_dir = (self.round_dir(stage, n) / "evidence" for n in (number, number - 1))
+        carried = self._carried(stage, number)
+        prior = self.decisions(stage, number - 1) if carried else []
+        for name, files in carried.items():
+            verdicts = {v for v, check, _ in prior if subject_of(check) == name}
+            same = all((now_dir / f).is_file() and (old_dir / f).is_file()
+                       and (now_dir / f).read_bytes() == (old_dir / f).read_bytes() for f in files)
+            if verdicts != {"KEEP"} or not same:
+                problems.append(f"Carried {name} changed. Plan again without carrying it and review it.")
+        return problems
+
+    def sheets(self, stage):
+        """Tile each Models hero's six angles into one image. The full-size views stay as evidence."""
+        info = self._active(self.load(), stage)
+        folder = self.round_dir(stage, info["round"]) / "evidence"
+        if stage != "models" or not (folder / "plan.json").is_file():
+            raise Refused("sheets needs a Models evidence plan.")
+        if not shutil.which("ffmpeg"):
+            raise Refused("sheets needs ffmpeg on PATH. Send the single views instead.")
+        plan = json.loads((folder / "plan.json").read_text(encoding="utf-8-sig"))
+        written = []
+        for hero in plan["heroes"]:
+            if hero.lower() in plan.get("carried", {}):
+                continue
+            views = [folder / f"{hero}_{v}.png" for v in VIEWS]
+            missing = [p.name for p in views if not p.is_file()]
+            if missing:
+                raise Refused(f"Capture {', '.join(missing)} first.")
+            out = folder / f"{hero}_sheet.png"
+            cell = "scale=840:840:force_original_aspect_ratio=decrease,pad=840:ih:(ow-iw)/2:0,setsar=1,format=rgb24"
+            graph = ";".join(f"[{i}:v]{cell}[v{i}]" for i in range(len(views)))
+            tiles = "".join(f"[v{i}]" for i in range(len(views)))
+            # Views of one hero share a size, so two rows of three stack without gaps.
+            graph += f";{tiles[:12]}hstack=3[a];{tiles[12:]}hstack=3[b];[a][b]vstack"
+            command = ["ffmpeg", "-v", "error", "-y"]
+            for p in views:
+                command += ["-i", str(p)]
+            run = subprocess.run(command + ["-filter_complex", graph, "-frames:v", "1", str(out)],
+                                 capture_output=True, text=True, encoding="utf-8", errors="replace")
+            if run.returncode:
+                raise Refused(f"Cannot tile {hero}. Render its six views at one size. {run.stderr.strip()[-300:]}")
+            written.append(f"{out.name}: {', '.join(VIEWS[:3])} / {', '.join(VIEWS[3:])}")
+        return "\n".join(written) or "Every hero is carried. No sheet needed."
+
+    def audit(self, stage):
+        """Write audit.md: the mechanical facts of the group, so the Gatekeeper reads one short file."""
+        state = self.load()
+        info = self._active(state, stage)
+        label = audit_points(state).get(stage)
+        if not label:
+            raise Refused(f"{stage} has no audit. See status.")
+        steps = GROUPS[label] if grouped(state) else (stage,)
+        verdict = self._gate_problems(state, stage)
+        problems = [p for p in self.check(stage)[0] if p not in verdict]
+        folder = self.round_dir(stage, info["round"])
+        digest, before = self._audit_id(state, stage), self._packet_id(folder)
+        if digest != before and (folder / "gatekeeper.md").is_file():
+            # The earlier verdict judged other files. Keep it for the record, out of the gate.
+            (folder / "gatekeeper.md").replace(folder / f"gatekeeper-{before or 'before-packet'}.md")
+        lines = [f"# {label} audit packet", "", "Written by stage.py from files on disk.", f"Audit ID: {digest}", "",
+                 "## Script check", "", *([f"- {p}" for p in problems] or ["- No gap found."])]
+        for name in steps:
+            step = state["stages"][name]
+            lines += ["", f"## {name}: {step['status']}" + (f", round {step['round']}" if step["round"] else "")]
+            if step["status"] == "skipped":
+                lines.append(f"- reason: {step['reason']}")
+            if step["round"]:
+                lines += self._audit_step(name, step)
+            events = [h for h in state["history"] if h["stage"] == name
+                      and h["event"] in ("passed", "approve", "waive", "decide", "reopen", "skip", "unskip", "escalated")]
+            if events:
+                lines += ["", "Events:"] + ["- " + ", ".join(f"{k}: {v}" for k, v in h.items()
+                                                             if k != "stage" and v not in ("", [])) for h in events]
+        out = folder / "audit.md"
+        out.write_text("\n".join(lines) + "\n", encoding="utf-8")
+        return f"{out}\n" + ("Close the listed gaps, then run audit again." if problems else "Send it to the Gatekeeper.")
+
+    def _audit_id(self, state, stage):
+        """Digest of the evidence and reviews the audit of this stage covers."""
+        label = audit_points(state).get(stage)
+        digest = hashlib.sha256()
+        for name in GROUPS[label] if grouped(state) and label else (stage,):
+            step = state["stages"][name]
+            if step["status"] == "skipped" or not step["round"]:
+                continue
+            folder = self.round_dir(name, step["round"])
+            for path in sorted(p for part in ("evidence", "reviews") for p in (folder / part).glob("*")
+                               if p.is_file() and not p.name.startswith(".")):
+                digest.update(path.relative_to(self.folder).as_posix().encode() + b"\0")
+                with path.open("rb") as stream:
+                    digest.update(hashlib.file_digest(stream, "sha256").digest())
+        return digest.hexdigest()[:12]
 
     @staticmethod
-    def reports(folder):
+    def _packet_id(folder):
+        packet = folder / "audit.md"
+        found = re.search(r"^Audit ID: (\w+)$", packet.read_text(encoding="utf-8-sig"), re.M) if packet.is_file() else None
+        return found.group(1) if found else None
+
+    def _gate_problems(self, state, stage):
+        folder = self.round_dir(stage, state["stages"][stage]["round"])
+        gate = folder / "gatekeeper.md"
+        if stage not in audit_points(state) and not gate.exists():
+            return []
+        found = VERDICT.findall(gate.read_text(encoding="utf-8-sig")) if gate.is_file() else []
+        if not found:
+            return ["No gatekeeper verdict in gatekeeper.md."]
+        if found[-1] != "PASS":
+            return ["Gatekeeper verdict is BLOCK."]
+        packet = self._packet_id(folder)
+        if packet and packet != self._audit_id(state, stage):
+            return ["Evidence or reviews changed after the Gatekeeper's audit. Run audit and ask for a new verdict."]
+        return []
+
+    def _audit_step(self, name, step):
+        folder = self.round_dir(name, step["round"])
+        plan = folder / "evidence" / "plan.json"
+        lines = []
+
+        def when(path):
+            return datetime.fromtimestamp(path.stat().st_mtime, timezone.utc).strftime("%m-%d %H:%M:%S")
+
+        if plan.is_file():
+            data = json.loads(plan.read_text(encoding="utf-8-sig"))
+            carried = {f: s for s, files in data.get("carried", {}).items() for f in files}
+            lines += ["", "Evidence (UTC file time):"]
+            for f in data["files"]:
+                path = folder / "evidence" / f
+                if not path.is_file():
+                    lines.append(f"- {f}: MISSING")
+                    continue
+                size = png_size(path) if path.suffix.lower() == ".png" else None
+                lines.append(f"- {f}: {path.stat().st_size} bytes" + (f", {size[0]}x{size[1]}" if size else "")
+                             + f", {when(path)}" + (", carried" if f in carried else ""))
+            if "manifest.json" in data["files"] and (folder / "evidence/manifest.json").is_file():
+                lines += ["", "Manifest:"] + ["- " + x for x in manifest_summary(folder / "evidence/manifest.json")]
+        reports = sorted((folder / "reviews").glob("*.md"), key=report_order)
+        if reports:
+            lines += ["", "Reports:"] + [f"- {p.name}: {when(p)}" for p in reports]
+            carried = self._carried(name, step["round"])
+            lines += ["", "Decisions in force:"] + [
+                f"- {v} | {c} ({r}{', carried' if subject_of(c) in carried else ''})"
+                for v, c, r in self.decisions(name, step["round"])]
+        waivers = [w for w in step["waivers"] if w["round"] == step["round"]]
+        if waivers:
+            lines += ["", "Waivers:"] + [f"- {w['check']}: {w['artist']}" for w in waivers]
+        return lines
+
+    @staticmethod
+    def raw_reports(folder):
         decisions = []
         for report in sorted((folder / "reviews").glob("*.md"), key=report_order):
             for verdict, check in DECISION.findall(report.read_text(encoding="utf-8-sig")):
                 decisions.append((verdict.replace("_", " "), check, report.name))
-        return settle_rechecks(decisions)
+        return decisions
 
     def carry(self, state, stage, decisions):
         info = state["stages"][stage]
         if not grouped(state) or info["round"] - info.get("base", 0) < MAX_ROUNDS:
             return []
-        previous = self.reports(self.round_dir(stage, info["round"] - 1))
+        previous = self.decisions(stage, info["round"] - 1)
 
         def key(item):
             verdict, check, report = item
@@ -421,11 +703,14 @@ class Production:
                         required = ["reference", "completeness", *evidence["heroes"]]
                 elif stage == "rig":
                     required = evidence.get("heroes", [])
+                    if not required:
+                        problems.append("Replan Rig with --hero and every rigged name.")
                 for name in evidence["files"]:
                     path = folder / "evidence" / name
                     if not path.is_file() or path.stat().st_size == 0:
                         problems.append(f"Missing evidence: {name}")
-        decisions = self.reports(folder)
+        decisions = self.decisions(stage, info["round"])
+        problems += self._stale_carries(stage, info["round"])
         if stage not in NO_REVIEW and not decisions:
             problems.append("No reviewer decisions in reviews/*.md.")
         if stage == "models":
@@ -434,6 +719,8 @@ class Production:
         elif stage in REFERENCE_STAGES and decisions and not any(REFERENCE.match(c) for _, c, _ in decisions):
             problems.append("No reference decision. The stage's reviewer judges the reference first: "
                             "KEEP | reference: <subject>.")
+        if stage in ("layout", "lookdev", "finish") and decisions and all(REFERENCE.match(c) for _, c, _ in decisions):
+            problems.append(f"No decision on the {stage} work, only on its reference.")
         if stage in ("rig", "animation"):
             if not any(REFERENCE.match(check) and re.fullmatch(
                     r"(?:cgpilot-)?motion-reviewer(?:-reference)?(?:-recheck[0-9]+)?",
@@ -455,14 +742,15 @@ class Production:
         for verdict, check, report in decisions:
             if verdict != "KEEP" and check not in waived and (verdict, check, report) not in carried:
                 problems.append(f"Open {verdict}: {check} ({report})")
-        if stage in audit_points(state) or (folder / "gatekeeper.md").exists():
-            gate = folder / "gatekeeper.md"
-            found = VERDICT.findall(gate.read_text(encoding="utf-8-sig")) if gate.is_file() else []
-            if not found:
-                problems.append("No gatekeeper verdict in gatekeeper.md.")
-            elif found[-1] != "PASS":
-                problems.append("Gatekeeper verdict is BLOCK.")
-        return problems, decisions
+        if stage == "finish" and grouped(state) and (info.get("render_approval") or {}).get("look") != self._look(state):
+            problems.append("No artist approval of the current light and animation for the final render. "
+                            "Show the test frames and playback, then run approve --artist.")
+        rechecks = [int(n) for p in (folder / "reviews").glob("*-recheck*.md")
+                    if (n := p.stem.rpartition("-recheck")[2]).isdigit()]
+        if max(rechecks, default=0) >= MAX_RECHECKS and any(p.startswith("Open ") for p in problems):
+            problems.append(f"{max(rechecks)} rechecks in this round. Stop rechecking and run next-round, "
+                            "which asks the artist once the rounds are used.")
+        return problems + self._gate_problems(state, stage), decisions
 
     def reused_evidence(self, stage, info):
         """A recheck needs new captures: flag media copied unchanged from the previous round
@@ -477,6 +765,7 @@ class Production:
         plan = json.loads(plan.read_text(encoding="utf-8-sig"))
         heroes = [h.lower() for h in plan.get("heroes", [])]
         waived = {w["check"] for w in info["waivers"] if w["round"] == info["round"] - 1}
+        carried = {f for files in plan.get("carried", {}).values() for f in files}
         open_subjects = []
         for report in (old_dir / "reviews").glob("*.md"):
             for verdict, check in DECISION.findall(report.read_text(encoding="utf-8-sig")):
@@ -490,9 +779,9 @@ class Production:
         problems = []
         for name in plan["files"]:
             new, old = now_dir / "evidence" / name, old_dir / "evidence" / name
-            if Path(name).suffix.lower() not in MEDIA or not (new.is_file() and old.is_file()):
+            if name in carried or Path(name).suffix.lower() not in MEDIA or not (new.is_file() and old.is_file()):
                 continue
-            owner = next((h for h in heroes if name.lower().startswith(h + "_")), None)
+            owner = max((h for h in heroes if name.lower().startswith(h + "_")), key=len, default=None)
             touched = (owner in open_subjects) if owner else shot_level_open
             if touched and new.read_bytes() == old.read_bytes():
                 problems.append(f"Evidence copied unchanged from round {info['round'] - 1}: {name}. "
@@ -515,6 +804,24 @@ class Production:
         nxt = [n for n in dependents(stage) if state["stages"][n]["status"] in ("pending", "stale")
                and all(self.satisfied(state, d) for d in DEPS[n])]
         return f"{stage} passed. Next: {', '.join(nxt) or 'none'}"
+
+    @staticmethod
+    def _look(state):
+        """Upstream rounds an approval covers. A new round of any of them asks the artist again."""
+        return {name: state["stages"][name]["round"] for name in ("layout", "models", "lookdev", "rig", "animation")}
+
+    def approve(self, stage, artist):
+        """Record the artist's go-ahead for the final render, given on test frames and playback."""
+        if stage != "finish":
+            raise Refused("approve records the go-ahead for the final render at Finish. Use pass --artist elsewhere.")
+        if not artist:
+            raise Refused("Only the artist can approve the final render. Record who and their words with --artist.")
+        state = self.load()
+        info = self._active(state, stage)
+        info["render_approval"] = {"artist": artist, "look": self._look(state)}
+        self.log(state, stage, "approve", round=info["round"], artist=artist)
+        self.save(state)
+        return "Final render approved. Render the full range."
 
     def next_round(self, stage):
         state = self.load()
@@ -652,8 +959,14 @@ def main(argv=None):
     c.add_argument("--motion", action="store_true")
     c.add_argument("--dynamics", action="store_true", help="Animation: review weight and inertia")
     c.add_argument("--self-contact", action="store_true", help="Animation: include deformation and dynamics")
+    c.add_argument("--carry", nargs="+", default=[], metavar="ID",
+                   help="unchanged subjects the previous round kept: reference, or heroes at Models and Rig")
+    cmd("sheets")
+    cmd("audit")
     cmd("check")
     c = cmd("pass")
+    c.add_argument("--artist", default="")
+    c = cmd("approve")
     c.add_argument("--artist", default="")
     cmd("next-round")
     c = cmd("waive")
@@ -683,7 +996,12 @@ def main(argv=None):
             out = prod.enter(a.stage)
         elif a.cmd == "plan":
             out = prod.plan(a.stage, a.hero, a.frames, a.motion, no_heroes=a.no_heroes,
-                            self_contact=a.self_contact, dynamics=a.dynamics)
+                            self_contact=a.self_contact, dynamics=a.dynamics,
+                            carry=a.carry)
+        elif a.cmd == "sheets":
+            out = prod.sheets(a.stage)
+        elif a.cmd == "audit":
+            out = prod.audit(a.stage)
         elif a.cmd == "check":
             problems, decisions = prod.check(a.stage)
             out = "\n".join([f"{v} | {c} ({r})" for v, c, r in decisions] +
@@ -692,6 +1010,8 @@ def main(argv=None):
             return int(bool(problems))
         elif a.cmd == "pass":
             out = prod.passed(a.stage, a.artist)
+        elif a.cmd == "approve":
+            out = prod.approve(a.stage, a.artist)
         elif a.cmd == "next-round":
             out = prod.next_round(a.stage)
         elif a.cmd == "waive":

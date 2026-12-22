@@ -1,6 +1,7 @@
 """Read-only checks on measured samples. Keys identify the affected item or frame."""
 from math import isclose, isfinite
 from pathlib import Path
+import re
 
 
 def weights(vertices, tolerance=1e-5):
@@ -38,10 +39,26 @@ def maps(sizes, minimum):
             if key not in sizes or sizes[key][0] < w or sizes[key][1] < h]
 
 
+# Channel suffixes and names that hold data instead of light, across common renderers.
+DATA = ("depth", "z", "vector", "motion", "position", "normal", "uv", "index", "crypto", "id")
+
+
+def _is_data(channel):
+    words = re.split(r"[^a-z0-9]+", channel.lower())
+    return any(word == key or (len(key) > 2 and word.startswith(key)) for word in words for key in DATA)
+
+
 def channels(header, required):
-    """Compare actual EXR channel names and pixel types with a HALF delivery plan."""
+    """Compare EXR channel names and pixel types with the plan: HALF color, HALF or FLOAT data.
+
+    Cryptomatte hashes need FLOAT. Name custom data channels after their content.
+    """
     issues = {key: "missing" for key in required if key not in header}
-    issues.update({key: dtype for key, dtype in header.items() if dtype != "HALF"})
+    for key, dtype in header.items():
+        crypto = any(part.startswith("crypto") for part in key.lower().split("."))
+        allowed = ("FLOAT",) if crypto else ("HALF", "FLOAT") if _is_data(key) else ("HALF",)
+        if dtype not in allowed:
+            issues[key] = dtype
     return issues
 
 

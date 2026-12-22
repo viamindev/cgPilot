@@ -1,6 +1,8 @@
 """Stage gates run offline on temporary project roots."""
 import json
 import re
+import shutil
+import subprocess
 import sys
 import tempfile
 import tomllib
@@ -79,6 +81,8 @@ class Gates(unittest.TestCase):
         self.prod.enter(name)
         self.capture(name, **plan)
         self.review(name)
+        if name == "finish":
+            self.prod.approve(name, "artist: render it")
         return self.prod.passed(name, artist=artist)
 
     def open_through_models(self):
@@ -446,10 +450,12 @@ class Gates(unittest.TestCase):
         self.prod.passed("brief")
         for name in stage.STAGES[1:]:
             self.prod.enter(name)
-            folder = self.capture(name, **({"no_heroes": True} if name == "models" else {}))
+            folder = self.capture(name, **{"models": {"no_heroes": True}, "rig": {"heroes": ["sedan"]}}.get(name, {}))
             self.review(name, gate=None)
             if name == "animation":
                 (folder / "reviews/motion-reviewer.md").write_text(REFERENCE_KEEP)
+            if name == "finish":
+                self.prod.approve(name, "artist: render it")
             if name in ("layout", "lookdev", "animation", "final"):
                 with self.assertRaisesRegex(Refused, "No gatekeeper verdict"):
                     self.prod.passed(name, artist="approved")
@@ -638,6 +644,215 @@ class Gates(unittest.TestCase):
         with self.assertRaisesRegex(Refused, "Open FIX"):
             self.prod.passed("models")
 
+    def second_models_round(self, first, *, heroes=("base", "cover")):
+        self.model_round(heroes=list(heroes))
+        self.review("models", "KEEP | reference: verified\nKEEP | completeness: verified\n" + first)
+        self.prod.next_round("models")
+
+    def recapture(self, folder):
+        plan = json.loads((folder / "evidence/plan.json").read_text())
+        carried = {f for files in plan.get("carried", {}).values() for f in files}
+        for f in set(plan["files"]) - carried:
+            (folder / "evidence" / f).write_bytes(b'{"objects":[]}' if f == "manifest.json" else b"new")
+
+    def test_carry_brings_kept_subjects_into_the_next_round(self):
+        self.second_models_round("KEEP | base: secure\nFIX | cover: gap\n")
+        out = self.prod.plan("models", heroes=["base", "cover"], carry=["reference", "BASE"])
+        self.assertNotIn("base_front.png", out.split("Carried")[0])
+        self.assertIn("cover_front.png", out)
+        folder = self.round_folder("models")
+        self.recapture(folder)
+        self.review("models", "KEEP | completeness: verified\n")
+        with self.assertRaisesRegex(Refused, "Missing Models decision: cover"):
+            self.prod.passed("models")
+        self.review("models", "KEEP | completeness: verified\nKEEP | cover: closed\n")
+        self.assertEqual(self.prod.check("models")[0], [])
+        self.prod.passed("models")
+
+    def test_carry_refuses_open_unknown_or_blind_subjects(self):
+        self.second_models_round("KEEP | base: secure\nFIX | cover: gap\nMINOR | trim: seam\n", heroes=("base", "cover", "trim"))
+        for name in ("cover", "trim", "completeness", "other"):
+            with self.subTest(name=name), self.assertRaisesRegex(Refused, f"Cannot carry {name}"):
+                self.prod.plan("models", heroes=["base", "cover", "trim"], carry=[name])
+            self.assertFalse((self.round_folder("models") / "evidence/plan.json").exists())
+
+    def test_carry_never_overwrites_a_new_capture(self):
+        self.second_models_round("KEEP | base: secure\nFIX | cover: gap\n")
+        evidence = self.round_folder("models") / "evidence"
+        evidence.mkdir()
+        (evidence / "base_top.png").write_bytes(b"newer")
+        with self.assertRaisesRegex(Refused, "base_top.png already changed"):
+            self.prod.plan("models", heroes=["base", "cover"], carry=["base"])
+        self.assertEqual((evidence / "base_top.png").read_bytes(), b"newer")
+        self.assertFalse((evidence / "base_front.png").exists())
+
+    def test_carried_subject_reopens_on_a_finding_or_changed_file(self):
+        self.second_models_round("KEEP | base: secure\nFIX | cover: gap\n")
+        self.prod.plan("models", heroes=["base", "cover"], carry=["reference", "base"])
+        folder = self.round_folder("models")
+        self.recapture(folder)
+        done = "KEEP | completeness: verified\nKEEP | cover: closed\n"
+        self.review("models", done + "FIX | base: now tilted\n")
+        with self.assertRaisesRegex(Refused, "Open FIX: base"):
+            self.prod.passed("models")
+        (folder / "reviews/reviewer-recheck1.md").write_text("KEEP | base: level\n")
+        self.assertEqual(self.prod.check("models")[0], [])
+        (folder / "evidence/base_front.png").write_bytes(b"edited")
+        self.assertIn("Carried base changed. Plan again without carrying it and review it.",
+                      self.prod.check("models")[0])
+
+    def test_rig_heroes_are_not_carried_past_a_reopened_model(self):
+        self.open_through_models()
+        self.run_stage("rig", heroes=["sedan"])
+        self.prod.reopen("models", "topology")
+        self.prod.enter("models")
+        folder = self.capture("models", heroes=["sedan"], frames=[1])
+        for f in (folder / "evidence").glob("*.png"):
+            f.write_bytes(b"new")
+        self.review("models")
+        self.prod.passed("models")
+        self.prod.enter("rig")
+        with self.assertRaisesRegex(Refused, "Cannot carry sedan"):
+            self.prod.plan("rig", heroes=["sedan"], carry=["sedan"])
+        self.prod.plan("rig", heroes=["sedan"], carry=["reference"])
+
+    def test_a_reopened_hero_cannot_be_carried(self):
+        for reason, refused, free in (("base: wheel floats", ["base"], ["cover"]),
+                                      ("baseline proportions are off", ["base", "cover"], [])):
+            with self.subTest(reason=reason), tempfile.TemporaryDirectory() as root:
+                self.prod = stage.Production(root)
+                self.model_round(heroes=["base", "cover"])
+                self.review("models", "".join(f"KEEP | {s}: ok\n" for s in ("reference", "completeness", "base", "cover")))
+                self.prod.passed("models")
+                self.prod.reopen("models", reason)
+                self.prod.enter("models")
+                for hero in refused:
+                    with self.assertRaisesRegex(Refused, f"Cannot carry {hero}"):
+                        self.prod.plan("models", heroes=["base", "cover"], carry=[hero])
+                self.prod.plan("models", heroes=["base", "cover"], carry=["reference", *free])
+
+    def test_a_verdict_covers_only_the_files_it_judged(self):
+        self.open_through_models()
+        self.prod.enter("lookdev")
+        folder = self.capture("lookdev", heroes=["sedan"], frames=[1])
+        self.review("lookdev", gate=None)
+        self.prod.audit("lookdev")
+        (folder / "gatekeeper.md").write_text(PASS)
+        self.assertEqual(self.prod.check("lookdev")[0], [])
+        self.prod.audit("lookdev")
+        self.assertTrue((folder / "gatekeeper.md").is_file())
+        (folder / "evidence/sedan_crop.png").write_bytes(b"new light")
+        with self.assertRaisesRegex(Refused, "changed after the Gatekeeper"):
+            self.prod.passed("lookdev")
+        self.prod.audit("lookdev")
+        self.assertNotIn("changed after", (folder / "audit.md").read_text())
+        self.assertFalse((folder / "gatekeeper.md").exists())
+        self.assertEqual(len(list(folder.glob("gatekeeper-*.md"))), 1)
+        with self.assertRaisesRegex(Refused, "No gatekeeper verdict"):
+            self.prod.passed("lookdev")
+
+    def test_a_reference_decision_alone_does_not_clear_the_work(self):
+        self.open_through_models()
+        self.prod.enter("lookdev")
+        self.capture("lookdev", heroes=["sedan"], frames=[1])
+        self.review("lookdev", "KEEP | reference: wet asphalt\n")
+        with self.assertRaisesRegex(Refused, "No decision on the lookdev work"):
+            self.prod.passed("lookdev")
+
+    def test_the_final_render_waits_for_the_artist(self):
+        self.open_through_models()
+        self.prod.skip("rig", "still")
+        self.prod.skip("animation", "still")
+        self.run_stage("lookdev", heroes=["sedan"], frames=[1])
+        self.prod.enter("finish")
+        self.capture("finish")
+        self.review("finish")
+        with self.assertRaisesRegex(Refused, "No artist approval"):
+            self.prod.passed("finish")
+        with self.assertRaisesRegex(Refused, "Only the artist"):
+            self.prod.approve("finish", "")
+        with self.assertRaisesRegex(Refused, "at Finish"):
+            self.prod.approve("lookdev", "artist: yes")
+        self.assertEqual(stage.main(["approve", str(self.prod.root), "finish", "--artist", "artist: yes"]), 0)
+        self.prod.passed("finish")
+        self.prod.reopen("finish", "comp edge")
+        self.prod.enter("finish")
+        self.assertFalse(any("No artist approval" in p for p in self.prod.check("finish")[0]))
+        self.prod.reopen("lookdev", "warmer key")
+        self.prod.enter("lookdev")
+        self.capture("lookdev", heroes=["sedan"], frames=[1])
+        for f in (self.round_folder("lookdev") / "evidence").glob("*.png"):
+            f.write_bytes(b"warmer")
+        self.review("lookdev")
+        self.prod.passed("lookdev")
+        self.prod.enter("finish")
+        self.assertTrue(any("No artist approval" in p for p in self.prod.check("finish")[0]))
+
+    def test_rig_needs_named_rigs(self):
+        self.open_through_models()
+        self.prod.enter("rig")
+        with self.assertRaisesRegex(Refused, "Rig requires --hero"):
+            self.prod.plan("rig")
+
+    def test_copied_views_belong_to_the_longest_matching_hero(self):
+        heroes = ["base", "base_door"]
+        folder = self.model_round(heroes=heroes)
+        self.review("models", "".join(f"KEEP | {s}: ok\n" for s in ("reference", "completeness", "base"))
+                    + "FIX | base_door: hinge\n")
+        self.prod.next_round("models")
+        new = self.capture("models", heroes=heroes)
+        for name in ("base_front.png", "base_door_front.png"):
+            for f in (folder, new):
+                (f / "evidence" / name).write_bytes(b"same")
+        problems = "\n".join(self.prod.check("models")[0])
+        self.assertIn("round 1: base_door_front.png", problems)
+        self.assertNotIn("round 1: base_front.png", problems)
+
+    def test_repeated_rechecks_point_to_the_next_round(self):
+        folder = self.model_round(heroes=["base"])
+        self.review("models", "KEEP | reference: ok\nKEEP | completeness: ok\nFIX | base: gap\n")
+        for n in range(1, 4):
+            self.assertFalse(any("rechecks in this round" in p for p in self.prod.check("models")[0]))
+            (folder / f"reviews/reviewer-recheck{n}.md").write_text("FIX | base: gap\n")
+        self.assertTrue(any("3 rechecks in this round" in p for p in self.prod.check("models")[0]))
+        (folder / "reviews/reviewer-recheck4.md").write_text("KEEP | base: closed\n")
+        self.assertEqual(self.prod.check("models")[0], [])
+
+    def test_audit_packet_covers_the_group_and_summarizes_the_manifest(self):
+        self.open_through_models()
+        self.prod.enter("lookdev")
+        with self.assertRaisesRegex(Refused, "not active|is pending|Enter it first"):
+            self.prod.audit("rig")
+        folder = self.capture("lookdev", heroes=["sedan"], frames=[1])
+        objects = [{"name": f"GEO_{i}", "type": "MESH", "materials": ["wet"], "mesh": {"faces": i}} for i in range(3000)]
+        (folder / "evidence/manifest.json").write_text(json.dumps({"camera": "CAM", "objects": objects}, indent=2))
+        (folder / "evidence/sedan_crop.png").unlink()
+        self.review("lookdev", gate=None)
+        out = self.prod.audit("lookdev")
+        packet = (folder / "audit.md").read_text()
+        self.assertIn("Close the listed gaps", out)
+        self.assertIn("Missing evidence: sedan_crop.png", packet)
+        self.assertIn("## models: passed, round 1", packet)
+        self.assertIn("## lookdev: active, round 1", packet)
+        self.assertIn("objects: 3000 (3000 MESH)", packet)
+        self.assertIn("KEEP | sedan: contact (reviewer.md)", packet)
+        self.assertLess(len(packet), 6000)
+
+    def test_sheets_tile_six_angles_per_changed_hero(self):
+        if not shutil.which("ffmpeg"):
+            self.skipTest("ffmpeg unavailable")
+        self.second_models_round("KEEP | base: secure\nFIX | cover: gap\n")
+        self.prod.plan("models", heroes=["base", "cover"], carry=["base"])
+        evidence = self.round_folder("models") / "evidence"
+        with self.assertRaisesRegex(Refused, "Capture cover_front.png"):
+            self.prod.sheets("models")
+        for view in stage.VIEWS:
+            subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "color=gray:s=320x200", "-frames:v", "1",
+                            str(evidence / f"cover_{view}.png")], check=True)
+        self.prod.sheets("models")
+        self.assertEqual(stage.png_size(evidence / "cover_sheet.png"), (2520, 1050))
+        self.assertFalse((evidence / "base_sheet.png").exists())
+
     def test_models_plan_fixes_six_angles_and_wire_per_hero(self):
         self.prod.init()
         self.prod.enter("brief")
@@ -775,10 +990,21 @@ class Manifest(unittest.TestCase):
             name="SH010", objects=[cube, rig], camera=SimpleNamespace(name="CAM"), frame_start=1, frame_end=96,
             render=SimpleNamespace(engine="CYCLES", resolution_x=1920, resolution_y=1080,
                                    resolution_percentage=100, fps=24, fps_base=1.0),
-            view_settings=SimpleNamespace(view_transform="AgX"))
+            display_settings=SimpleNamespace(display_device="sRGB"),
+            view_settings=SimpleNamespace(view_transform="AgX", look="None", exposure=0.5, gamma=1.0))
+        hidden = SimpleNamespace(**{**vars(cube), "name": "Backup"})
+        scene.objects.append(hidden)
+        layer = lambda objects, children=(), hide=False, exclude=False: SimpleNamespace(
+            exclude=exclude, children=children, collection=SimpleNamespace(objects=objects, hide_render=hide))
+        for switch in ({"hide": True}, {"exclude": True}):
+            scene.view_layers = [SimpleNamespace(use=True, layer_collection=layer(
+                [cube, rig], [layer([], [layer([hidden])], **switch)]))]
+            self.assertEqual(manifest.render_visible(scene), {"Sedan"})
         data = manifest.scene_manifest(scene)
+        self.assertEqual([o["visible_render"] for o in data["objects"]], [True, False, False])
+        self.assertEqual((data["display"], data["look"], data["exposure"]), ("sRGB", "None", 0.5))
         self.assertEqual(data["fps"], 24)
-        sedan, driver = data["objects"]
+        sedan, driver, _ = data["objects"]
         self.assertEqual(sedan["materials"], ["Paint"])
         self.assertEqual(sedan["mesh"], {"vertices": 8, "faces": 6, "uv_layers": 1})
         self.assertEqual(driver["limited_bones"], 1)

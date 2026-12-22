@@ -20,7 +20,7 @@
 
 [**Все развилки и возвраты**](docs/images/flow-ru.svg) · [Проверки](docs/stages.md) · [Маршруты](#маршруты)
 
-**Замысел** объединяет бриф и постановку кадра. **Визуальная часть** охватывает модели, материалы и свет. **Движение** включает риг и анимацию. **Сдача** объединяет постобработку и финальный просмотр. Вы утверждаете бриф вместе с камерой, затем готовую работу.
+**Замысел** объединяет бриф и постановку кадра. **Визуальная часть** охватывает модели, материалы и свет. **Движение** включает риг и анимацию. **Сдача** объединяет постобработку и финальный просмотр. Вы утверждаете бриф вместе с камерой, перед полным рендером — свет и анимацию, затем готовую работу.
 
 **Что проверяют заново?** Если открыть Lookdev для правки шейдера, пройденные Finish и Final review получат статус `stale`. Риг и анимация сохранят статус. Возврат к Models затронет обе ветки.
 
@@ -142,13 +142,13 @@ Windows, macOS или Linux, Python 3.11+ и [подключение Blender ч�
 **Codex**
 
 ```powershell
-python -I -c "import hashlib,sys,tempfile,runpy,urllib.request as u; from pathlib import Path; b=u.urlopen('https://github.com/viamindev/cgPilot/releases/download/v0.5.2/cgpilot.pyz',timeout=30).read(); hashlib.sha256(b).hexdigest()=='f86c19f3d46e7b985f0fd63b218a4f1fac74b8483926d11c57c318c33f9bc15b' or sys.exit('SHA-256 mismatch'); d=tempfile.TemporaryDirectory(); p=Path(d.name)/'cgpilot.pyz'; p.write_bytes(b); runpy.run_path(str(p),run_name='__main__'); d.cleanup()" codex
+python -I -c "import hashlib,sys,tempfile,runpy,urllib.request as u; from pathlib import Path; b=u.urlopen('https://github.com/viamindev/cgPilot/releases/download/v0.6.0/cgpilot.pyz',timeout=30).read(); hashlib.sha256(b).hexdigest()=='cbcad5f3740e9099d19d7d4a1c59d7c60f3564db264069521a26d426268484dc' or sys.exit('SHA-256 mismatch'); d=tempfile.TemporaryDirectory(); p=Path(d.name)/'cgpilot.pyz'; p.write_bytes(b); runpy.run_path(str(p),run_name='__main__'); d.cleanup()" codex
 ```
 
 **Claude Code**
 
 ```powershell
-python -I -c "import hashlib,sys,tempfile,runpy,urllib.request as u; from pathlib import Path; b=u.urlopen('https://github.com/viamindev/cgPilot/releases/download/v0.5.2/cgpilot.pyz',timeout=30).read(); hashlib.sha256(b).hexdigest()=='f86c19f3d46e7b985f0fd63b218a4f1fac74b8483926d11c57c318c33f9bc15b' or sys.exit('SHA-256 mismatch'); d=tempfile.TemporaryDirectory(); p=Path(d.name)/'cgpilot.pyz'; p.write_bytes(b); runpy.run_path(str(p),run_name='__main__'); d.cleanup()" claude
+python -I -c "import hashlib,sys,tempfile,runpy,urllib.request as u; from pathlib import Path; b=u.urlopen('https://github.com/viamindev/cgPilot/releases/download/v0.6.0/cgpilot.pyz',timeout=30).read(); hashlib.sha256(b).hexdigest()=='cbcad5f3740e9099d19d7d4a1c59d7c60f3564db264069521a26d426268484dc' or sys.exit('SHA-256 mismatch'); d=tempfile.TemporaryDirectory(); p=Path(d.name)/'cgpilot.pyz'; p.write_bytes(b); runpy.run_path(str(p),run_name='__main__'); d.cleanup()" claude
 ```
 
 Начните новый сеанс. [Установка, обновления и подключение Blender](docs/install.md#windows)

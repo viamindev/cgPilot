@@ -13,4 +13,6 @@ For each asset record two decisions in the existing credits or [project record](
 
 Flag limits and unknowns in chat when found and at delivery. Name the asset, affected shot or track, allowed use and remedy. Keep restricted inputs replaceable. Check exported media, archives and credits before release. A warning cannot grant permission.
 
+Check terms on AI use before sending an asset to a generative tool or training on it. Marks such as NoAI can bar it even when commercial renders are allowed.
+
 Check [CC terms](https://creativecommons.org/share-your-work/cclicenses/) or the [Fab agreement](https://www.fab.com/eula) when applicable. Verify relevant releases and third-party rights separately.

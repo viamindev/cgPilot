@@ -26,8 +26,8 @@ Brief → Layout → Models ─┬→ Lookdev ───────────�
 2. `stage.py plan` fixes the evidence list. Heroes get the same six angles and a wireframe whether they flatter the work or not, so the lead cannot pick only good views.
 3. Reviewers see the brief and evidence first and the build list only afterwards. They end with `KEEP`, `FIX` or `NEEDS EVIDENCE` lines that the script reads.
 4. Recheck the affected views. After two rounds carry only a repeated cosmetic `MINOR` from the same role with identical text. Escalate unresolved blockers to the artist.
-5. The Gatekeeper audits the process: every planned file present, the right roles, a decision per hero, earlier findings rechecked, no work from a later stage. It returns `VERDICT | PASS` or `BLOCK`.
-6. Run `stage.py pass` for each step. The marked steps need the group verdict. Layout and Final also need artist approval.
+5. `stage.py audit` writes the mechanical facts to `audit.md`. The Gatekeeper starts from it and audits the process: every planned file present, the right roles, a decision per hero, earlier findings rechecked, no work from a later stage. It returns `VERDICT | PASS` or `BLOCK`. Changing evidence or reviews afterwards voids the verdict.
+6. Run `stage.py pass` for each step. The marked steps need the group verdict. Layout and Final also need artist approval. Finish needs it before the full render, recorded with `stage.py approve`.
 
 In Animation, run `stage.py motion "$ROOT" walk` before sharing diagnostics. Save the first impression in the printed `first-look-<digest>.md` beside reviews and rerun for the focused check. This note grants no approval. Refresh it for new footage. Use `motion --help` for other subjects.
 
@@ -69,4 +69,4 @@ KEEP | part_a: silhouette and support match
 FIX | part_b: uneven contact at f48
 ```
 
-After correction, return matching views to the same Reviewer. A same-round recheck restates all decisions for the affected ID. A new round needs a complete review. Missing subjects block both `check` and `pass` even with an auditor PASS. Audit Models here only if Lookdev is skipped. A ready check exits 0, a refusal exits 1.
+After correction, return matching views to the same Reviewer. A same-round recheck restates all decisions for the affected ID. A new round reviews everything except subjects brought along with `plan --carry`: the reference and unchanged heroes that hold only `KEEP`. Missing subjects block both `check` and `pass` even with an auditor PASS. Audit Models here only if Lookdev is skipped. A ready check exits 0, a refusal exits 1.

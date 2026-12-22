@@ -87,7 +87,9 @@ def scan(scene, *, objects=None, first=None, last=None, substeps=1):
     if scene != bpy.context.scene:
         raise ValueError("Use the active scene and view layer.")
     if objects is None:
-        objects = [o for o in scene.objects if o.type == 'MESH' and not o.hide_render
+        import manifest
+        visible = manifest.render_visible(scene)
+        objects = [o for o in scene.objects if o.type == 'MESH' and o.name in visible
                    and any(m.type == 'ARMATURE' for m in o.modifiers)]
     bpy.context.view_layer.update()
     objects = list(objects)
