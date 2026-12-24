@@ -15,6 +15,7 @@ from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
 
+import blender_batch
 import guide
 import motion_check
 import self_contact as contacts
@@ -673,18 +674,10 @@ class Production:
             if missing:
                 raise Refused(f"Capture {', '.join(missing)} first.")
             out = folder / f"{hero}_sheet.png"
-            cell = "scale=840:840:force_original_aspect_ratio=decrease,pad=840:ih:(ow-iw)/2:0,setsar=1,format=rgb24"
-            graph = ";".join(f"[{i}:v]{cell}[v{i}]" for i in range(len(views)))
-            tiles = "".join(f"[v{i}]" for i in range(len(views)))
-            # Views of one hero share a size, so two rows of three stack without gaps.
-            graph += f";{tiles[:12]}hstack=3[a];{tiles[12:]}hstack=3[b];[a][b]vstack"
-            command = ["ffmpeg", "-v", "error", "-y"]
-            for p in views:
-                command += ["-i", str(p)]
-            run = subprocess.run(command + ["-filter_complex", graph, "-frames:v", "1", str(out)],
-                                 capture_output=True, text=True, encoding="utf-8", errors="replace")
-            if run.returncode:
-                raise Refused(f"Cannot tile {hero}. Render its six views at one size. {run.stderr.strip()[-300:]}")
+            try:
+                blender_batch.sheet(views, out, size=2520, columns=3)
+            except subprocess.CalledProcessError as exc:
+                raise Refused(f"Cannot tile {hero}. Check its six views.") from exc
             written.append(f"{out.name}: {', '.join(VIEWS[:3])} / {', '.join(VIEWS[3:])}")
         return "\n".join(written) or "Every hero is carried. No sheet needed."
 
@@ -943,7 +936,9 @@ class Production:
         self.save(state)
         nxt = [n for n in dependents(stage) if state["stages"][n]["status"] in ("pending", "stale")
                and all(self.satisfied(state, d) for d in DEPS[n])]
-        return f"{stage} passed. Next: {', '.join(nxt) or 'none'}"
+        done = f"{stage} passed. Next: {', '.join(nxt) or 'none'}"
+        return done if stage == "final" else done + (
+            "\nClean point: record open decisions, then suggest that the artist compact or start a new session.")
 
     @staticmethod
     def _look(state):
@@ -1147,7 +1142,9 @@ def main(argv=None):
             out = prod.audit(a.stage)
         elif a.cmd == "check":
             problems, decisions = prod.check(a.stage)
-            out = "\n".join([f"{v} | {c} ({r})" for v, c, r in decisions] +
+            kept = [subject_of(c) for v, c, _ in decisions if v == "KEEP"]
+            out = "\n".join(([f"KEEP: {', '.join(kept)}"] if kept else []) +
+                            [f"{v} | {c} ({r})" for v, c, r in decisions if v != "KEEP"] +
                             (["Gate would refuse:"] + ["  " + x for x in problems] if problems else ["Gate ready."]))
             print(out)
             return int(bool(problems))

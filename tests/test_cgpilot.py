@@ -83,9 +83,9 @@ class Distribution(unittest.TestCase):
         _, header, brief = (agents / "cgpilot-motion-reviewer.md").read_text().split("---", 2)
         claude = yaml.safe_load(header)
         self.assertEqual((codex["name"], codex["model"], codex["model_reasoning_effort"]),
-                         ("cgpilot_motion_reviewer", "gpt-6.3-astra", "high"))
+                         ("cgpilot_motion_reviewer", "gpt-6.3-astra", "medium"))
         self.assertEqual((claude["name"], claude["model"], claude["effort"], claude["tools"]),
-                         ("cgpilot-motion-reviewer", "claude-opus-5-6", "high", "Read, WebSearch, WebFetch"))
+                         ("cgpilot-motion-reviewer", "claude-opus-5-6", "medium", "Read, WebSearch, WebFetch"))
         self.assertEqual(codex["description"], claude["description"])
         self.assertTrue(brief.strip())
         self.assertEqual(codex["developer_instructions"].strip(), brief.strip())

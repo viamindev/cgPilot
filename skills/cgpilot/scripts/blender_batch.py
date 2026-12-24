@@ -8,9 +8,11 @@ so a client without a code mode can still edit, render and compare in one tool c
     python3 blender_batch.py run edit.py --snap Cache/try.png --compare References/ref.jpg
     python3 blender_batch.py snap Cache/try.png --engine cycles --size 960 --samples 16
     python3 blender_batch.py compare References/ref.jpg Cache/try.png Cache/try_vs_ref.png
+    python3 blender_batch.py sheet Cache/variants.png Cache/a.png Cache/b.png Cache/c.png
 """
 import argparse
 import json
+import math
 import os
 import platform
 import re
@@ -127,6 +129,38 @@ def compare(reference, image, out, height=540):
     return out, overlay
 
 
+def sheet(images, out, size=1280, columns=None):
+    """Tile two or more images in reading order, `size` pixels on the longest side. Needs ffmpeg."""
+    if not shutil.which("ffmpeg"):
+        raise BlenderError("sheet needs ffmpeg on PATH")
+    if len(images) < 2:
+        raise BlenderError("sheet needs two or more images")
+    out = Path(out)
+    if out.resolve() in {Path(p).resolve() for p in images}:
+        raise BlenderError("sheet would overwrite one of its inputs. Choose another output name.")
+    out.parent.mkdir(parents=True, exist_ok=True)
+    columns = min(columns or math.ceil(math.sqrt(len(images))), len(images))
+    # The first image sets the cell shape. Others keep their own shape inside it.
+    width, height = _image_size(images[0])
+    ratio = size / max(width * columns, height * math.ceil(len(images) / columns))
+    w, h = max(1, int(width * ratio)), max(1, int(height * ratio))
+    cells = [f"[{i}:v]scale={w}:{h}:force_original_aspect_ratio=decrease,"
+             f"pad={w}:{h}:(ow-iw)/2:(oh-ih)/2,setsar=1,format=rgb24[v{i}]" for i in range(len(images))]
+    layout = "|".join(f"{i % columns * w}_{i // columns * h}" for i in range(len(images)))
+    tiles = "".join(f"[v{i}]" for i in range(len(images)))
+    graph = ";".join(cells) + f";{tiles}xstack=inputs={len(images)}:layout={layout}:fill=black"
+    inputs = [arg for path in images for arg in ("-i", str(path))]
+    sp.run(["ffmpeg", "-v", "error", "-y", *inputs, "-filter_complex", graph, "-frames:v", "1", str(out)], check=True)
+    return out
+
+
+def _image_size(path):
+    found = sp.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height",
+                    "-of", "csv=p=0:s=x", str(path)], capture_output=True, text=True, check=True).stdout
+    width, height = found.split()[0].split("x")[:2]
+    return int(width), int(height)
+
+
 def launch(blend=None, wait=90, host=HOST, port=PORT):
     """Open Blender (with a file if given) and wait for the addon's server and the file to load."""
     path = str(Path(blend).expanduser().absolute()) if blend else None
@@ -211,6 +245,9 @@ def main(argv=None):
     p.add_argument("--compare")
     p = sub.add_parser("compare"); p.add_argument("reference"); p.add_argument("image"); p.add_argument("out")
     p.add_argument("--height", type=int, default=540)
+    p = sub.add_parser("sheet"); p.add_argument("out"); p.add_argument("images", nargs="+")
+    p.add_argument("--size", type=int, default=1280, help="longest side in pixels")
+    p.add_argument("--columns", type=int)
     a = ap.parse_args(argv)
     try:
         if a.cmd == "ping":
@@ -219,6 +256,8 @@ def main(argv=None):
             print(launch(a.blend, a.wait))
         elif a.cmd == "compare":
             print(*compare(a.reference, a.image, a.out, a.height))
+        elif a.cmd == "sheet":
+            print("SHEET", sheet(a.images, a.out, a.size, a.columns))
         else:
             if a.cmd == "run":
                 code = a.code if a.code is not None else (sys.stdin.read() if a.file == "-" else Path(a.file).read_text(encoding="utf-8-sig"))

@@ -19,8 +19,8 @@ CASES = {
 
 def measure():
     entry = len(ENC.encode((SKILL / "SKILL.md").read_text(encoding="utf-8")))
-    print(f"SKILL.md: {entry} / 390")
-    failed = entry > 390
+    print(f"SKILL.md: {entry} / 470")
+    failed = entry > 470
     for name, (baseline, topics) in CASES.items():
         text = subprocess.check_output([sys.executable, "-B", SKILL / "scripts/guide.py",
                                        *topics.split()], encoding="utf-8")

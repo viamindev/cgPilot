@@ -119,6 +119,24 @@ class BlenderBatch(unittest.TestCase):
             side, overlay = bb.compare(tmp / "ref.png", tmp / "img.png", tmp / "cmp.png", height=90)
             self.assertTrue(side.stat().st_size and overlay.stat().st_size)
 
+    @unittest.skipUnless(shutil.which("ffmpeg"), "ffmpeg missing")
+    def test_sheet_bounds_size_and_keeps_order(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            paths = []
+            for name, color, size in (("a", "red", "1920x1080"), ("b", "lime", "1920x1080"), ("c", "blue", "600x900")):
+                paths.append(Path(tmp) / f"{name}.png")
+                subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", f"color={color}:s={size}",
+                                "-frames:v", "1", str(paths[-1])], check=True)
+            out = bb.sheet(paths, Path(tmp) / "sheet.png")
+            self.assertEqual(bb._image_size(out), (1280, 720))
+            raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(out), "-f", "rawvideo", "-pix_fmt", "rgb24", "-"],
+                                 capture_output=True, check=True).stdout
+            for x, y, channel in ((320, 180, 0), (960, 180, 1), (320, 540, 2)):
+                pixel = raw[(y * 1280 + x) * 3:][:3]
+                self.assertEqual(max(range(3), key=pixel.__getitem__), channel)
+            with self.assertRaisesRegex(bb.BlenderError, "overwrite"):
+                bb.sheet(paths, paths[0])
+
 
 if __name__ == "__main__":
     unittest.main()

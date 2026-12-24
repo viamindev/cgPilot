@@ -29,7 +29,7 @@ Keep completeness separate from per-use quality. Preserve scores and observation
 - **FIX** requires correction and independent recheck. Prioritize up to three fixes and keep other issues open.
 - **NEEDS EVIDENCE** leaves an unresolved judgment pending. Get a decisive view or measurement before seeking a second opinion.
 
-Scores below the [floor](gates.md#quality-floor) keep the gate open. A score cannot override a defect or replace artist approval. Return the same view and relevant crop to the same reviewer. Verify the fix in context and check for regressions. Trace shared changes across affected shots and cuts. Reassess changed cameras or newly prominent uses. Retain prior decisions only where the evidence still applies.
+Scores below the [floor](gates.md#quality-floor) keep the gate open. A score cannot override a defect or replace artist approval. Return the same view and relevant crop to the same reviewer role. Verify the fix in context and check for regressions. Trace shared changes across affected shots and cuts. Reassess changed cameras or newly prominent uses. Retain prior decisions only where the evidence still applies.
 
 ## Standalone asset stills
 

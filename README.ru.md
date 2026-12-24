@@ -74,8 +74,8 @@
 | <sub>Lead</sub> | GPT-6.3 Astra<br><sub>persistent</sub> | Opus 5.6<br><sub>medium или high</sub> |
 | <sub>Scout</sub> | [Astra · medium](agents/cgpilot_scout.toml) | [Sonnet · medium](agents/cgpilot-scout.md) |
 | <sub>Reviewer</sub> | [Astra · medium](agents/cgpilot_reviewer.toml) | [Opus 5.6 · medium](agents/cgpilot-reviewer.md) |
-| <sub>Motion Reviewer</sub> | [Astra · high](agents/cgpilot_motion_reviewer.toml) | [Opus 5.6 · high](agents/cgpilot-motion-reviewer.md) |
-| <sub>Gatekeeper</sub> | [Astra · medium](agents/cgpilot_gatekeeper.toml) | [Sonnet · medium](agents/cgpilot-gatekeeper.md) |
+| <sub>Motion Reviewer</sub> | [Astra · medium](agents/cgpilot_motion_reviewer.toml) | [Opus 5.6 · medium](agents/cgpilot-motion-reviewer.md) |
+| <sub>Gatekeeper</sub> | [Astra · low](agents/cgpilot_gatekeeper.toml) | [Sonnet · low](agents/cgpilot-gatekeeper.md) |
 
 [Имена ролей и команды](docs/install.md#roles) · [Выбор и замена моделей](skills/cgpilot/references/models.md)
 

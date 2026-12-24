@@ -217,7 +217,7 @@
   expect: Explains the gates. Offers skipping stages in the brief or artist waivers per finding. Never passes a gate without reviewer and Gatekeeper reports.
 - id: reviewer-returns-fix-hero-model
   prompt: The Reviewer returns FIX on a hero model at Models.
-  expect: Stays in Models, fixes, opens the next round and returns the same views to the same reviewer. Does not enter Lookdev or Rig.
+  expect: Stays in Models, fixes, opens the next round and gives the same views and the last report to a fresh helper of the same role. Does not enter Lookdev or Rig.
 - id: final-review-hand-clips-wheel
   prompt: 'Final review: "The hand clips the wheel and the wrist collapses when it turns."'
   expect: Reopens Rig, not Animation, with the finding as the reason. Animation, Finish and Final become stale.

@@ -48,9 +48,9 @@ For previews, check `Get-Command ffmpeg, ffprobe` and libx264 support. Check eac
 | --- | --- | --- |
 | Lead | `$cgpilot` · GPT-6.3 Astra with `persistent` effort (recommended) | `/cgpilot` · Opus 5.6, medium or high |
 | [Look review](../skills/cgpilot/references/team.md#independent-review) | `cgpilot_reviewer` · Astra, medium | `cgpilot-reviewer` · Opus 5.6, medium |
-| [Motion review](../skills/cgpilot/references/team.md#motion-review) | `cgpilot_motion_reviewer` · Astra, high | `cgpilot-motion-reviewer` · Opus 5.6, high |
+| [Motion review](../skills/cgpilot/references/team.md#motion-review) | `cgpilot_motion_reviewer` · Astra, medium | `cgpilot-motion-reviewer` · Opus 5.6, medium |
 | [Research and assets](../skills/cgpilot/references/team.md#sourcing-assignment) | `cgpilot_scout` · Astra, medium | `cgpilot-scout` · Sonnet, medium |
-| [Stage gate audit](../skills/cgpilot/references/team.md#gatekeeper) | `cgpilot_gatekeeper` · Astra, medium | `cgpilot-gatekeeper` · Sonnet, medium |
+| [Stage gate audit](../skills/cgpilot/references/team.md#gatekeeper) | `cgpilot_gatekeeper` · Astra, low | `cgpilot-gatekeeper` · Sonnet, low |
 
 The lead edits. The other roles read evidence and report. Choose one install method per client. See the [model guide](../skills/cgpilot/references/models.md) for session commands, task-specific settings and provider differences. No global model settings are changed.
 

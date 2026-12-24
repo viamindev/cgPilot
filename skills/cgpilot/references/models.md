@@ -7,13 +7,13 @@ Use available models and keep the user's selection. These are starting points. C
 | Lead | GPT-6.3 Astra, `persistent` if available, otherwise `high` | Opus 5.6, medium or high |
 | Difficult unresolved comparison | Keep `persistent` if available. Otherwise try `xhigh` or `max`. | Opus 5.6, xhigh or max |
 | Independent Reviewer | Astra, medium | Opus 5.6, medium |
-| [Motion Reviewer](team.md#motion-review) | GPT-6.3 Astra, high | Opus 5.6, high |
+| [Motion Reviewer](team.md#motion-review) | GPT-6.3 Astra, medium | Opus 5.6, medium |
 | Scout | Astra, medium | Sonnet, medium |
-| [Gatekeeper](team.md#gatekeeper) | GPT-6.3 Astra, medium | Sonnet, medium |
+| [Gatekeeper](team.md#gatekeeper) | GPT-6.3 Astra, low | Sonnet, low |
 
 ## Reviewer settings
 
-Use the installed [review roles](team.md#independent-review). Seek a more informative view before raising effort. For a disputed detail, use a focused second pass. Keep the lead unchanged.
+Use the installed [review roles](team.md#independent-review). Seek a more informative view before raising effort. For a disputed detail, use a focused second pass, at high effort for complex contact or balance. Keep the lead unchanged.
 
 ## Session examples
 

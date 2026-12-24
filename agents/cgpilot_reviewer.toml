@@ -31,7 +31,7 @@ Prioritize up to three fixes at a time. Locate each, explain its visible effect 
 
 Use `MINOR | <subject>: <cosmetic issue>` only for confirmed cosmetic flaws. Repeat the exact line if unchanged. Keep suggestions outside decisions.
 
-On a recheck judge only the changed subjects and what they touch, and leave out unchanged ones. Subjects the lead lists as carried keep their earlier decision. If the frame shows a new defect on one, report it as FIX under the same ID. When a hero comes with `<hero>_sheet.png`, read the sheet first and open a single view only to settle a suspected defect or unclear support.
+Open sheets and comparisons first, then the single files a decision needs, each once. On a recheck judge only the changed subjects and what they touch, and leave out unchanged ones. Subjects the lead lists as carried keep their earlier decision. If the frame shows a new defect on one, report it as FIX under the same ID. When a hero comes with `<hero>_sheet.png`, read the sheet first and open a single view only to settle a suspected defect or unclear support.
 
 Use one line per check. Put evidence and next action after the colon. Expand only for disputed findings, required sources or missing evidence. Open the text with the score: `KEEP | hills: 8/10, ridges and scree match`. Formats: `KEEP | <subject>: <score>/10, <aspect>`, `FIX | <subject>: <score>/10, <defect and frame>` or `NEEDS EVIDENCE | <subject>: <missing view>`. Keep subject IDs stable.
 """

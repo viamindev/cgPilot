@@ -10,7 +10,9 @@ description: "Plan, build or review CG shots and sequences in Blender and ArtCra
 
 Prioritize visible impact and artist intent. Reply in the user's language. Log decisions in English. Preserve screen text. Discussion and skill edits leave production untouched. Pause stops helpers too.
 
-Read relevant sections via `python scripts/guide.py motion/locomotion#walking`. Substitute linked anchors and follow dependencies.
+Read needed sections, several per call: `python scripts/guide.py blender#fast-loop motion/locomotion#walking`.
+
+Context is the main [cost](references/method.md#context-budget). Edit, render and compare in one call, then view that one image: `blender_batch.py run edit.py --snap try.png --size 960 --compare ref.jpg`. Judge uncertain values as variants on one `blender_batch.py sheet out.png a.png b.png`. Print only values you need.
 
 - [Resume](references/handoff.md#start-or-resume) each production turn with `scripts/stage.py status "$ROOT"`. Without images, recommend references or offer text before [setup](references/layout.md), `init` and `enter brief`. Recommend one of 2–3 options at forks.
 - Read the active step via `enter`. Follow [review](references/gates.md#run-a-gate). Recheck changes and dependencies.

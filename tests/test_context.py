@@ -38,6 +38,10 @@ class Guide(unittest.TestCase):
                 self.assertEqual(guide.select(["motion/" + topic]).count("\n## "), 1)
         self.assertIn("thumb opposition", guide.select(["production#hands-and-loaded-actions"]))
 
+    def test_accepts_links_as_written(self):
+        self.assertEqual(read_guide("references/blender.md#connect").stdout, read_guide("blender#connect").stdout)
+        self.assertIn("## Connect", read_guide("references/blender.md#connect").stdout)
+
     def test_bad_request_never_returns_partial_guidance(self):
         for topic in ("../SKILL#route", "team#missing", "team"):
             result = read_guide("team#gatekeeper", topic)

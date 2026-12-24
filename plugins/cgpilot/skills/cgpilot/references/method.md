@@ -24,6 +24,14 @@ Use MCP for all production apps. Never bypass it through UI automation or direct
 - Stop on the first failure. A batch can leave earlier edits applied. After a timeout, reconnect or user intervention, re-read live state and reconcile it with the requested result. Resume only missing steps. Preserve competing edits and flag unresolved conflicts.
 - At task completion, release temporary clients or workers started for the task when safe. Leave the artist's apps, managed connections and unsaved work intact.
 
+## Context budget
+
+Every image, log line and reply is paid for again on each later call. Keep full-quality evidence on disk and bring in what the next decision needs.
+
+- Open a full-density crop to judge fine detail or settle a suspected defect. Reopen an image only after it changes.
+- Send long logs and dumps to `Cache/` and search them there.
+- When a stage passes, write open decisions to the [project record](../assets/PROJECT.md) and suggest that the artist compact or start a new session. `status` and `enter` restore the stage from disk.
+
 ## When revisions stall
 
 Identify what decision would change. Pick one discriminating check and compare at the intended size with the same pose, camera and view transform.

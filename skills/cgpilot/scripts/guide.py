@@ -26,6 +26,7 @@ def select(topics):
     requests = {}
     for topic in topics:
         name, _, anchor = topic.partition("#")
+        name = name.removeprefix("references/").removesuffix(".md")  # links are accepted as written
         if name == "production":  # 0.4.x links
             name = "motion/" + LEGACY.get(anchor, "fundamentals")
         if name not in files or not anchor:

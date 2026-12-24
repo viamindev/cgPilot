@@ -15,7 +15,7 @@ python3 scripts/blender_batch.py launch "$ROOT/Scenes/SH010.blend"   # opens Ble
 python3 scripts/blender_batch.py run edit.py --snap "$ROOT/Cache/try.png" --engine workbench --compare "$ROOT/References/ref.jpg"
 ```
 
-`run` executes the file in the live scene and stops on the first error. `--snap` then renders the scene camera at `--size` pixels on its longest side and restores engine, samples, size, path, image format and camera. `--compare` writes `try_vs_ref.png` and `try_vs_ref_overlay.png`. Read only those images. Use MCP `look` at 512 px for quick viewport checks and the final renderer for evidence.
+`run` executes the file in the live scene and stops on the first error. `--snap` then renders the scene camera at `--size` pixels on its longest side and restores engine, samples, size, path, image format and camera. `--compare` writes `try_vs_ref.png` and `try_vs_ref_overlay.png`. Read the first, and the overlay only to check alignment. `sheet out.png a.png b.png` tiles variants or angles into one image. Use MCP `look` at 512 px for quick viewport checks and the final renderer for evidence.
 
 ## Match, link and save
 

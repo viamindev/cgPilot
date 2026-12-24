@@ -20,7 +20,7 @@ Scout follows the [channel-first search](motion/fundamentals.md#motion-reference
 
 ## Independent review
 
-Assign `cgpilot_reviewer` (Claude Code `cgpilot-reviewer`) per [stage](gates.md#references-first), including framing at Animation and the full piece at Final. Paste relevant `reference.md` text and attach images. For motion include FPS, support constraints and timed frames. Request [blind completeness before the inventory](review.md#independent-model-review). Return corrections to the same reviewer.
+Assign `cgpilot_reviewer` (Claude Code `cgpilot-reviewer`) per [stage](gates.md#references-first), including framing at Animation and the full piece at Final. Paste relevant `reference.md` text and attach images. For motion include FPS, support constraints and timed frames. Request [blind completeness before the inventory](review.md#independent-model-review). Within a round return corrections to the same reviewer. For a new round start a fresh helper of the same role with the last report and only the views to judge, since a long review thread pays for every earlier image again.
 
 ## Motion review
 
